@@ -113,7 +113,8 @@
   .stats { margin-left: auto; display: flex; gap: 1.5cqw; }
   .stat { background: var(--glass); backdrop-filter: blur(10px); border-radius: 99px; padding: 1cqw 2.6cqw; font-size: 3cqw; font-weight: 800; white-space: nowrap; }
 
-  .sermon-chip { position: absolute; top: 9.6cqh; left: 50%; transform: translateX(-50%); z-index: 6; background: rgba(244,201,122,.16); border: 1px solid rgba(244,201,122,.5); color: var(--gold-2);
+  .ia-badge { position: absolute; top: 9.2cqh; left: 3.5cqw; z-index: 6; font-size: 2.4cqw; font-weight: 800; letter-spacing: .04em; color: #fff8ec; background: rgba(10,8,16,.6); border: 1px solid rgba(244,201,122,.55); padding: .7cqw 2.4cqw; border-radius: 99px; backdrop-filter: blur(8px); }
+  .sermon-chip { position: absolute; bottom: 31.5cqh; left: 50%; transform: translateX(-50%); z-index: 6; background: rgba(244,201,122,.16); border: 1px solid rgba(244,201,122,.5); color: var(--gold-2);
     font-size: 2.6cqw; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: .8cqw 3cqw; border-radius: 99px; backdrop-filter: blur(8px); white-space: nowrap; max-width: 90cqw; overflow: hidden; text-overflow: ellipsis; transition: opacity .4s; }
 
   .caption { position: absolute; left: 3cqw; right: 3cqw; bottom: 17.5cqh; max-height: 13cqh; overflow: hidden; z-index: 6;
@@ -252,8 +253,9 @@
   <header class="top-ui">
     <div class="badge"><div class="avatar" id="miniAvatar">P</div><div class="who"><b id="pastorName">Pastor</b><span id="churchName"></span></div></div>
     <div class="live">EN VIVO</div>
-    <div class="stats" style="display:none"><div class="stat">👁 <span id="viewers">0</span></div><div class="stat">♥ <span id="likes">0</span></div></div>
+    <div class="stats"><div class="stat">👁 <span id="viewers">0</span></div><div class="stat">♥ <span id="likes">0</span></div><div class="stat" id="clock">--:--:--</div></div>
   </header>
+  <div class="ia-badge">🤖 Pastor virtual · IA</div>
   <div class="sermon-chip hidden" id="sermonChip"></div>
   <section class="caption" id="caption" aria-live="polite"><div class="to" id="replyTo"></div><p id="captionText"></p></section>
   <div class="dock"></div>
@@ -291,13 +293,23 @@
     cam.style.setProperty('--zs', c.zs); cam.style.setProperty('--ox', c.ox + '%'); cam.style.setProperty('--oy', c.oy + '%');
     cam.style.setProperty('--tx', c.tx + '%'); cam.style.setProperty('--ty', c.ty + '%');
   }
+  let camTalk = false;
   function nextShot() {
     if (!camOn) { setShot(0); return; }
-    let i; do { i = Math.floor(Math.random() * SHOTS.length); } while (i === shotI);
+    if (Date.now() < camHold) return;
+    const pool = camTalk ? [1, 2, 3, 4, 5] : [0, 0, 1, 3, 4];
+    let i, g = 0; do { i = pool[Math.floor(Math.random() * pool.length)]; } while (i === shotI && ++g < 12);
     shotI = i; setShot(i);
   }
   setTimeout(nextShot, 4000);
   (function loop() { setTimeout(() => { nextShot(); loop(); }, 7000 + Math.random() * 7000); })();
+  // reloj en vivo (hora real) y cámara que reacciona a lo que pasa en el chat
+  const clk = document.getElementById('clock');
+  const tickClock = () => { if (clk) clk.textContent = new Date().toLocaleTimeString('es-VE', { hour12: false }); };
+  tickClock(); setInterval(tickClock, 1000);
+  let camHold = 0;
+  function reactCam(i) { if (!camOn) return; camHold = Date.now() + 6500; shotI = i; setShot(i); }
+  window.__camTalk = (on) => { camTalk = !!on; if (!camOn || Date.now() < camHold) return; if (on) { const c = [1, 3, 4][Math.floor(Math.random() * 3)]; shotI = c; setShot(c); } else setTimeout(() => { if (!camTalk && Date.now() >= camHold) { shotI = 0; setShot(0); } }, 900); };
   window.__setCamAuto = (on) => { camOn = !!on; nextShot(); };
   if (params.get('cam') === 'off') camOn = false;
 
@@ -388,7 +400,7 @@
   function pngTalk(on) {
     if (!png) return;
     clearInterval(png.flap); png.talking = on;
-    if (on) png.flap = setInterval(() => { png.open = !png.open && Math.random() < 0.85; pngShow(slotFor(png.open)); }, 120 + Math.random() * 50);
+    if (on) png.flap = setInterval(() => { if (lvlLive && analyser && Date.now() - lvlT < 60000) return; png.open = !png.open && Math.random() < 0.85; pngShow(slotFor(png.open)); }, 120 + Math.random() * 50);
     else {
       png.pose = 'normal';
       if (png.imgs.p_sonrisa) { pngShow('p_sonrisa'); setTimeout(() => { if (png && !png.talking) pngShow('p_normal'); }, 2200); } else pngShow('p_normal');
@@ -536,7 +548,7 @@
       if (PREVIEW || !text) return setTimeout(resolve, 500 + words * 330);
       if (neuralOk && config?.voice?.neural !== false) {
         const a = new Audio('/tts?v=' + encodeURIComponent(config?.voice?.neuralName || 'es-MX-JorgeNeural') + '&t=' + encodeURIComponent(text));
-        a.volume = 1; let done = false, tick = null;
+        a.volume = 1; let done = false, tick = null; hookAudio(a);
         const finish = () => { if (!done) { done = true; clearInterval(tick); resolve(); } };
         a.onloadedmetadata = () => { tick = setInterval(() => { if (a.duration) onWord(Math.floor(text.length * a.currentTime / a.duration)); }, 120); };
         a.onended = finish;
@@ -549,6 +561,41 @@
     });
   }
   let neuralOk = true, neuralFails = 0;
+  // ---- Análisis de la voz: la boca y el cuerpo siguen el volumen real ----
+  let actx = null, analyser = null, abuf = null, lvl = 0, lvlLive = false, lvlT = 0;
+  function hookAudio(a) {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      if (!actx) { actx = new AC(); analyser = actx.createAnalyser(); analyser.fftSize = 512; analyser.connect(actx.destination); abuf = new Uint8Array(analyser.fftSize); }
+      if (actx.state === 'suspended') actx.resume().catch(() => {});
+      actx.createMediaElementSource(a).connect(analyser); lvlLive = true; lvlT = Date.now();
+    } catch { /* sin análisis: la boca usa el modo aleatorio */ }
+  }
+  let mouthOpen = false, nodUntil = 0, ph = 0;
+  function motionLoop() {
+    let raw = 0;
+    if (analyser && png?.talking || analyser && stage.classList.contains('talking')) {
+      analyser.getByteTimeDomainData(abuf);
+      let sum = 0; for (let i = 0; i < abuf.length; i++) { const v = (abuf[i] - 128) / 128; sum += v * v; }
+      raw = Math.min(1, Math.sqrt(sum / abuf.length) * 5);
+    }
+    lvl += (raw - lvl) * (raw > lvl ? 0.55 : 0.18);
+    const talking = !!(png?.talking || stage.classList.contains('talking'));
+    if (png && png.talking && lvlLive) {
+      const open = mouthOpen ? lvl > 0.09 : lvl > 0.16;
+      if (open !== mouthOpen) { mouthOpen = open; png.open = open; pngShow(slotFor(open)); }
+    }
+    const L = $('layers');
+    if (L) {
+      ph += 0.02 + lvl * 0.05;
+      if (lvl > 0.55 && Date.now() > nodUntil) nodUntil = Date.now() + 700;
+      const nod = Date.now() < nodUntil ? 0.9 : 0;
+      L.style.transformOrigin = '50% 100%';
+      L.style.transform = talking ? `translateY(${(-lvl * 0.7 - nod * 0.25).toFixed(2)}cqh) rotate(${(Math.sin(ph) * 0.55 * Math.min(1, lvl * 3 + .3)).toFixed(2)}deg) scale(${(1 + lvl * 0.014 + nod * 0.006).toFixed(4)})` : '';
+    }
+    requestAnimationFrame(motionLoop);
+  }
+  requestAnimationFrame(motionLoop);
   function speakSynth(text, onWord, words) {
     return new Promise((resolve) => {
       if (!synth) return setTimeout(resolve, 500 + words * 330);
@@ -586,7 +633,7 @@
     const words = text.split(/\s+/).filter(Boolean).map((w) => { const s = document.createElement('span'); s.textContent = w + ' '; p.appendChild(s); return s; });
     cap.classList.add('show');
     pngPose(kind, text);
-    setTalkingVideo(true);
+    setTalkingVideo(true); window.__camTalk && window.__camTalk(true);
     const sentences = (text.match(/[^.!?]+[.!?]*/g) || [text]).map((s) => s.trim()).filter(Boolean);
     let done = 0;
     for (const s of sentences) {
@@ -599,7 +646,7 @@
       await sleep(180);
     }
     if (my !== token) return;
-    setTalkingVideo(false);
+    setTalkingVideo(false); window.__camTalk && window.__camTalk(false);
     stage.classList.remove('praying');
     await sleep(1600);
     if (my !== token) return;
@@ -644,13 +691,14 @@
       case 'status': $('status').textContent = m.text; break;
       case 'chat': if (['alabanza', 'trivia'].includes(m.cat)) floatWord(m.text); addMessage({ nickname: m.nickname, avatar: m.avatar, text: m.text, cls: m.cat === 'peticion' || m.cat === 'crisis' ? 'prayer' : '' }); break;
       case 'gift': {
+        reactCam(2);
         const icon = GIFT[(m.gift || '').toLowerCase()] || '🎁';
         burst();
         toast(icon, `${m.nickname} envió ${m.count > 1 ? m.count + ' × ' : ''}${m.gift}`, `Escribe amén por ${m.nickname} 🙏`);
         addMessage({ nickname: m.nickname, avatar: m.avatar, text: `envió ${m.gift} ${icon}`, cls: 'event' });
         break;
       }
-      case 'follow': sparks('#7cc7ff', 20 + Math.random() * 60, 55); addMessage({ nickname: m.nickname, text: 'empezó a seguir 💙', cls: 'event follow' }); break;
+      case 'follow': reactCam(1); sparks('#7cc7ff', 20 + Math.random() * 60, 55); addMessage({ nickname: m.nickname, text: 'empezó a seguir 💙', cls: 'event follow' }); break;
       case 'share': sparks('#3ccf91', 20 + Math.random() * 60, 55); addMessage({ nickname: m.nickname, text: 'compartió el live 🔁', cls: 'event follow' }); break;
       case 'likes': setLikes(m.total); break;
       case 'viewers': $('viewers').textContent = m.count; break;
@@ -673,7 +721,7 @@
   $('start').addEventListener('click', () => {
     $('start').classList.add('hidden');
     stage.classList.add('intro'); setTimeout(() => stage.classList.remove('intro'), 2400);
-    if (!PREVIEW) { try{ const a=new Audio('/tts?t='+encodeURIComponent('Voz activada. Dios te bendiga.')); a.play().catch(()=>{ const u = new SpeechSynthesisUtterance('Voz activada. Dios te bendiga.'); u.lang='es-ES'; u.pitch=0.5; synth.speak(u); }); }catch{} }
+    if (!PREVIEW) { try{ const a=new Audio('/tts?t='+encodeURIComponent('Voz activada. Dios te bendiga. Soy el pastor virtual, un asistente de inteligencia artificial que responde en vivo a sus comentarios.')); a.play().catch(()=>{ const u = new SpeechSynthesisUtterance('Voz activada. Dios te bendiga.'); u.lang='es-ES'; u.pitch=0.5; synth.speak(u); }); }catch{} }
     for (const l of [idleLayer, talkLayer, { media: bgEl }]) try { l?.media?.play?.(); } catch {}
     // pantalla completa (sin barra de direcciones) y pantalla siempre encendida
     try { const de = document.documentElement; (de.requestFullscreen || de.webkitRequestFullscreen)?.call(de, { navigationUI: 'hide' }); } catch {}
