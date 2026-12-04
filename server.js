@@ -415,6 +415,17 @@ function who(d = {}) {
   return { user: u.uniqueId || u.displayId || '', nickname: u.nickname || u.uniqueId || 'Alguien', avatar: typeof pic === 'string' ? pic : '' };
 }
 
+// Tik.Tools a veces marca la sala como alive:false (live pausado) y la librería se rinde; pedimos la sala nosotros y se la fijamos
+async function resolveRoomId(user, key) {
+  try {
+    const r = await fetch('https://api.tik.tools/webcast/room_id', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-api-key': key }, body: JSON.stringify({ unique_id: user }) });
+    const j = await r.json().catch(() => ({}));
+    if (j?.status_code === 0 && j.data?.room_id) { diag(`ℹ Sala de @${user}: ${j.data.room_id} (alive=${j.data.alive}${j.data.alive === false ? ' → live pausado o terminado; se intenta conectar igual' : ''})`); return String(j.data.room_id); }
+    diag(`ℹ room_id sin sala: ${JSON.stringify(j).slice(0, 160)}`);
+  } catch (e) { diag(`ℹ room_id error: ${e.message}`); }
+  return '';
+}
+
 let bridge = null, reconnectTimer = null;
 function stopBridge() {
   clearTimeout(reconnectTimer);
@@ -447,13 +458,14 @@ function startBridge() {
   const tryConnect = () => {
     if (bridge !== conn) return;
     setStatus(false, `Conectando a @${user}…`); diag(`… Intentando conectar a @${user} por ${kind}`);
-    Promise.resolve(conn.connect()).then(() => ok())
+    (kind === 'Tik.Tools' ? resolveRoomId(user, tiktoolKey).then((id) => { if (id) conn._presetRoomId = id; }) : Promise.resolve())
+      .then(() => conn.connect()).then(() => ok())
       .catch((err) => {
         if (bridge !== conn) return;
         const msg = String(err?.message || err || ''); diag(`✖ Error [${kind}]: ${msg} ${err?.code ? '(código ' + err.code + ')' : ''} ${err?.status ? '(HTTP ' + err.status + ')' : ''}`);
         const bad = /401|403|api.?key|unauthori|forbidden|invalid.*key|expired/i.test(msg);
         setStatus(false, bad ? '❌ La key de Tik.Tools no la acepta (revisa que esté completa o vencida)' : `Esperando que @${user} inicie el live… (${msg.slice(0, 80) || 'sin detalle'})`);
-        if (tiktoolKey && !bad) { // si una ruta dice "no está en vivo", prueba la otra (directa) en el siguiente intento
+        if (tiktoolKey && eulerKey && !bad) { // si una ruta dice "no está en vivo", prueba la otra (directa) en el siguiente intento
           try { const [c2, k2] = make(!alt); const old = conn; try { old.removeAllListeners?.(); old.disconnect?.(); } catch { /* */ } alt = !alt; conn = c2; kind = k2; bridge = conn; attach(conn); console.log('Probando ruta alterna:', kind); } catch (e2) { console.log('Ruta alterna no disponible:', e2.message); }
         }
         retry(tryConnect, 12000, `⏳ No se pudo conectar (${err?.message || err}). Reintento en 12 s.`); });
