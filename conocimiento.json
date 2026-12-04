@@ -678,6 +678,507 @@
    ],
    "sinIntro": true,
    "orarPorUsuario": true
+  },
+  {
+   "id": "soledad",
+   "palabras": [
+    "soledad",
+    "nadie me quiere",
+    "sin amigos",
+    "abandon*"
+   ],
+   "versiculos": [
+    {
+     "ref": "Deuteronomio 31:8",
+     "texto": "el Señor mismo irá delante de ti; no te dejará ni te abandonará"
+    },
+    {
+     "ref": "Salmo 68:6",
+     "texto": "Dios hace habitar en familia a los solitarios"
+    },
+    {
+     "ref": "Hebreos 13:5",
+     "texto": "nunca te dejaré ni te abandonaré"
+    },
+    {
+     "ref": "Mateo 28:20",
+     "texto": "yo estoy con ustedes todos los días, hasta el fin del mundo"
+    }
+   ],
+   "oraciones": [
+    "Señor, {quien} se siente solo. Hazle sentir tu presencia hoy, rodéalo de personas que lo amen y llénalo de tu compañía. Amén.",
+    "Padre, tú nunca abandonas a tus hijos. Abraza a {quien}, quita la soledad de su corazón y dale una familia en la fe. En el nombre de Jesús, amén."
+   ]
+  },
+  {
+   "id": "miedo",
+   "palabras": [
+    "miedo",
+    "temor",
+    "temo",
+    "asustad*",
+    "pánico",
+    "panico",
+    "terror",
+    "pesadilla*",
+    "angustia"
+   ],
+   "versiculos": [
+    {
+     "ref": "Isaías 41:10",
+     "texto": "no temas, porque yo estoy contigo; no te angusties, porque yo soy tu Dios; yo te fortaleceré y te ayudaré"
+    },
+    {
+     "ref": "Salmo 27:1",
+     "texto": "el Señor es mi luz y mi salvación; ¿de quién temeré?"
+    },
+    {
+     "ref": "2 Timoteo 1:7",
+     "texto": "no nos ha dado Dios espíritu de cobardía, sino de poder, de amor y de dominio propio"
+    },
+    {
+     "ref": "Josué 1:9",
+     "texto": "sé fuerte y valiente; no temas ni te desanimes, porque el Señor tu Dios estará contigo"
+    }
+   ],
+   "oraciones": [
+    "Señor, {quien} tiene miedo. Reprende todo temor, llénalo de tu paz que sobrepasa todo entendimiento y hazle sentir que no está solo. Amén.",
+    "Padre, tú no nos diste espíritu de cobardía. Dale a {quien} valentía y descanso esta noche. En el nombre de Jesús, amén."
+   ]
+  },
+  {
+   "id": "envidia",
+   "palabras": [
+    "envidia",
+    "celos",
+    "celoso",
+    "celosa",
+    "comparo",
+    "compararme",
+    "resentimiento",
+    "rencor"
+   ],
+   "versiculos": [
+    {
+     "ref": "Proverbios 14:30",
+     "texto": "el corazón apacible es vida de la carne, pero la envidia es carcoma de los huesos"
+    },
+    {
+     "ref": "Santiago 3:16",
+     "texto": "donde hay envidia y rivalidad, hay confusión y toda obra mala"
+    },
+    {
+     "ref": "Gálatas 6:4",
+     "texto": "cada uno examine su propia obra, y entonces tendrá motivo de satisfacción sin compararse con otro"
+    }
+   ],
+   "oraciones": [
+    "Señor, limpia el corazón de {quien} de toda envidia y rencor. Enséñale a celebrar lo que le das a otros y a descansar en lo que tienes preparado para él. Amén."
+   ]
+  },
+  {
+   "id": "espera",
+   "palabras": [
+    "esperando",
+    "tarda",
+    "demora",
+    "paciencia",
+    "cuando respondera",
+    "no llega",
+    "impaciente"
+   ],
+   "versiculos": [
+    {
+     "ref": "Salmo 27:14",
+     "texto": "espera en el Señor; esfuérzate y aliéntese tu corazón; sí, espera en el Señor"
+    },
+    {
+     "ref": "Isaías 40:31",
+     "texto": "los que esperan en el Señor renovarán sus fuerzas; levantarán alas como las águilas"
+    },
+    {
+     "ref": "Eclesiastés 3:1",
+     "texto": "todo tiene su tiempo; hay un tiempo para todo lo que se hace bajo el cielo"
+    },
+    {
+     "ref": "Habacuc 2:3",
+     "texto": "aunque tarde, espérala, porque sin duda vendrá y no tardará"
+    }
+   ],
+   "oraciones": [
+    "Señor, {quien} está esperando una respuesta tuya. Dale paciencia, fortalece su fe y recuérdale que tu tiempo es perfecto. Amén.",
+    "Padre, mientras {quien} espera, renueva sus fuerzas y no permitas que se canse. Tú nunca llegas tarde. En el nombre de Jesús, amén."
+   ]
+  },
+  {
+   "id": "deudas",
+   "palabras": [
+    "deuda*",
+    "debo",
+    "economia",
+    "economía",
+    "plata",
+    "quiebra",
+    "prestamo",
+    "préstamo",
+    "sin dinero",
+    "ruina",
+    "finanzas"
+   ],
+   "versiculos": [
+    {
+     "ref": "Filipenses 4:19",
+     "texto": "mi Dios suplirá todo lo que les falte conforme a sus riquezas en gloria en Cristo Jesús"
+    },
+    {
+     "ref": "Mateo 6:33",
+     "texto": "busquen primero el reino de Dios y su justicia, y todo lo demás les será añadido"
+    },
+    {
+     "ref": "Salmo 37:25",
+     "texto": "joven fui, y ya soy viejo, y no he visto justo desamparado, ni su descendencia que mendigue pan"
+    },
+    {
+     "ref": "Proverbios 3:9-10",
+     "texto": "honra al Señor con tus bienes, y tus graneros se llenarán con abundancia"
+    }
+   ],
+   "oraciones": [
+    "Señor, pongo en tus manos las finanzas de {quien}. Abre puertas de provisión, da sabiduría para administrar y libéralo de toda deuda y ansiedad. Amén.",
+    "Padre proveedor, suple cada necesidad de {quien} y su casa. Que no le falte el pan ni la paz. En el nombre de Jesús, amén."
+   ]
+  },
+  {
+   "id": "estudios",
+   "palabras": [
+    "examen*",
+    "estudiar",
+    "universidad",
+    "colegio",
+    "tesis",
+    "exámen",
+    "graduacion",
+    "graduación",
+    "beca"
+   ],
+   "versiculos": [
+    {
+     "ref": "Santiago 1:5",
+     "texto": "si a alguno le falta sabiduría, que la pida a Dios, y él se la dará abundantemente"
+    },
+    {
+     "ref": "Proverbios 2:6",
+     "texto": "el Señor da la sabiduría, y de su boca vienen el conocimiento y la inteligencia"
+    },
+    {
+     "ref": "Daniel 1:17",
+     "texto": "a estos cuatro jóvenes Dios les dio conocimiento e inteligencia en todas las letras y ciencias"
+    }
+   ],
+   "oraciones": [
+    "Señor, dale a {quien} memoria, claridad y sabiduría para estudiar. Que tu paz llene su mente y que todo lo aprendido venga a su recuerdo en el momento justo. Amén."
+   ]
+  },
+  {
+   "id": "viaje",
+   "palabras": [
+    "viaje*",
+    "viajar",
+    "carretera",
+    "vuelo",
+    "avion",
+    "avión",
+    "camino a casa",
+    "conduc*",
+    "manejo",
+    "manejando"
+   ],
+   "versiculos": [
+    {
+     "ref": "Salmo 121:8",
+     "texto": "el Señor guardará tu salida y tu entrada, desde ahora y para siempre"
+    },
+    {
+     "ref": "Salmo 91:11",
+     "texto": "a sus ángeles mandará acerca de ti, que te guarden en todos tus caminos"
+    },
+    {
+     "ref": "Éxodo 23:20",
+     "texto": "he aquí yo envío mi ángel delante de ti para que te guarde en el camino"
+    }
+   ],
+   "oraciones": [
+    "Señor, cubre con tu protección a {quien} en su viaje. Guarda el camino, el vehículo y a todos los que lo acompañan, y llévalos con bien a su destino. Amén."
+   ]
+  },
+  {
+   "id": "hogar",
+   "palabras": [
+    "casa propia",
+    "vivienda",
+    "apartamento",
+    "alquiler",
+    "desalojo",
+    "techo",
+    "mudanza",
+    "mudarme"
+   ],
+   "versiculos": [
+    {
+     "ref": "Salmo 127:1",
+     "texto": "si el Señor no edifica la casa, en vano trabajan los que la edifican"
+    },
+    {
+     "ref": "Josué 24:15",
+     "texto": "yo y mi casa serviremos al Señor"
+    },
+    {
+     "ref": "Isaías 32:18",
+     "texto": "mi pueblo habitará en morada de paz, en habitaciones seguras"
+    }
+   ],
+   "oraciones": [
+    "Señor, bendice el hogar de {quien}. Dale un techo seguro, llénalo de paz y haz de su casa un lugar donde tu presencia habite. Amén."
+   ]
+  },
+  {
+   "id": "ira",
+   "palabras": [
+    "rabia",
+    "enojo",
+    "enojad*",
+    "furia",
+    "temperamento",
+    "me desespero",
+    "agresiv*",
+    "grit*"
+   ],
+   "versiculos": [
+    {
+     "ref": "Proverbios 15:1",
+     "texto": "la respuesta amable calma el enojo, pero la palabra áspera hace subir el furor"
+    },
+    {
+     "ref": "Efesios 4:26",
+     "texto": "si se enojan, no pequen; no se ponga el sol sobre su enojo"
+    },
+    {
+     "ref": "Santiago 1:19",
+     "texto": "todo hombre sea pronto para oír, tardo para hablar, tardo para airarse"
+    }
+   ],
+   "oraciones": [
+    "Señor, calma el corazón de {quien}. Dale dominio propio, paciencia y palabras que edifiquen. Sana la raíz de su enojo con tu amor. Amén."
+   ]
+  },
+  {
+   "id": "culpa",
+   "palabras": [
+    "culpa",
+    "culpable",
+    "verguenza",
+    "vergüenza",
+    "arrepent*",
+    "me equivoque",
+    "me equivoqué",
+    "fallé",
+    "falle",
+    "pecado",
+    "pecador*",
+    "no merezco"
+   ],
+   "versiculos": [
+    {
+     "ref": "1 Juan 1:9",
+     "texto": "si confesamos nuestros pecados, él es fiel y justo para perdonarnos y limpiarnos de toda maldad"
+    },
+    {
+     "ref": "Romanos 8:1",
+     "texto": "ninguna condenación hay para los que están en Cristo Jesús"
+    },
+    {
+     "ref": "Salmo 103:12",
+     "texto": "cuanto está lejos el oriente del occidente, hizo alejar de nosotros nuestras rebeliones"
+    },
+    {
+     "ref": "Isaías 1:18",
+     "texto": "aunque sus pecados sean como la grana, como la nieve serán emblanquecidos"
+    }
+   ],
+   "oraciones": [
+    "Señor, {quien} carga con culpa y vergüenza. Lávalo con tu perdón, quita toda condenación y dale la libertad de empezar de nuevo contigo. Amén.",
+    "Padre, tú perdonas y olvidas. Que {quien} reciba hoy tu perdón completo y camine en libertad. En el nombre de Jesús, amén."
+   ]
+  },
+  {
+   "id": "jovenes",
+   "palabras": [
+    "adolescente*",
+    "jóvenes",
+    "juventud",
+    "identidad",
+    "quien soy",
+    "quién soy",
+    "autoestima",
+    "me siento feo",
+    "fea",
+    "bullying",
+    "acoso"
+   ],
+   "versiculos": [
+    {
+     "ref": "1 Timoteo 4:12",
+     "texto": "que nadie menosprecie tu juventud; sé ejemplo de los creyentes en palabra, conducta, amor, fe y pureza"
+    },
+    {
+     "ref": "Salmo 139:14",
+     "texto": "te alabo porque soy una creación admirable; tus obras son maravillosas"
+    },
+    {
+     "ref": "Eclesiastés 12:1",
+     "texto": "acuérdate de tu Creador en los días de tu juventud"
+    }
+   ],
+   "oraciones": [
+    "Señor, bendice a {quien}. Muéstrale quién es en ti: amado, valioso y con propósito. Protégelo de las voces que lo menosprecian y guíalo en su juventud. Amén."
+   ]
+  },
+  {
+   "id": "esperanza",
+   "palabras": [
+    "sin esperanza",
+    "desesperanza",
+    "ya no puedo mas",
+    "ya no puedo más",
+    "rendirme",
+    "rendida",
+    "rendido",
+    "me cansé",
+    "me canse",
+    "agotad*",
+    "sin fuerzas",
+    "no veo salida",
+    "derrot*"
+   ],
+   "versiculos": [
+    {
+     "ref": "Romanos 15:13",
+     "texto": "que el Dios de esperanza los llene de todo gozo y paz en el creer, para que abunden en esperanza"
+    },
+    {
+     "ref": "Lamentaciones 3:22-23",
+     "texto": "las misericordias del Señor nunca terminan; nuevas son cada mañana; grande es su fidelidad"
+    },
+    {
+     "ref": "Jeremías 29:11",
+     "texto": "yo sé los planes que tengo para ustedes, planes de bienestar y no de calamidad, para darles un futuro y una esperanza"
+    },
+    {
+     "ref": "Salmo 30:5",
+     "texto": "por la noche durará el llanto, y a la mañana vendrá la alegría"
+    }
+   ],
+   "oraciones": [
+    "Señor, {quien} está cansado y sin esperanza. Sopla vida en su espíritu, muéstrale una salida y recuérdale que contigo siempre hay un mañana. Amén.",
+    "Padre, renueva las fuerzas de {quien}. Que amanezca una esperanza nueva en su corazón. En el nombre de Jesús, amén."
+   ]
+  },
+  {
+   "id": "negocio",
+   "palabras": [
+    "negocio*",
+    "emprend*",
+    "vender",
+    "clientes",
+    "empresa",
+    "comercio",
+    "tienda",
+    "emprendimiento"
+   ],
+   "versiculos": [
+    {
+     "ref": "Proverbios 16:3",
+     "texto": "encomienda al Señor tus obras, y tus pensamientos serán afirmados"
+    },
+    {
+     "ref": "Salmo 90:17",
+     "texto": "confirma tú la obra de nuestras manos"
+    },
+    {
+     "ref": "Deuteronomio 8:18",
+     "texto": "acuérdate del Señor tu Dios, porque él te da el poder para hacer riquezas"
+    }
+   ],
+   "oraciones": [
+    "Señor, bendice el negocio de {quien}. Dale ideas, favor con los clientes y sabiduría para administrar. Que su trabajo sea honesto y fructífero. Amén."
+   ]
+  },
+  {
+   "id": "noviazgo",
+   "palabras": [
+    "novio",
+    "novia",
+    "noviazgo",
+    "pareja",
+    "relacion",
+    "relación",
+    "me dejó",
+    "me dejo",
+    "corazon roto",
+    "corazón roto",
+    "engaño",
+    "infiel*",
+    "separacion",
+    "separación",
+    "divorcio"
+   ],
+   "versiculos": [
+    {
+     "ref": "Salmo 147:3",
+     "texto": "él sana a los quebrantados de corazón y venda sus heridas"
+    },
+    {
+     "ref": "Proverbios 4:23",
+     "texto": "sobre toda cosa guardada, guarda tu corazón, porque de él mana la vida"
+    },
+    {
+     "ref": "Eclesiastés 4:9",
+     "texto": "mejores son dos que uno, porque tienen mejor paga de su trabajo"
+    }
+   ],
+   "oraciones": [
+    "Señor, sana el corazón de {quien}. Dale claridad en sus relaciones, restaura lo que se pueda restaurar y llénalo de tu amor que no falla. Amén."
+   ]
+  },
+  {
+   "id": "gratitud2",
+   "palabras": [
+    "agradecid*",
+    "bendecid*",
+    "dios es bueno",
+    "gracias a dios",
+    "me respondió",
+    "me respondio",
+    "lo logre",
+    "lo logré"
+   ],
+   "versiculos": [
+    {
+     "ref": "Salmo 107:1",
+     "texto": "alaben al Señor, porque él es bueno; porque para siempre es su misericordia"
+    },
+    {
+     "ref": "1 Tesalonicenses 5:18",
+     "texto": "den gracias en todo, porque esta es la voluntad de Dios para ustedes en Cristo Jesús"
+    },
+    {
+     "ref": "Salmo 118:24",
+     "texto": "este es el día que hizo el Señor; nos gozaremos y alegraremos en él"
+    }
+   ],
+   "oraciones": [
+    "Señor, gracias por lo que has hecho en la vida de {quien}. Que su corazón siempre esté lleno de gratitud y que su testimonio bendiga a otros. Amén."
+   ]
   }
  ],
  "introPeticion": [
@@ -701,7 +1202,10 @@
   "¡Hola {nombre}! Bienvenido, qué alegría que estés aquí.",
   "¡Bendiciones, {nombre}! Gracias por acompañarnos.",
   "{nombre}, qué bueno leerte. Dios te bendiga.",
-  "¡Bienvenidos {nombre}! Este es su lugar."
+  "¡Bienvenidos {nombre}! Este es su lugar.",
+  "¡Bendiciones, {nombre}! Gracias por unirte a esta oración.",
+  "¡Dios te bendiga, {nombre}! Qué alegría saludarte.",
+  "¡Bienvenido, {nombre}! Aquí hay un lugar para ti en la familia de Dios."
  ],
  "saludosLugar": [
   "¡Un saludo para {nombre} hasta {lugar}! Dios bendiga tu tierra.",
@@ -715,7 +1219,12 @@
   "Amén y amén, {nombre}. Él merece toda la gloria.",
   "Gracias por ese amén, {nombre}. Dios te bendiga.",
   "Amén, {nombre}. Gracias por estar aquí, tu fe nos edifica.",
-  "¡Aleluya, {nombre}! Gracias por unirte a la alabanza."
+  "¡Aleluya, {nombre}! Gracias por unirte a la alabanza.",
+  "¡Aleluya, {nombre}! Dios es bueno todo el tiempo.",
+  "¡Gloria a Dios, {nombre}! Que su nombre sea exaltado.",
+  "Amén, {nombre}, y amén. Su misericordia es para siempre.",
+  "¡Qué hermoso, {nombre}! Que Dios te siga bendiciendo.",
+  "Gracias por tu fe, {nombre}. Dios te honra por eso."
  ],
  "comentario": [
   "Gracias por tu mensaje, {nombre}. Dios te bendiga.",
@@ -752,7 +1261,15 @@
   "Orar no es hablarle al aire. Es hablar con un Padre que escucha, sin horario y sin fila.",
   "Cuando no sepas qué decir en oración, di simplemente: Señor, aquí estoy. Él entiende tu corazón.",
   "La fe no es no tener dudas. Es dar el siguiente paso confiando en quien te guía.",
-  "Tu historia no ha terminado. Dios sigue escribiendo, y su final siempre es bueno para quienes le aman."
+  "Tu historia no ha terminado. Dios sigue escribiendo, y su final siempre es bueno para quienes le aman.",
+  "Piensa en esto: {ref} dice: {texto}. Dios no ha cambiado, y su promesa sigue en pie para ti. Escríbeme tu petición.",
+  "Escucha esta palabra para hoy: {ref} dice: {texto}. Recíbela en tu corazón y escribe amén.",
+  "Si hoy te sientes cansado, recuerda {ref}: {texto}. Dios está contigo en este momento.",
+  "Una palabra para tu semana: {ref}: {texto}. Declárala sobre tu vida y tu familia.",
+  "Antes de seguir, quiero leerte {ref}: {texto}. Que esta palabra te llene de fe hoy.",
+  "Dios tiene algo que decirte hoy: {ref}: {texto}. Escribe amén si la recibes.",
+  "Respira profundo y escucha: {ref}: {texto}. Dios cuida de ti más de lo que imaginas.",
+  "Quiero recordarte esta promesa: {ref}: {texto}. Y no olvides que aquí estamos para orar por ti."
  ],
  "preguntaGeneral": [
   "Buena pregunta, {nombre}. Te animo a buscar la respuesta en la Palabra y en oración; Dios se deja encontrar por quien lo busca.",
@@ -933,6 +1450,562 @@
    "respuestas": [
     "{nombre}, {info}"
    ]
+  },
+  {
+   "palabras": [
+    "quien es dios",
+    "que es dios",
+    "como es dios",
+    "dios existe",
+    "existe dios",
+    "dios es real",
+    "pruebas de dios"
+   ],
+   "respuestas": [
+    "{nombre}, Dios es el Creador de todo lo que existe, Padre amoroso, santo y fiel. La Biblia dice en 1 Juan 4:8 que Dios es amor, y en Romanos 1:20 que su poder se ve claramente en lo que creó. Y lo mejor: quiere conocerte personalmente.",
+    "Buena pregunta, {nombre}. Dios es el Señor eterno que creó los cielos y la tierra; en Génesis 1:1 dice: en el principio creó Dios los cielos y la tierra. Y en Salmo 19:1: los cielos cuentan la gloria de Dios. Búscalo con sinceridad y se dejará encontrar."
+   ]
+  },
+  {
+   "palabras": [
+    "quien es jesus",
+    "quien es jesucristo",
+    "que hizo jesus",
+    "por que murio jesus",
+    "por que jesus murio",
+    "quien es cristo"
+   ],
+   "respuestas": [
+    "{nombre}, Jesús es el Hijo de Dios que se hizo hombre, vivió sin pecado, murió en la cruz por nuestros pecados y resucitó al tercer día. Juan 14:6 dice: yo soy el camino, la verdad y la vida; nadie viene al Padre sino por mí.",
+    "{nombre}, Jesús es el Salvador del mundo. Murió en la cruz para pagar por nuestros pecados y resucitó con poder. Juan 3:16 dice que Dios amó tanto al mundo que dio a su Hijo unigénito, para que todo el que cree en él no se pierda, sino que tenga vida eterna."
+   ]
+  },
+  {
+   "palabras": [
+    "que es la trinidad",
+    "trinidad",
+    "padre hijo y espiritu",
+    "tres personas"
+   ],
+   "respuestas": [
+    "{nombre}, la Trinidad es un misterio hermoso: un solo Dios en tres personas, Padre, Hijo y Espíritu Santo. Lo vemos en el bautismo de Jesús y en Mateo 28:19, cuando manda bautizar en el nombre del Padre, del Hijo y del Espíritu Santo."
+   ]
+  },
+  {
+   "palabras": [
+    "quien es el espiritu santo",
+    "que es el espiritu santo",
+    "espiritu santo"
+   ],
+   "respuestas": [
+    "{nombre}, el Espíritu Santo es Dios mismo viviendo en el creyente: nos consuela, nos guía y nos da poder. Juan 14:26 dice que el Consolador, el Espíritu Santo, nos enseñará todas las cosas. Y Hechos 1:8: recibirán poder cuando el Espíritu Santo venga sobre ustedes."
+   ]
+  },
+  {
+   "palabras": [
+    "como orar",
+    "como se ora",
+    "como oro",
+    "como puedo orar",
+    "enseñame a orar",
+    "ensename a orar",
+    "aprender a orar",
+    "oracion correcta"
+   ],
+   "respuestas": [
+    "{nombre}, orar es hablar con Dios como con un Padre. No necesitas palabras perfectas: agradece, confiesa, pide y escucha. Jesús nos enseñó el Padre Nuestro en Mateo 6:9. Y 1 Tesalonicenses 5:17 dice: oren sin cesar. Hazlo con sencillez y sinceridad.",
+    "Muy buena pregunta, {nombre}. Una forma sencilla: primero alaba a Dios, luego agradece, después confiesa lo que pesa en tu corazón y por último presenta tus peticiones. Filipenses 4:6 dice: presenten sus peticiones a Dios con oración y acción de gracias."
+   ]
+  },
+  {
+   "palabras": [
+    "por que sufrimos",
+    "por que dios permite",
+    "por que existe el sufrimiento",
+    "por que hay maldad",
+    "por que pasan cosas malas",
+    "por que dios lo permitio",
+    "por que me pasa esto"
+   ],
+   "respuestas": [
+    "{nombre}, es una pregunta que muchos nos hacemos. La Biblia no promete una vida sin dolor, pero sí que Dios camina contigo. Juan 16:33 dice: en el mundo tendrán aflicción; pero confíen, yo he vencido al mundo. Y Salmo 34:18: cercano está el Señor a los quebrantados de corazón.",
+    "{nombre}, el dolor duele y Dios lo sabe. Él no se queda lejos: Isaías 41:10 dice no temas, yo estoy contigo. Y Romanos 8:28 promete que a los que aman a Dios, todas las cosas les ayudan a bien. No estás solo en esto."
+   ]
+  },
+  {
+   "palabras": [
+    "por que dios no responde",
+    "dios no me escucha",
+    "dios no me oye",
+    "dios no contesta",
+    "por que no me responde",
+    "dios me ignora",
+    "dios se olvido",
+    "dios se olvidó"
+   ],
+   "respuestas": [
+    "{nombre}, Dios sí te escucha, aunque a veces su respuesta tarda o es distinta a lo que esperamos. Isaías 55:9 dice que sus caminos son más altos que nuestros caminos. Salmo 34:15: los ojos del Señor están sobre los justos, y atentos sus oídos a su clamor. Sigue orando y confiando.",
+    "{nombre}, no te desanimes. Dios responde de tres maneras: sí, todavía no, o tengo algo mejor. Jeremías 33:3 dice: clama a mí, y yo te responderé, y te enseñaré cosas grandes y ocultas que tú no conoces."
+   ]
+  },
+  {
+   "palabras": [
+    "que hay despues de la muerte",
+    "que pasa cuando morimos",
+    "cielo existe",
+    "existe el cielo",
+    "como es el cielo",
+    "vida eterna",
+    "iremos al cielo"
+   ],
+   "respuestas": [
+    "{nombre}, la Biblia enseña que para quien cree en Jesús hay vida eterna con Dios. Juan 14:2 dice: en la casa de mi Padre muchas moradas hay. Y Apocalipsis 21:4: enjugará Dios toda lágrima de los ojos de ellos; y ya no habrá muerte, ni llanto, ni dolor."
+   ]
+  },
+  {
+   "palabras": [
+    "existe el infierno",
+    "que es el infierno",
+    "infierno existe",
+    "condenacion eterna"
+   ],
+   "respuestas": [
+    "{nombre}, la Biblia habla de la separación eterna de Dios para quien lo rechaza. Pero Dios no quiere eso para nadie: 2 Pedro 3:9 dice que él no quiere que ninguno se pierda, sino que todos procedan al arrepentimiento. Por eso Jesús vino a salvarnos."
+   ]
+  },
+  {
+   "palabras": [
+    "como ser salvo",
+    "como me salvo",
+    "como me convierto",
+    "como acepto a jesus",
+    "quiero aceptar a jesus",
+    "quiero recibir a jesus",
+    "oracion de salvacion",
+    "oración de salvación",
+    "quiero entregarle mi vida",
+    "entregar mi vida a dios",
+    "nacer de nuevo"
+   ],
+   "respuestas": [
+    "{nombre}, qué hermoso es que quieras eso. Romanos 10:9 dice: si confiesas con tu boca que Jesús es el Señor y crees en tu corazón que Dios lo resucitó, serás salvo. Repite conmigo: Señor Jesús, reconozco que soy pecador, creo que moriste por mí y resucitaste. Perdóname, entra en mi corazón y sé mi Señor y Salvador. Amén. Escribe amén si lo hiciste de corazón."
+   ]
+  },
+  {
+   "palabras": [
+    "como volver a dios",
+    "me alejé de dios",
+    "me aleje de dios",
+    "volver a la iglesia",
+    "estoy alejado",
+    "estoy alejada",
+    "backslide",
+    "me enfrie",
+    "me enfrié"
+   ],
+   "respuestas": [
+    "{nombre}, Dios te espera con los brazos abiertos. En Lucas 15:20, cuando el hijo pródigo aún estaba lejos, su padre lo vio, corrió y lo abrazó. Así es Dios contigo. Vuelve hoy, sin miedo: 1 Juan 1:9 dice que si confesamos nuestros pecados, él es fiel y justo para perdonarnos."
+   ]
+  },
+  {
+   "palabras": [
+    "dios me perdona",
+    "dios perdona todo",
+    "hay perdon para mi",
+    "dios me perdonara",
+    "perdon de dios",
+    "pecado imperdonable"
+   ],
+   "respuestas": [
+    "{nombre}, sí. La sangre de Jesús limpia todo pecado de quien se arrepiente. Isaías 1:18 dice: aunque sus pecados sean como la grana, como la nieve serán emblanquecidos. Y Salmo 103:12: cuanto está lejos el oriente del occidente, hizo alejar de nosotros nuestras rebeliones."
+   ]
+  },
+  {
+   "palabras": [
+    "que es el pecado",
+    "que es pecar",
+    "que significa pecado"
+   ],
+   "respuestas": [
+    "{nombre}, pecado es todo lo que nos aleja de Dios: lo que pensamos, decimos o hacemos contra su voluntad. Romanos 3:23 dice que todos pecamos y estamos destituidos de la gloria de Dios, pero Romanos 6:23 completa: la dádiva de Dios es vida eterna en Cristo Jesús."
+   ]
+  },
+  {
+   "palabras": [
+    "que es la gracia",
+    "que significa gracia",
+    "que es gracia"
+   ],
+   "respuestas": [
+    "{nombre}, la gracia es el favor de Dios que no merecemos. Efesios 2:8 dice: por gracia ustedes han sido salvados mediante la fe; esto no procede de ustedes, sino que es don de Dios. No lo ganamos: lo recibimos con gratitud."
+   ]
+  },
+  {
+   "palabras": [
+    "que es la fe",
+    "que significa fe",
+    "que es tener fe",
+    "como tener fe",
+    "aumentar la fe"
+   ],
+   "respuestas": [
+    "{nombre}, Hebreos 11:1 dice: la fe es la certeza de lo que se espera, la convicción de lo que no se ve. Es confiar en Dios aunque no veamos todavía la respuesta. Y Romanos 10:17: la fe viene por el oír, y el oír por la palabra de Dios. Lee la Biblia y tu fe crecerá."
+   ]
+  },
+  {
+   "palabras": [
+    "que significa amen",
+    "que quiere decir amen",
+    "por que decimos amen",
+    "significado de amen"
+   ],
+   "respuestas": [
+    "{nombre}, amén significa así sea, es verdad, estoy de acuerdo. Cuando decimos amén, hacemos nuestra la oración y confiamos en que Dios la oye. ¡Escríbelo en el chat ahora mismo si estás de acuerdo con lo que oramos!"
+   ]
+  },
+  {
+   "palabras": [
+    "que significa aleluya",
+    "que quiere decir aleluya",
+    "aleluya significa"
+   ],
+   "respuestas": [
+    "{nombre}, aleluya significa alaben al Señor. Es una palabra de alabanza que viene del hebreo. Salmo 150:6 dice: todo lo que respira alabe al Señor. ¡Aleluya!"
+   ]
+  },
+  {
+   "palabras": [
+    "por donde empiezo a leer la biblia",
+    "como leer la biblia",
+    "por donde empezar la biblia",
+    "que libro leer primero",
+    "quiero leer la biblia",
+    "leer la biblia"
+   ],
+   "respuestas": [
+    "{nombre}, te recomiendo empezar por el Evangelio de Juan para conocer a Jesús, luego Salmos para tu corazón, Proverbios para la sabiduría y Romanos para entender el evangelio. Lee un poco cada día y pídele al Espíritu Santo que te hable. Salmo 119:105 dice: lámpara es a mis pies tu palabra."
+   ]
+  },
+  {
+   "palabras": [
+    "cuantos libros tiene la biblia",
+    "cuantos libros hay en la biblia",
+    "cuantos capitulos tiene la biblia",
+    "que es la biblia",
+    "quien escribio la biblia"
+   ],
+   "respuestas": [
+    "{nombre}, la Biblia que usamos tiene 66 libros: 39 del Antiguo Testamento y 27 del Nuevo. Fue escrita por unos cuarenta autores durante mil quinientos años, y 2 Timoteo 3:16 dice que toda la Escritura es inspirada por Dios."
+   ]
+  },
+  {
+   "palabras": [
+    "que es el bautismo",
+    "necesito bautizarme",
+    "debo bautizarme",
+    "bautizo",
+    "para que bautizarse"
+   ],
+   "respuestas": [
+    "{nombre}, el bautismo es el paso público de quien ya creyó en Jesús: simboliza morir al pasado y nacer a una vida nueva. Hechos 2:38 dice: arrepiéntanse y bautícense cada uno en el nombre de Jesucristo. Si crees, anímate a darlo."
+   ]
+  },
+  {
+   "palabras": [
+    "que es el ayuno",
+    "como ayunar",
+    "debo ayunar",
+    "para que sirve el ayuno",
+    "ayuno"
+   ],
+   "respuestas": [
+    "{nombre}, el ayuno es apartar un tiempo de comida u otra cosa para buscar a Dios con más atención. Jesús dijo en Mateo 6:17: cuando ayunes, unge tu cabeza y lava tu rostro, para que no lo vean los hombres. Es algo entre tú y Dios; si tu salud lo requiere, consulta a tu médico."
+   ]
+  },
+  {
+   "palabras": [
+    "que es el diezmo",
+    "debo diezmar",
+    "diezmar",
+    "que es la ofrenda",
+    "dar ofrenda"
+   ],
+   "respuestas": [
+    "{nombre}, el diezmo es devolver a Dios la décima parte de lo que él nos da, como gratitud y confianza. Malaquías 3:10 habla de traer los diezmos al alfolí. Y 2 Corintios 9:7 aclara que cada uno dé como propuso en su corazón, no de mala gana ni por obligación, porque Dios ama al que da con alegría."
+   ]
+  },
+  {
+   "palabras": [
+    "que es la santa cena",
+    "santa cena",
+    "comunion",
+    "que es la comunion"
+   ],
+   "respuestas": [
+    "{nombre}, la Santa Cena recuerda el sacrificio de Jesús: el pan representa su cuerpo y la copa su sangre. En 1 Corintios 11:26 dice: cada vez que comen este pan y beben esta copa, anuncian la muerte del Señor hasta que él venga."
+   ]
+  },
+  {
+   "palabras": [
+    "cuales son los diez mandamientos",
+    "los diez mandamientos",
+    "los 10 mandamientos",
+    "mandamientos de dios"
+   ],
+   "respuestas": [
+    "{nombre}, los diez mandamientos están en Éxodo 20: no tener otros dioses, no hacer ídolos, no tomar el nombre de Dios en vano, guardar el día de reposo, honrar a padre y madre, no matar, no cometer adulterio, no robar, no dar falso testimonio y no codiciar. Jesús los resumió en amar a Dios y amar al prójimo."
+   ]
+  },
+  {
+   "palabras": [
+    "cual es el mandamiento mas importante",
+    "el mayor mandamiento",
+    "que es lo mas importante para dios"
+   ],
+   "respuestas": [
+    "{nombre}, Jesús lo dijo claro en Mateo 22:37-39: amarás al Señor tu Dios con todo tu corazón, con toda tu alma y con toda tu mente; y amarás a tu prójimo como a ti mismo. De ahí depende toda la ley."
+   ]
+  },
+  {
+   "palabras": [
+    "fruto del espiritu",
+    "frutos del espiritu",
+    "cuales son los frutos del espiritu"
+   ],
+   "respuestas": [
+    "{nombre}, Gálatas 5:22-23 dice: el fruto del Espíritu es amor, gozo, paz, paciencia, amabilidad, bondad, fidelidad, mansedumbre y dominio propio. ¿Cuál de esos quieres que Dios haga crecer más en ti? Escríbelo."
+   ]
+  },
+  {
+   "palabras": [
+    "armadura de dios",
+    "que es la armadura"
+   ],
+   "respuestas": [
+    "{nombre}, Efesios 6 habla de la armadura de Dios: el cinturón de la verdad, la coraza de justicia, el calzado del evangelio, el escudo de la fe, el casco de la salvación y la espada del Espíritu, que es la Palabra de Dios. Vístela cada día en oración."
+   ]
+  },
+  {
+   "palabras": [
+    "existe el diablo",
+    "existe satanas",
+    "que es satanas",
+    "demonios existen",
+    "existen los demonios",
+    "brujeria",
+    "brujería",
+    "hechizo",
+    "mal de ojo",
+    "envidia espiritual",
+    "maldicion",
+    "maldición"
+   ],
+   "respuestas": [
+    "{nombre}, la Biblia dice que el enemigo existe, pero Cristo ya lo venció en la cruz. Santiago 4:7 dice: sométanse a Dios; resistan al diablo, y él huirá de ustedes. Y 1 Juan 4:4: mayor es el que está en ustedes que el que está en el mundo. En Cristo no tienes que temer."
+   ]
+  },
+  {
+   "palabras": [
+    "existen los angeles",
+    "que son los angeles",
+    "angeles"
+   ],
+   "respuestas": [
+    "{nombre}, los ángeles son seres espirituales que sirven a Dios. Salmo 91:11 dice: a sus ángeles mandará acerca de ti, que te guarden en todos tus caminos. Y Hebreos 1:14 los llama espíritus ministradores enviados para servir a los que heredarán la salvación."
+   ]
+  },
+  {
+   "palabras": [
+    "que es la cruz",
+    "por que la cruz",
+    "significado de la cruz"
+   ],
+   "respuestas": [
+    "{nombre}, la cruz es el lugar donde Jesús pagó por nuestros pecados. Romanos 5:8 dice: Dios muestra su amor para con nosotros en que siendo aún pecadores, Cristo murió por nosotros. Por eso la cruz es símbolo de amor y de victoria."
+   ]
+  },
+  {
+   "palabras": [
+    "jesus resucito",
+    "la resurreccion",
+    "resurrección de jesus",
+    "semana santa"
+   ],
+   "respuestas": [
+    "{nombre}, ¡Cristo resucitó! 1 Corintios 15:3-4 dice que Cristo murió por nuestros pecados, fue sepultado y resucitó al tercer día conforme a las Escrituras. Esa es la base de nuestra fe y nuestra esperanza. ¡Aleluya!"
+   ]
+  },
+  {
+   "palabras": [
+    "nacimiento de jesus",
+    "por que se celebra la navidad"
+   ],
+   "respuestas": [
+    "{nombre}, la Navidad recuerda que Dios se hizo hombre. Lucas 2:11 dice: os ha nacido hoy, en la ciudad de David, un Salvador, que es Cristo el Señor. Es tiempo de gratitud, familia y de recordar el mayor regalo: Jesús."
+   ]
+  },
+  {
+   "palabras": [
+    "cuando vuelve jesus",
+    "segunda venida",
+    "cuando viene cristo",
+    "fin del mundo",
+    "apocalipsis"
+   ],
+   "respuestas": [
+    "{nombre}, Jesús prometió volver. Hechos 1:11 dice que así como se fue, vendrá. Y Mateo 24:36 aclara que nadie sabe el día ni la hora. Por eso nos toca vivir cada día fieles y con esperanza, no con miedo."
+   ]
+  },
+  {
+   "palabras": [
+    "para que vivo",
+    "cual es mi proposito",
+    "proposito de mi vida",
+    "para que estoy aqui",
+    "para que naci",
+    "que quiere dios de mi",
+    "voluntad de dios"
+   ],
+   "respuestas": [
+    "{nombre}, Dios te creó con un propósito. Jeremías 29:11 dice: yo sé los planes que tengo para ustedes, planes de bienestar y no de calamidad, para darles un futuro y una esperanza. Búscalo en oración, en su Palabra y sirviendo a otros."
+   ]
+  },
+  {
+   "palabras": [
+    "dios existe los milagros",
+    "los milagros existen",
+    "hay milagros",
+    "todavia hay milagros",
+    "creen en milagros"
+   ],
+   "respuestas": [
+    "{nombre}, claro que sí. Hebreos 13:8 dice: Jesucristo es el mismo ayer, hoy y por los siglos. El Dios que abrió el mar sigue obrando hoy. Escribe tu testimonio si has visto un milagro."
+   ]
+  },
+  {
+   "palabras": [
+    "dios me ama",
+    "dios me quiere",
+    "dios se acuerda de mi",
+    "le importo a dios",
+    "dios me ve",
+    "soy importante para dios"
+   ],
+   "respuestas": [
+    "{nombre}, Dios te ama con amor eterno. Jeremías 31:3 dice: con amor eterno te he amado. Y Romanos 8:38-39 asegura que nada podrá separarnos del amor de Dios que es en Cristo Jesús. Eres vista y amada."
+   ]
+  },
+  {
+   "palabras": [
+    "que es la iglesia",
+    "necesito ir a la iglesia",
+    "por que ir a la iglesia",
+    "congregarme"
+   ],
+   "respuestas": [
+    "{nombre}, la iglesia no es solo un edificio: es la familia de los creyentes. Hebreos 10:25 nos anima a no dejar de congregarnos. Busca una iglesia cercana donde se enseñe la Biblia y te acompañen en tu fe."
+   ]
+  },
+  {
+   "palabras": [
+    "que es la oracion del padre nuestro",
+    "oracion del padre nuestro",
+    "reza el padre nuestro",
+    "rezar padre nuestro"
+   ],
+   "respuestas": [
+    "{nombre}, oremos juntos: Padre nuestro que estás en el cielo, santificado sea tu nombre. Venga tu reino. Hágase tu voluntad, así en la tierra como en el cielo. Danos hoy nuestro pan de cada día. Perdónanos nuestras deudas, como también nosotros perdonamos a nuestros deudores. No nos metas en tentación, mas líbranos del mal. Porque tuyo es el reino, el poder y la gloria, por siempre. Amén."
+   ]
+  },
+  {
+   "palabras": [
+    "salmo 23",
+    "el señor es mi pastor",
+    "salmo del pastor"
+   ],
+   "respuestas": [
+    "{nombre}, el Salmo 23 dice: el Señor es mi pastor; nada me faltará. En lugares de delicados pastos me hará descansar; junto a aguas de reposo me pastoreará. Confortará mi alma. Aunque ande en valle de sombra de muerte, no temeré mal alguno, porque tú estarás conmigo. Amén."
+   ]
+  },
+  {
+   "palabras": [
+    "cuantos años tiene la iglesia",
+    "en que denominacion",
+    "que religion",
+    "de que religion",
+    "eres catolico",
+    "eres evangelico",
+    "eres cristiano"
+   ],
+   "respuestas": [
+    "{nombre}, somos una iglesia cristiana que cree en Jesucristo como Señor y Salvador y en la Biblia como Palabra de Dios. Aquí todos son bienvenidos, vengan de donde vengan."
+   ]
+  },
+  {
+   "palabras": [
+    "horario",
+    "a que hora",
+    "cuando es el servicio",
+    "cuando hay live",
+    "cuando transmiten",
+    "que dias"
+   ],
+   "respuestas": [
+    "{nombre}, aquí estamos en vivo para orar y compartir la Palabra. Sigue nuestra cuenta y activa las notificaciones para enterarte cada vez que iniciamos. Dios te bendiga."
+   ]
+  },
+  {
+   "palabras": [
+    "puedo orar por mis muertos",
+    "orar por los difuntos",
+    "donde estan los muertos",
+    "mi familiar murio y esta en el cielo"
+   ],
+   "respuestas": [
+    "{nombre}, lo siento mucho por tu pérdida. Podemos entregar a Dios a nuestros seres queridos, porque él es justo y misericordioso. Y a ti, que quedas, te dice Salmo 34:18: cercano está el Señor a los quebrantados de corazón. Que su consuelo te abrace hoy."
+   ]
+  },
+  {
+   "palabras": [
+    "dios castiga",
+    "dios me esta castigando",
+    "es un castigo de dios"
+   ],
+   "respuestas": [
+    "{nombre}, Dios corrige a sus hijos con amor, pero no se goza en tu dolor. Lamentaciones 3:33 dice que él no aflige ni entristece voluntariamente a los hijos de los hombres. Y en Romanos 8:1: ninguna condenación hay para los que están en Cristo Jesús."
+   ]
+  },
+  {
+   "palabras": [
+    "como se que dios me habla",
+    "como escuchar a dios",
+    "como oir la voz de dios",
+    "dios me habla"
+   ],
+   "respuestas": [
+    "{nombre}, Dios habla principalmente por su Palabra, por el Espíritu Santo en la oración y a través de la paz en el corazón. Juan 10:27 dice: mis ovejas oyen mi voz, y yo las conozco, y me siguen. Lee, ora y espera con calma; y todo lo que oigas debe coincidir con la Biblia."
+   ]
+  },
+  {
+   "palabras": [
+    "que es el pecado de los demas",
+    "como perdonar",
+    "no puedo perdonar",
+    "como perdono",
+    "perdonar a alguien"
+   ],
+   "respuestas": [
+    "{nombre}, perdonar es una decisión y a veces un proceso. Colosenses 3:13 dice: soportándose unos a otros y perdonándose, de la manera que Cristo los perdonó. No lo haces por quien te hirió, sino para liberarte tú. Pídele a Dios fuerzas y él te ayudará."
+   ]
+  },
+  {
+   "palabras": [
+    "navidad",
+    "feliz navidad"
+   ],
+   "respuestas": [
+    "{nombre}, ¡feliz Navidad! Lucas 2:11 dice: os ha nacido hoy un Salvador, que es Cristo el Señor. Que esta fecha te llene de paz y de gratitud por el mayor regalo: Jesús."
+   ]
   }
  ],
  "crisis": {
@@ -994,7 +2067,27 @@
   "Dime en una palabra cómo te sientes hoy. Vamos a orar por lo que escribas.",
   "Si esta palabra te habla al corazón, escribe yo recibo. Dios tiene algo para ti.",
   "Toca el corazón si hoy decides confiar en Dios, aunque no entiendas todo.",
-  "Escribe un amén bien grande si crees que lo mejor de Dios aún está por venir."
+  "Escribe un amén bien grande si crees que lo mejor de Dios aún está por venir.",
+  "Escribe en el chat una palabra que describa lo que Dios ha hecho en tu vida este año.",
+  "Cuéntame en los comentarios: ¿cuál es tu versículo favorito de la Biblia? Quiero leer varios.",
+  "Si hoy sientes paz en tu corazón, escribe paz en el chat.",
+  "Escribe el nombre de alguien por quien quieras que oremos. Los iremos mencionando.",
+  "Dime de qué país o ciudad nos ves, que quiero bendecirte por tu nombre.",
+  "Si crees que Dios es fiel aunque no entiendas el proceso, escribe fiel en el chat.",
+  "Comparte este live con una persona que necesite una palabra hoy. Mientras más compartamos, más corazones tocamos.",
+  "Escribe un gracias a Dios por algo que tengas hoy, por pequeño que sea.",
+  "Dime en una palabra cómo te sientes hoy y oramos por eso.",
+  "Si hoy estás agradecido, escribe gloria a Dios para que todos lo declaremos juntos.",
+  "Toca el corazón del live si hoy quieres declarar que Dios está contigo.",
+  "¿Quién está orando con nosotros desde su casa? Escribe presente y tu nombre.",
+  "Escribe sí, Señor, si hoy decides confiar en Dios con tu situación.",
+  "Si Dios te ha sostenido en un momento difícil, escribe tu testimonio en una línea.",
+  "Escribe amén si crees que lo mejor está por venir.",
+  "Pídele a un familiar que se una a este live y escriban amén juntos.",
+  "Dime cuál es la petición que más pesa en tu corazón y la oramos ahora mismo.",
+  "Escribe aleluya si hoy quieres alabar a Dios con nosotros.",
+  "Si crees que Dios es capaz de hacer un milagro en tu casa, escribe creo.",
+  "Cierra los ojos un momento, respira hondo y escribe listo cuando estés conmigo en oración."
  ],
  "valores": [
   {
@@ -1226,6 +2319,96 @@
    "valor": "la luz",
    "ref": "Mateo 5:16",
    "texto": "brille su luz delante de los demás, para que vean sus buenas obras"
+  },
+  {
+   "valor": "la gracia",
+   "ref": "Efesios 2:8",
+   "texto": "por gracia ustedes han sido salvados mediante la fe; esto no procede de ustedes, sino que es don de Dios"
+  },
+  {
+   "valor": "la misericordia de Dios",
+   "ref": "Lamentaciones 3:22-23",
+   "texto": "las misericordias del Señor nunca terminan; nuevas son cada mañana; grande es su fidelidad"
+  },
+  {
+   "valor": "el gozo",
+   "ref": "Nehemías 8:10",
+   "texto": "el gozo del Señor es su fortaleza"
+  },
+  {
+   "valor": "la perseverancia",
+   "ref": "Gálatas 6:9",
+   "texto": "no nos cansemos de hacer el bien, porque a su debido tiempo cosecharemos si no nos damos por vencidos"
+  },
+  {
+   "valor": "la alabanza",
+   "ref": "Salmo 150:6",
+   "texto": "todo lo que respira alabe al Señor"
+  },
+  {
+   "valor": "la adoración",
+   "ref": "Juan 4:24",
+   "texto": "Dios es espíritu, y los que lo adoran deben adorarlo en espíritu y en verdad"
+  },
+  {
+   "valor": "la confianza en Dios",
+   "ref": "Proverbios 3:5",
+   "texto": "confía en el Señor con todo tu corazón y no te apoyes en tu propia prudencia"
+  },
+  {
+   "valor": "el descanso",
+   "ref": "Mateo 11:28",
+   "texto": "vengan a mí todos los que están cansados y cargados, y yo les daré descanso"
+  },
+  {
+   "valor": "tu identidad en Dios",
+   "ref": "Salmo 139:14",
+   "texto": "te alabo porque soy una creación admirable; maravillosas son tus obras"
+  },
+  {
+   "valor": "el propósito",
+   "ref": "Jeremías 29:11",
+   "texto": "yo sé los planes que tengo para ustedes, planes de bienestar y no de calamidad"
+  },
+  {
+   "valor": "la restauración",
+   "ref": "Joel 2:25",
+   "texto": "yo les compensaré por los años que se comió la langosta"
+  },
+  {
+   "valor": "la libertad",
+   "ref": "Juan 8:36",
+   "texto": "si el Hijo los libera, serán verdaderamente libres"
+  },
+  {
+   "valor": "el amor al prójimo",
+   "ref": "Mateo 22:39",
+   "texto": "amarás a tu prójimo como a ti mismo"
+  },
+  {
+   "valor": "la protección de Dios",
+   "ref": "Salmo 121:7",
+   "texto": "el Señor te guardará de todo mal; él guardará tu alma"
+  },
+  {
+   "valor": "la fidelidad de Dios",
+   "ref": "Deuteronomio 7:9",
+   "texto": "reconoce que el Señor tu Dios es Dios fiel, que guarda el pacto y la misericordia por mil generaciones"
+  },
+  {
+   "valor": "el temor de Dios",
+   "ref": "Proverbios 9:10",
+   "texto": "el principio de la sabiduría es el temor del Señor"
+  },
+  {
+   "valor": "la palabra de Dios",
+   "ref": "Salmo 119:105",
+   "texto": "lámpara es a mis pies tu palabra y lumbrera a mi camino"
+  },
+  {
+   "valor": "la esperanza eterna",
+   "ref": "Apocalipsis 21:4",
+   "texto": "enjugará Dios toda lágrima de los ojos de ellos; y ya no habrá muerte, ni llanto, ni dolor"
   }
  ],
  "reflexionValor": [
@@ -1529,6 +2712,260 @@
    "acepta": [
     "zacarias"
    ]
+  },
+  {
+   "pregunta": "¿Cuántos días y noches llovió durante el diluvio?",
+   "respuesta": "Cuarenta",
+   "acepta": [
+    "40",
+    "cuarenta"
+   ]
+  },
+  {
+   "pregunta": "¿Quién fue el primer rey de Israel?",
+   "respuesta": "Saúl",
+   "acepta": [
+    "saul"
+   ]
+  },
+  {
+   "pregunta": "¿Qué rey pidió sabiduría a Dios?",
+   "respuesta": "Salomón",
+   "acepta": [
+    "salomon"
+   ]
+  },
+  {
+   "pregunta": "¿Quién bautizó a Jesús?",
+   "respuesta": "Juan el Bautista",
+   "acepta": [
+    "juan",
+    "juan el bautista",
+    "bautista"
+   ]
+  },
+  {
+   "pregunta": "¿Quién traicionó a Jesús?",
+   "respuesta": "Judas",
+   "acepta": [
+    "judas",
+    "judas iscariote"
+   ]
+  },
+  {
+   "pregunta": "¿Quién fue el apóstol que antes perseguía a los cristianos?",
+   "respuesta": "Pablo",
+   "acepta": [
+    "pablo",
+    "saulo"
+   ]
+  },
+  {
+   "pregunta": "¿Cómo se llama el último libro de la Biblia?",
+   "respuesta": "Apocalipsis",
+   "acepta": [
+    "apocalipsis"
+   ]
+  },
+  {
+   "pregunta": "¿Cómo se llama el primer libro de la Biblia?",
+   "respuesta": "Génesis",
+   "acepta": [
+    "genesis"
+   ]
+  },
+  {
+   "pregunta": "¿Quién dividió el mar Rojo con la vara?",
+   "respuesta": "Moisés",
+   "acepta": [
+    "moises"
+   ]
+  },
+  {
+   "pregunta": "¿Cuántos mandamientos recibió Moisés?",
+   "respuesta": "Diez",
+   "acepta": [
+    "10",
+    "diez"
+   ]
+  },
+  {
+   "pregunta": "¿Quién fue la mujer que se convirtió en madre de Samuel?",
+   "respuesta": "Ana",
+   "acepta": [
+    "ana"
+   ]
+  },
+  {
+   "pregunta": "¿Qué hombre fuerte perdió su fuerza al cortarle el cabello?",
+   "respuesta": "Sansón",
+   "acepta": [
+    "sanson"
+   ]
+  },
+  {
+   "pregunta": "¿Quién era la abuela de Timoteo?",
+   "respuesta": "Loida",
+   "acepta": [
+    "loida"
+   ]
+  },
+  {
+   "pregunta": "¿Quién fue la mujer que salvó a su pueblo siendo reina?",
+   "respuesta": "Ester",
+   "acepta": [
+    "ester"
+   ]
+  },
+  {
+   "pregunta": "¿Cuántos libros tiene el Nuevo Testamento?",
+   "respuesta": "Veintisiete",
+   "acepta": [
+    "27",
+    "veintisiete"
+   ]
+  },
+  {
+   "pregunta": "¿Quién escribió la mayoría de los Salmos?",
+   "respuesta": "David",
+   "acepta": [
+    "david"
+   ]
+  },
+  {
+   "pregunta": "¿Qué ciudad cayó al sonar las trompetas y gritar el pueblo?",
+   "respuesta": "Jericó",
+   "acepta": [
+    "jerico"
+   ]
+  },
+  {
+   "pregunta": "¿Quién fue el discípulo que dudó de la resurrección de Jesús?",
+   "respuesta": "Tomás",
+   "acepta": [
+    "tomas"
+   ]
+  },
+  {
+   "pregunta": "¿Qué animal habló con Balaam?",
+   "respuesta": "Una burra",
+   "acepta": [
+    "burra",
+    "asna",
+    "burro",
+    "asno"
+   ]
+  },
+  {
+   "pregunta": "¿Cuántos panes y peces usó Jesús para alimentar a cinco mil?",
+   "respuesta": "Cinco panes y dos peces",
+   "acepta": [
+    "5 panes",
+    "cinco panes",
+    "5 panes y 2 peces",
+    "cinco panes y dos peces"
+   ]
+  },
+  {
+   "pregunta": "¿En qué monte recibió Moisés los diez mandamientos?",
+   "respuesta": "Sinaí",
+   "acepta": [
+    "sinai"
+   ]
+  },
+  {
+   "pregunta": "¿Quién fue el hijo de Abraham que casi fue sacrificado?",
+   "respuesta": "Isaac",
+   "acepta": [
+    "isaac"
+   ]
+  },
+  {
+   "pregunta": "¿Cómo se llamaba el hermano gemelo de Jacob?",
+   "respuesta": "Esaú",
+   "acepta": [
+    "esau"
+   ]
+  },
+  {
+   "pregunta": "¿Qué jardín fue el hogar de Adán y Eva?",
+   "respuesta": "Edén",
+   "acepta": [
+    "eden"
+   ]
+  },
+  {
+   "pregunta": "¿Quién fue el primer asesino de la Biblia?",
+   "respuesta": "Caín",
+   "acepta": [
+    "cain"
+   ]
+  },
+  {
+   "pregunta": "¿Quién construyó el templo de Jerusalén?",
+   "respuesta": "Salomón",
+   "acepta": [
+    "salomon"
+   ]
+  },
+  {
+   "pregunta": "¿A quién resucitó Jesús después de cuatro días en la tumba?",
+   "respuesta": "Lázaro",
+   "acepta": [
+    "lazaro"
+   ]
+  },
+  {
+   "pregunta": "¿Quién fue el discípulo amado que escribió el Apocalipsis?",
+   "respuesta": "Juan",
+   "acepta": [
+    "juan"
+   ]
+  },
+  {
+   "pregunta": "¿Qué cantidad de años estuvo Israel en el desierto?",
+   "respuesta": "Cuarenta",
+   "acepta": [
+    "40",
+    "cuarenta"
+   ]
+  },
+  {
+   "pregunta": "¿Quién fue la mujer moabita fiel a su suegra Noemí?",
+   "respuesta": "Rut",
+   "acepta": [
+    "rut",
+    "ruth"
+   ]
+  },
+  {
+   "pregunta": "¿Qué profeta subió al cielo en un carro de fuego?",
+   "respuesta": "Elías",
+   "acepta": [
+    "elias"
+   ]
+  },
+  {
+   "pregunta": "¿Quién fue el cobrador de impuestos que subió a un sicómoro para ver a Jesús?",
+   "respuesta": "Zaqueo",
+   "acepta": [
+    "zaqueo"
+   ]
+  },
+  {
+   "pregunta": "¿Cuál es el versículo más corto de la Biblia?",
+   "respuesta": "Jesús lloró",
+   "acepta": [
+    "jesus lloro",
+    "lloro"
+   ]
+  },
+  {
+   "pregunta": "¿Quién fue el padre de Juan el Bautista?",
+   "respuesta": "Zacarías",
+   "acepta": [
+    "zacarias"
+   ]
   }
  ],
  "triviaIntro": [
@@ -1720,7 +3157,9 @@
   "¡Muchas gracias, {nombre}, por {regalo}! Dios te bendiga grandemente.",
   "{nombre}, gracias de corazón por {regalo}. Eres una bendición para este live.",
   "¡Qué bendición, {nombre}! Gracias por {regalo}. Dios ve tu generosidad.",
-  "Gracias, {nombre}, por {regalo}. Que el Señor te lo multiplique."
+  "Gracias, {nombre}, por {regalo}. Que el Señor te lo multiplique.",
+  "¡Gracias de corazón, {nombre}, por {regalo}! Dios multiplique tu generosidad.",
+  "¡Dios te bendiga, {nombre}! Gracias por {regalo}; tu gesto toca este ministerio."
  ],
  "palabrasJesus": [
   {
@@ -1770,13 +3209,75 @@
   {
    "ref": "Mateo 25:40",
    "texto": "todo lo que hicieron por uno de estos mis hermanos más pequeños, por mí lo hicieron"
+  },
+  {
+   "ref": "Juan 8:12",
+   "texto": "yo soy la luz del mundo; el que me sigue no andará en tinieblas, sino que tendrá la luz de la vida"
+  },
+  {
+   "ref": "Juan 6:35",
+   "texto": "yo soy el pan de vida; el que a mí viene nunca tendrá hambre"
+  },
+  {
+   "ref": "Juan 11:25",
+   "texto": "yo soy la resurrección y la vida; el que cree en mí, aunque esté muerto, vivirá"
+  },
+  {
+   "ref": "Mateo 6:34",
+   "texto": "no se afanen por el día de mañana, porque el día de mañana traerá su propio afán"
+  },
+  {
+   "ref": "Marcos 9:23",
+   "texto": "al que cree todo le es posible"
+  },
+  {
+   "ref": "Mateo 17:20",
+   "texto": "si tuvieran fe como un grano de mostaza, nada les será imposible"
+  },
+  {
+   "ref": "Juan 15:5",
+   "texto": "yo soy la vid, ustedes los pámpanos; el que permanece en mí y yo en él, ese lleva mucho fruto"
+  },
+  {
+   "ref": "Juan 13:34",
+   "texto": "que se amen unos a otros; como yo los he amado"
+  },
+  {
+   "ref": "Mateo 5:9",
+   "texto": "bienaventurados los pacificadores, porque ellos serán llamados hijos de Dios"
+  },
+  {
+   "ref": "Mateo 18:20",
+   "texto": "donde dos o tres se reúnen en mi nombre, allí estoy yo en medio de ellos"
+  },
+  {
+   "ref": "Lucas 12:7",
+   "texto": "los cabellos de su cabeza están todos contados; no teman, ustedes valen más que muchos pajarillos"
+  },
+  {
+   "ref": "Mateo 5:16",
+   "texto": "así brille su luz delante de los hombres, para que vean sus buenas obras y glorifiquen a su Padre"
+  },
+  {
+   "ref": "Juan 14:1",
+   "texto": "no se turbe su corazón; crean en Dios, crean también en mí"
+  },
+  {
+   "ref": "Apocalipsis 3:20",
+   "texto": "yo estoy a la puerta y llamo; si alguno oye mi voz y abre la puerta, entraré a él"
+  },
+  {
+   "ref": "Juan 3:16",
+   "texto": "de tal manera amó Dios al mundo, que ha dado a su Hijo unigénito, para que todo aquel que en él cree no se pierda, mas tenga vida eterna"
   }
  ],
  "regalosOracion": [
   "Padre celestial, bendice a {nombre}. Multiplica lo que sembró, guarda su casa y su salud, y llénalo de tu paz. En el nombre de Jesús, amén.",
   "Señor, te pedimos por {nombre}: abre puertas que nadie puede cerrar, protege a su familia y cumple los sueños que pusiste en su corazón. En el nombre de Jesús, amén.",
   "Dios amado, cuida a {nombre} y a todos los suyos. Que no le falte provisión, ni alegría, ni tu presencia. Te lo pedimos en el nombre de Jesús, amén.",
-  "Padre, honra la generosidad de {nombre}. Dale sabiduría, fortaleza y cada cosa buena que necesita esta semana. En el nombre de Jesús, amén."
+  "Padre, honra la generosidad de {nombre}. Dale sabiduría, fortaleza y cada cosa buena que necesita esta semana. En el nombre de Jesús, amén.",
+  "Señor, honra la generosidad de {nombre}. Cuida su familia, bendice su trabajo y abre puertas que nadie pueda cerrar. En el nombre de Jesús, amén.",
+  "Padre amado, recompensa a {nombre} por su corazón generoso. Que no le falte provisión, salud ni paz. Amén."
  ],
  "regalosCierre": [
   "Familia, escriban amén por {nombre}.",
@@ -1798,7 +3299,10 @@
   "Si esta palabra te está tocando, no te vayas. Dios no te trajo aquí por casualidad. Escribe yo recibo en el chat.",
   "Familia, un momento: toca el botón de seguir para que no te pierdas los próximos lives de oración, y quédate hasta el final, que vamos a cerrar con una bendición para todos.",
   "Dile a alguien que necesite oración que entre a este live ahora mismo. Compartir este live puede ser la bendición de alguien hoy.",
-  "Quédate hasta el final, porque al terminar voy a declarar una bendición sobre todos los que estén aquí. Y escribe amén para recibirla."
+  "Quédate hasta el final, porque al terminar voy a declarar una bendición sobre todos los que estén aquí. Y escribe amén para recibirla.",
+  "Tengo una palabra de Dios preparada para esta noche, y puede ser justo lo que necesitas. Quédate hasta el final.",
+  "No te vayas todavía: en unos minutos vamos a orar nombre por nombre. Escribe el tuyo en el chat.",
+  "Dios tiene un mensaje para ti hoy. No lo sé yo, lo sabe él. Quédate y escucha con el corazón abierto."
  ],
  "oracionTodos": [
   "Ahora vamos a orar por todos los que están aquí. Cierra los ojos un momento y repite conmigo. Padre celestial, bendice a cada persona que está en este live. Toca sus familias, sus finanzas, su salud y su corazón. Que sientan tu paz y tu presencia hoy. En el nombre de Jesús, amén. Escribe amén si lo recibes.",

@@ -287,6 +287,7 @@
     const k = $('keyIn').value.trim(), e = document.querySelector('[data-k="tiktok.eulerKey"]').value.trim();
     if (!u) { toast('Escribe tu usuario de TikTok'); return; }
     if (!k && !e && !config.tiktok?.tiktoolKey) { toast('Pega tu key de Tik.Tools'); return; }
+    try { const o = JSON.parse(localStorage.getItem('pv_tk') || '{}'); localStorage.setItem('pv_tk', JSON.stringify({ u, k: k && !/^•+$/.test(k) ? k : o.k || '', e: e || o.e || '' })); } catch {}
     send('connect', { tiktok: { username: u, tiktoolKey: k, eulerKey: e } });
     toast('Conectando… mira el estado arriba');
   }
@@ -404,7 +405,11 @@
       case 'diag': addDiag(m.line); break;
       case 'hello':
         if (window.__build && m.build && window.__build !== m.build) { location.reload(); return; } window.__build = m.build;
-        config = m.config; fillFields(); renderQueue(m.queue || []); (m.log || []).forEach(addLog); { const dd = $('diag'); if (dd) dd.dataset.init = ''; } (m.diag || []).forEach(addDiag); setTimeout(() => send('getKey'), 300);
+        config = m.config; fillFields(); renderQueue(m.queue || []); (m.log || []).forEach(addLog); { const dd = $('diag'); if (dd) dd.dataset.init = ''; } (m.diag || []).forEach(addDiag); setTimeout(() => {
+          // si Render borró la key del servidor, se restaura desde este navegador (solo vive aquí)
+          try { const o = JSON.parse(localStorage.getItem('pv_tk') || '{}'); if (o.k && !(m.config.tiktok && m.config.tiktok.tiktoolTail)) { send('connect', { tiktok: { username: o.u || (m.config.tiktok && m.config.tiktok.username) || '', tiktoolKey: o.k, eulerKey: o.e || '' } }); return; } } catch {}
+          send('getKey');
+        }, 300);
         renderSermons(m.sermons || []); setStatus(m.state.live, m.state.status);
         $('viewers').textContent = m.state.viewers; $('likes').textContent = m.state.likes;
         paused = m.state.paused; $('pauseBtn').textContent = paused ? 'Reanudar respuestas' : 'Pausar respuestas';
