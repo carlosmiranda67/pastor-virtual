@@ -1,0 +1,426 @@
+/**
+ * PASTOR VIRTUAL PARA TIKTOK LIVE
+ *  - Escenario:  http://localhost:3000          (lo que se transmite)
+ *  - Panel:      http://localhost:3000/panel    (control: puente, avatar, voz, cerebro, sermones)
+ * Uso:  npm start        |   npm run demo  (comentarios simulados)
+ */
+const fs = require('fs');
+const path = require('path');
+const http = require('http');
+const os = require('os');
+const { WebSocketServer } = require('ws');
+const brain = require('./brain');
+
+const ROOT = __dirname;
+// funciona con carpetas (public/, data/) o con todos los archivos sueltos en la raíz
+const PUB = fs.existsSync(path.join(ROOT, 'public')) ? path.join(ROOT, 'public') : ROOT;
+const MEDIA = path.join(PUB, 'media');
+const CONFIG_FILE = path.join(fs.existsSync(path.join(ROOT, 'data')) ? path.join(ROOT, 'data') : ROOT, 'config.json');
+fs.mkdirSync(MEDIA, { recursive: true });
+
+// ---------- Configuración (se edita desde el panel) ----------
+const DEFAULTS = {
+  tiktok: { username: '', tiktoolKey: '', eulerKey: '' },
+  pastor: { name: 'Pastor Daniel', church: 'Iglesia Luz Viva', info: 'escríbenos en privado y con gusto te damos la dirección y los horarios.', helpline: '' },
+  voice: { name: '', rate: 0.95, pitch: 0.9 },
+  media: { idle: '', talk: '', bg: '' },
+  avatar: { chroma: true, keyColor: '#00ff00', similarity: 0.36, smooth: 0.08, scale: 100, x: 50, y: 0, pulpit: true, mic: true },
+  stage: { feed: true, captions: true },
+  brain: { mode: 'ambos', gap: 3, idle: 25, engageEvery: 3, trivia: true, donate: true, donateEvery: 6 },
+  ai: { enabled: false, key: '', model: 'claude-haiku-5-5' },
+};
+function merge(a, b) {
+  const out = { ...a };
+  for (const k of Object.keys(b || {})) out[k] = b[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) ? merge(a[k] || {}, b[k]) : b[k];
+  return out;
+}
+let config = DEFAULTS;
+try { config = merge(DEFAULTS, JSON.parse(fs.readFileSync(CONFIG_FILE, 'utf8'))); } catch { /* primera vez */ }
+const saveConfig = () => fs.writeFileSync(CONFIG_FILE, JSON.stringify(config, null, 2));
+// Las keys nunca se mandan a las pantallas: solo se indica si existen
+const publicConfig = () => ({ ...config, ai: { ...config.ai, key: config.ai.key ? '••••' : '' }, tiktok: { username: config.tiktok.username, tiktoolKey: config.tiktok.tiktoolKey ? '••••' : '', eulerKey: config.tiktok.eulerKey ? '••••' : '' } });
+
+const PORT = Number(process.env.PORT || 3000);
+// Clave del panel: obligatoria cuando está publicado en internet (variable PANEL_PASSWORD)
+const PANEL_PASSWORD = process.env.PANEL_PASSWORD || '';
+const authOk = (k) => !PANEL_PASSWORD || k === PANEL_PASSWORD;
+let demo = process.argv.includes('--demo');
+
+// ---------- Servidor web ----------
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.svg': 'image/svg+xml', '.json': 'application/json', '.mp4': 'video/mp4', '.webm': 'video/webm', '.mov': 'video/quicktime', '.m4v': 'video/mp4' };
+const SLOTS = ['idle', 'talk', 'bg', 'p_normal', 'p_hablando', 'p_ojos', 'p_sonrisa', 'p_biblia', 'p_biblia_hablando', 'p_orando', 'p_orando_hablando'];
+
+function serveFile(req, res, file) {
+  fs.stat(file, (err, st) => {
+    if (err || !st.isFile()) { res.writeHead(404); return res.end('No encontrado'); }
+    const type = MIME[path.extname(file).toLowerCase()] || 'application/octet-stream';
+    const range = req.headers.range;
+    if (range && /^video/.test(type)) { // los videos necesitan rangos para repetirse en bucle
+      const [s, e] = range.replace('bytes=', '').split('-');
+      const start = Number(s), end = e ? Number(e) : st.size - 1;
+      res.writeHead(206, { 'Content-Type': type, 'Content-Range': `bytes ${start}-${end}/${st.size}`, 'Accept-Ranges': 'bytes', 'Content-Length': end - start + 1 });
+      return fs.createReadStream(file, { start, end }).pipe(res);
+    }
+    res.writeHead(200, { 'Content-Type': type, 'Content-Length': st.size, 'Accept-Ranges': 'bytes', 'Cache-Control': 'no-cache' });
+    fs.createReadStream(file).pipe(res);
+  });
+}
+
+const server = http.createServer((req, res) => {
+  const url = new URL(req.url, 'http://x');
+  // Subida de video/foto: POST /api/upload?slot=idle|talk|bg&name=archivo.mp4  (cuerpo = archivo)
+  if (req.method === 'POST' && url.pathname === '/api/upload') {
+    if (!authOk(req.headers['x-clave'] || '')) { res.writeHead(401); return res.end('Clave incorrecta'); }
+    const slot = url.searchParams.get('slot');
+    const ext = path.extname(url.searchParams.get('name') || '').toLowerCase();
+    if (!SLOTS.includes(slot) || !MIME[ext] || /html|js|json|css|svg/.test(ext)) { res.writeHead(400); return res.end('Archivo no válido'); }
+    const name = `${slot}-${Date.now()}${ext}`;
+    const out = fs.createWriteStream(path.join(MEDIA, name));
+    req.pipe(out);
+    out.on('finish', () => {
+      const old = config.media[slot];
+      config.media[slot] = '/media/' + name;
+      saveConfig();
+      if (old && old.startsWith('/media/')) fs.unlink(path.join(PUB, old), () => {});
+      broadcast('config', { config: publicConfig() });
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ ok: true, url: config.media[slot] }));
+    });
+    out.on('error', () => { res.writeHead(500); res.end('Error al guardar'); });
+    return;
+  }
+  let p = decodeURIComponent(url.pathname);
+  if (p === '/') p = '/index.html';
+  if (p === '/panel') p = '/panel.html';
+  const file = path.join(PUB, p);
+  // solo se sirven las páginas y los archivos subidos; nunca el código ni la configuración
+  if (!file.startsWith(PUB) || !(/^\/[\w-]+\.html$/.test(p) || p.startsWith('/media/'))) { res.writeHead(404); return res.end('No encontrado'); }
+  serveFile(req, res, file);
+});
+
+// ---------- WebSocket: escenario y panel ----------
+const wss = new WebSocketServer({ server });
+const state = { likes: 0, viewers: 0, live: false, status: 'Desconectado', paused: false };
+const log = [];
+
+function broadcast(type, payload = {}) {
+  const msg = JSON.stringify({ type, ...payload });
+  for (const c of wss.clients) if (c.readyState === 1) c.send(msg);
+}
+function toPanels(type, payload = {}) {
+  const msg = JSON.stringify({ type, ...payload });
+  for (const c of wss.clients) if (c.readyState === 1 && c.role === 'panel') c.send(msg);
+}
+function setStatus(live, text) { state.live = live; state.status = text; broadcast('status', { live, text }); }
+
+wss.on('connection', (ws) => {
+  ws.send(JSON.stringify({ type: 'hello', config: publicConfig(), state, demo, sermons: brain.listSermons(), sermon: brain.sermonState(), queue: queueView(), log: log.slice(-40) }));
+  ws.on('message', (raw) => {
+    let m; try { m = JSON.parse(raw); } catch { return; }
+    // las órdenes del panel solo se aceptan de un panel con la clave correcta
+    const PANEL_ONLY = ['setConfig', 'clearMedia', 'connect', 'disconnect', 'demo', 'say', 'preach', 'engage', 'donate', 'trivia', 'answer', 'drop', 'skip', 'pause', 'saveSermons'];
+    if (PANEL_ONLY.includes(m.type) && ws.role !== 'panel') return;
+    switch (m.type) {
+      case 'role':
+        if (m.role === 'panel' && !authOk(m.clave || '')) { ws.send(JSON.stringify({ type: 'auth', ok: false })); break; }
+        ws.role = m.role; if (m.role === 'panel') ws.send(JSON.stringify({ type: 'auth', ok: true })); break;
+      case 'spoken': pastorFinishedSpeaking(); break;
+      case 'voices': toPanels('voices', { voices: m.voices }); break;
+      case 'getVoices': broadcast('sendVoices'); break;
+      // ---- órdenes del panel ----
+      case 'setConfig': {
+        const next = merge(config, m.config || {});
+        for (const k of ['tiktoolKey', 'eulerKey']) if (next.tiktok[k] === '••••') next.tiktok[k] = config.tiktok[k];
+        if (next.ai.key === '••••') next.ai.key = config.ai.key;
+        const bridgeChanged = JSON.stringify(next.tiktok) !== JSON.stringify(config.tiktok);
+        config = next; saveConfig();
+        broadcast('config', { config: publicConfig() });
+        if (bridgeChanged && bridge) stopBridge();
+        break;
+      }
+      case 'clearMedia': if (SLOTS.includes(m.slot)) { config.media[m.slot] = ''; saveConfig(); broadcast('config', { config: publicConfig() }); } break;
+      case 'connect': demo = false; stopDemo(); startBridge(); break;
+      case 'disconnect': stopBridge(); stopDemo(); break;
+      case 'demo': stopBridge(); demo = true; startDemo(); break;
+      case 'say': if (m.text && m.text.trim()) speakNow(m.text.trim(), [], 'manual'); break;
+      case 'preach': if (m.id) brain.startSermon(m.id); preachNow(); break;
+      case 'engage': speakNow(brain.reply([{ kind: 'engage' }], brainCfg()), [], 'interaccion'); break;
+      case 'donate': lastDonateAt = Date.now(); speakNow(brain.reply([{ kind: 'donate' }], brainCfg()), [], 'interaccion'); break;
+      case 'trivia': speakNow(brain.startTrivia(), [], 'trivia'); break;
+      case 'answer': { const i = queue.findIndex((q) => q.id === m.id); if (i >= 0) { const [it] = queue.splice(i, 1); respond([it]); } break; }
+      case 'drop': { const i = queue.findIndex((q) => q.id === m.id); if (i >= 0) queue.splice(i, 1); toPanels('queue', { queue: queueView() }); break; }
+      case 'skip': broadcast('stop'); pastorFinishedSpeaking(); break;
+      case 'pause': state.paused = !!m.paused; broadcast('paused', { paused: state.paused }); if (!state.paused) tick(); break;
+      case 'saveSermons': brain.saveSermons(m.sermons || []); broadcast('sermons', { sermons: brain.listSermons(), full: brain.getSermons() }); break;
+      case 'getSermons': ws.send(JSON.stringify({ type: 'sermons', sermons: brain.listSermons(), full: brain.getSermons() })); break;
+    }
+  });
+});
+
+// ---------- Cola de lo que el pastor va a responder ----------
+let nextId = 1;
+const queue = [];
+const recentJoins = [];
+const byPriority = (a, b) => b.priority - a.priority || a.at - b.at;
+const queueView = () => queue.slice().sort(byPriority).slice(0, 30).map((q) => ({ id: q.id, kind: q.kind, nickname: q.nickname, text: q.text, cat: q.cat, priority: q.priority }));
+
+function enqueue(item) {
+  queue.push({ id: nextId++, at: Date.now(), ...item });
+  if (queue.length > 80) { queue.sort(byPriority); queue.length = 50; }
+  toPanels('queue', { queue: queueView() });
+  tick();
+}
+
+// ---------- Eventos del live ----------
+let lastActivityAt = Date.now();
+function onChat({ user, nickname, avatar, text }) {
+  if (brain.checkTrivia(text)) { // primer acierto de la trivia: se celebra de inmediato
+    broadcast('chat', { user, nickname, avatar, text, cat: 'trivia' });
+    lastActivityAt = Date.now();
+    return enqueue({ kind: 'trivia', priority: 4, cat: 'trivia', user, nickname, text, win: brain.triviaWinner(nickname) });
+  }
+  const c = brain.classify(text);
+  broadcast('chat', { user, nickname, avatar, text, cat: c.cat });
+  lastActivityAt = Date.now();
+  if (c.priority >= 0) enqueue({ kind: 'chat', user, nickname, text, ...c });
+}
+function onGift({ user, nickname, avatar, gift, count }) {
+  broadcast('gift', { user, nickname, avatar, gift, count });
+  enqueue({ kind: 'gift', priority: 3, cat: 'regalo', user, nickname, text: `envió ${count > 1 ? count + ' × ' : ''}${gift}`, gift, count });
+}
+function onFollow({ user, nickname }) { broadcast('follow', { user, nickname }); enqueue({ kind: 'follow', priority: 3, cat: 'seguidor', user, nickname, text: 'empezó a seguir' }); }
+function onShare({ user, nickname }) { broadcast('share', { user, nickname }); enqueue({ kind: 'share', priority: 3, cat: 'compartir', user, nickname, text: 'compartió el live' }); }
+function onJoin({ nickname, user }) { recentJoins.push(nickname || user); if (recentJoins.length > 20) recentJoins.shift(); }
+function onLikes(total) { state.likes = total; broadcast('likes', { total }); }
+function onViewers(count) { state.viewers = count; broadcast('viewers', { count }); }
+
+// ---------- Decide qué decir ----------
+let lastDonateAt = Date.now();
+let speaking = false, speakingTimer = null, lastReplyAt = 0, repliesSinceEngage = 0, tickTimer = null;
+const brainCfg = () => ({ pastor: config.pastor.name, church: config.pastor.church, info: config.pastor.info, helpline: config.pastor.helpline });
+
+function pastorFinishedSpeaking() {
+  speaking = false;
+  clearTimeout(speakingTimer);
+  clearTimeout(tickTimer);
+  tickTimer = setTimeout(tick, 300);
+}
+
+function speakNow(text, replyTo = [], kind = 'respuesta', extra = {}) {
+  if (!text) return;
+  speaking = true;
+  lastReplyAt = Date.now();
+  lastActivityAt = Date.now();
+  broadcast('pastor', { text, replyTo, kind, ...extra });
+  const entry = { at: Date.now(), text, kind, to: replyTo.map((r) => r.nickname).join(', ') };
+  log.push(entry); if (log.length > 200) log.shift();
+  toPanels('log', { entry });
+  console.log(`🙏 ${text}`);
+  // si ninguna pantalla avisa que terminó de hablar, se sigue tras un tiempo estimado
+  clearTimeout(speakingTimer);
+  speakingTimer = setTimeout(pastorFinishedSpeaking, Math.min(45000, 3000 + text.split(/\s+/).length * 480));
+}
+
+// ---------- IA solo para casos especiales (opcional) ----------
+// Entra cuando el cerebro propio no reconoce la pregunta o el comentario es largo y no encaja en ningún tema.
+function needsAI(batch) {
+  const b = batch[0];
+  if (!config.ai.enabled || !config.ai.key || batch.length !== 1 || b.kind !== 'chat') return false;
+  if (b.cat === 'pregunta') return b.faq === undefined && !b.topic;
+  return b.cat === 'comentario' && String(b.text).split(/\s+/).length >= 6;
+}
+async function aiReply(b) {
+  const system = `Eres ${config.pastor.name}, pastor cristiano de "${config.pastor.church}", en un TikTok LIVE en español. Tu respuesta se lee en voz alta.
+Responde a ${brain.cleanName(b.nickname)} por su nombre, con calidez, en 1 a 3 frases (máximo 50 palabras), con un versículo o principio bíblico cuando venga al caso. Sin emojis, listas ni símbolos.
+Si te preguntan si eres real, di que eres un pastor virtual. No des consejos médicos, legales ni financieros. No pidas dinero ni prometas milagros. Evita la política. Si alguien está en peligro, pídele buscar ayuda de inmediato.`;
+  const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 9000);
+  try {
+    const r = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST', signal: ctrl.signal,
+      headers: { 'content-type': 'application/json', 'x-api-key': config.ai.key, 'anthropic-version': '2023-06-01' },
+      body: JSON.stringify({ model: config.ai.model || 'claude-haiku-5-5', max_tokens: 200, system, messages: [{ role: 'user', content: `${b.nickname} escribió: "${b.text}"` }] }),
+    });
+    if (!r.ok) throw new Error(r.status + ' ' + (await r.text()).slice(0, 120));
+    const d = await r.json();
+    return (d.content || []).map((c) => c.text || '').join(' ').replace(/[*_#]/g, '').trim();
+  } finally { clearTimeout(t); }
+}
+
+async function respond(batch) {
+  repliesSinceEngage++;
+  let text = batch[0].kind === 'trivia' ? batch[0].win : '';
+  if (needsAI(batch)) {
+    speaking = true; // evita que se cruce otra respuesta mientras la IA piensa
+    try { text = await aiReply(batch[0]); console.log('✨ (respuesta con IA)'); } catch (e) { console.log('IA no disponible, uso el cerebro propio:', e.message); }
+    speaking = false;
+  }
+  speakNow(text || brain.reply(batch, brainCfg()), batch.filter((b) => b.nickname).map((b) => ({ nickname: b.nickname, text: b.text, kind: b.kind })), 'respuesta');
+  toPanels('queue', { queue: queueView() });
+}
+
+function preachNow() {
+  const part = brain.preachNext();
+  if (!part) return false;
+  speakNow(part.text, [], 'sermon', { sermon: part.sermon, part: part.part, total: part.total });
+  toPanels('sermon', { sermon: brain.sermonState() });
+  return true;
+}
+
+function takeBatch() {
+  queue.sort(byPriority);
+  const cutoff = Date.now() - 90000; // comentarios normales viejos se descartan para no ir atrasado
+  for (let i = queue.length - 1; i >= 0; i--) if (queue[i].priority <= 1 && queue[i].at < cutoff) queue.splice(i, 1);
+  if (!queue.length) return null;
+  const top = queue[0];
+  let batch = [top];
+  // regalos y saludos se agrupan; peticiones y preguntas van de una en una
+  if (['follow', 'share'].includes(top.kind)) batch = queue.filter((q) => q.kind === top.kind).slice(0, 3);
+  else if (['saludo', 'alabanza', 'comentario'].includes(top.cat)) batch = queue.filter((q) => q.cat === top.cat).slice(0, 3);
+  for (const b of batch) queue.splice(queue.indexOf(b), 1);
+  return batch;
+}
+
+function tick() {
+  if (speaking || state.paused || (!state.live && !demoTimer)) return;
+  const wait = config.brain.gap * 1000 - (Date.now() - lastReplyAt);
+  if (wait > 0) { clearTimeout(tickTimer); tickTimer = setTimeout(tick, wait + 50); return; }
+  const mode = config.brain.mode; // 'responder' | 'ambos' | 'predicar'
+
+  // cada pocas respuestas, una invitación a participar
+  const expired = brain.triviaExpired();
+  if (expired) return speakNow(expired, [], 'interaccion');
+  // invitación voluntaria a apoyar con regalos, cada cierto número de minutos
+  if (config.brain.donate && Date.now() - lastDonateAt > config.brain.donateEvery * 60000 && !queue.some((q) => q.priority >= 2)) {
+    lastDonateAt = Date.now();
+    return speakNow(brain.reply([{ kind: 'donate' }], brainCfg()), [], 'interaccion');
+  }
+  if (repliesSinceEngage >= config.brain.engageEvery && !queue.some((q) => q.priority >= 3)) {
+    repliesSinceEngage = 0;
+    // la mitad de las veces, una trivia bíblica; la otra, una invitación a participar
+    const q = config.brain.trivia !== false && !brain.triviaActive() && Math.random() < 0.5 ? brain.startTrivia() : null;
+    return q ? speakNow(q, [], 'trivia') : speakNow(brain.reply([{ kind: 'engage' }], brainCfg()), [], 'interaccion');
+  }
+  if (mode === 'predicar') {
+    // en prédica solo interrumpe por regalos, seguidores, peticiones y crisis
+    if (queue.some((q) => q.priority >= 2)) { const b = takeBatch(); if (b) return respond(b); }
+    return preachNow();
+  }
+  const batch = takeBatch();
+  if (batch) return respond(batch);
+  if (recentJoins.length >= 3 || (recentJoins.length && Date.now() - lastActivityAt > 12000)) return respond([{ kind: 'joins', names: recentJoins.splice(0) }]);
+  if (Date.now() - lastActivityAt > config.brain.idle * 1000) {
+    if (mode === 'ambos') return preachNow();
+    return speakNow(brain.reply([{ kind: 'idle' }], brainCfg()), [], 'reflexion');
+  }
+  clearTimeout(tickTimer);
+  tickTimer = setTimeout(tick, 1000);
+}
+
+// ---------- Puente con TikTok (Tik.Tools con key, o tiktok-live-connector) ----------
+function who(d = {}) {
+  const u = d.user || d;
+  const pic = u.profilePictureUrl || u.avatarThumb?.urlList?.[0] || u.profilePicture?.url?.[0] || u.profilePicture?.urls?.[0] || u.avatarLarger || '';
+  return { user: u.uniqueId || u.displayId || '', nickname: u.nickname || u.uniqueId || 'Alguien', avatar: typeof pic === 'string' ? pic : '' };
+}
+
+let bridge = null, reconnectTimer = null;
+function stopBridge() {
+  clearTimeout(reconnectTimer);
+  const b = bridge; bridge = null;
+  if (b) { try { b.removeAllListeners?.(); b.disconnect?.(); } catch { /* */ } }
+  if (!demoTimer) setStatus(false, 'Desconectado');
+}
+function retry(fn, ms, why) { clearTimeout(reconnectTimer); console.log(why); reconnectTimer = setTimeout(fn, ms); }
+
+function startBridge() {
+  stopBridge();
+  const { username, tiktoolKey, eulerKey } = config.tiktok;
+  if (!username) return setStatus(false, 'Falta el usuario de TikTok (panel → Puente)');
+  const user = username.replace(/^@/, '').trim();
+  let conn, kind;
+  try {
+    if (tiktoolKey) {
+      const { TikTokLive } = require('@tiktool/live');
+      conn = new TikTokLive({ uniqueId: user, apiKey: tiktoolKey, autoReconnect: true });
+      kind = 'Tik.Tools';
+    } else {
+      const lib = require('tiktok-live-connector');
+      const Conn = lib.TikTokLiveConnection || lib.WebcastPushConnection;
+      conn = new Conn(user, eulerKey ? { signApiKey: eulerKey, enableExtendedGiftInfo: true } : { enableExtendedGiftInfo: true });
+      kind = 'tiktok-live-connector';
+    }
+  } catch {
+    return setStatus(false, 'Falta instalar el puente: ejecuta npm install');
+  }
+  bridge = conn;
+  const ok = () => { if (bridge !== conn) return; setStatus(true, `Conectado a @${user} (${kind})`); console.log(`✅ Conectado al live de @${user} por ${kind}`); tick(); };
+  const tryConnect = () => {
+    if (bridge !== conn) return;
+    setStatus(false, `Conectando a @${user}…`);
+    Promise.resolve(conn.connect()).then(() => ok())
+      .catch((err) => { if (bridge !== conn) return; setStatus(false, 'Esperando que empiece el live…'); retry(tryConnect, 20000, `⏳ No se pudo conectar (${err?.message || err}). Reintento en 20 s.`); });
+  };
+
+  conn.on('connected', ok);
+  conn.on('chat', (d) => onChat({ ...who(d), text: d.comment || '' }));
+  conn.on('gift', (d) => {
+    const type = d.giftType ?? d.giftDetails?.giftType;
+    if (d.repeatEnd === false || (type === 1 && d.repeatEnd === undefined && d.combo)) return; // en racha: se agradece al terminar
+    onGift({ ...who(d), gift: d.giftName || d.giftDetails?.giftName || 'un regalo', count: d.repeatCount || 1 });
+  });
+  conn.on('like', (d) => { const t = d.totalLikes ?? d.totalLikeCount; if (t) onLikes(t); });
+  conn.on('member', (d) => onJoin(who(d)));
+  conn.on('follow', (d) => onFollow(who(d)));
+  conn.on('share', (d) => onShare(who(d)));
+  conn.on('social', (d) => {
+    const a = `${d.action ?? ''} ${d.displayType ?? d.label ?? ''}`;
+    if (/share/i.test(a)) onShare(who(d)); else if (/follow/i.test(a) || Number(d.action) === 1) onFollow(who(d));
+  });
+  conn.on('roomUser', (d) => d.viewerCount && onViewers(d.viewerCount));
+  conn.on('roomUserSeq', (d) => d.viewerCount && onViewers(d.viewerCount));
+  const ended = () => { if (bridge !== conn) return; setStatus(false, 'El live terminó'); retry(tryConnect, 20000, '🔴 El live terminó. Esperando el próximo…'); };
+  conn.on('streamEnd', ended);
+  conn.on('control', (d) => Number(d.action) === 3 && ended());
+  conn.on('disconnected', () => { if (bridge === conn && state.live) { setStatus(false, 'Reconectando…'); retry(tryConnect, 5000, 'Se perdió la conexión. Reintentando…'); } });
+  conn.on('error', (e) => console.log('Aviso del puente:', e?.message || e));
+  tryConnect();
+}
+
+// ---------- Modo demo ----------
+let demoTimer = null, demoLikes = null;
+function stopDemo() { clearInterval(demoTimer); clearInterval(demoLikes); demoTimer = demoLikes = null; }
+function startDemo() {
+  stopDemo();
+  const people = ['María José', 'Carlos_77', 'luz.divina', 'Pedro Antonio', 'Ana Gabriela', 'jose.r', 'Yelitza', 'Hermano Luis', 'Daniela 💕', 'Rafa'];
+  const comments = ['Bendiciones pastor desde Caracas', 'Amén 🙏', 'Pastor ore por mi mamá que está enferma', 'Hola a todos!', '¿Cómo puedo acercarme más a Dios?', 'Gloria a Dios', 'Saludos desde Colombia', 'Oren por mi trabajo por favor', 'Qué hermoso mensaje', '¿Pastor usted es real?', 'Dios es fiel', 'Necesito paz en mi familia', 'Tengo mucha ansiedad', 'Gracias a Dios conseguí el trabajo'];
+  const gifts = ['Rosa', 'Corazón', 'TikTok', 'Dona', 'León'];
+  const r = (a) => a[Math.floor(Math.random() * a.length)];
+  demoTimer = setInterval(() => {
+    const p = r(people), x = Math.random();
+    if (brain.triviaActive() && x < 0.3) onChat({ user: p, nickname: p, text: r(['¿Noé?', 'David', 'es Pedro', 'Moisés', 'Belén', 'Jonás', 'doce']) });
+    else if (x < 0.6) onChat({ user: p, nickname: p, text: r(comments) });
+    else if (x < 0.7) onGift({ user: p, nickname: p, gift: r(gifts), count: 1 + Math.floor(Math.random() * 5) });
+    else if (x < 0.76) onFollow({ user: p, nickname: p });
+    else if (x < 0.8) onShare({ user: p, nickname: p });
+    else onJoin({ user: p, nickname: p });
+  }, 3200);
+  let likes = 0;
+  demoLikes = setInterval(() => { likes += Math.floor(Math.random() * 40); onLikes(likes); onViewers(20 + Math.floor(Math.random() * 30)); }, 3000);
+  setStatus(true, 'Modo demo (comentarios simulados)');
+  tick();
+}
+
+// ---------- Arranque ----------
+server.listen(PORT, '0.0.0.0', () => {
+  const ips = Object.values(os.networkInterfaces()).flat().filter((i) => i && i.family === 'IPv4' && !i.internal).map((i) => i.address);
+  console.log('\n==============================================');
+  console.log(`  ${config.pastor.name} · ${config.pastor.church}`);
+  console.log('==============================================');
+  console.log(`  Escenario:  http://localhost:${PORT}`);
+  console.log(`  Panel:      http://localhost:${PORT}/panel`);
+  for (const ip of ips) console.log(`  En el teléfono (mismo wifi):  http://${ip}:${PORT}   ·   panel: http://${ip}:${PORT}/panel`);
+  console.log('==============================================\n');
+  if (demo) startDemo();
+  else if (config.tiktok.username) startBridge();
+  else setStatus(false, 'Abre el panel para conectar tu live');
+});

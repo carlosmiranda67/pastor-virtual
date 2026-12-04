@@ -1,0 +1,18 @@
+{
+  "name": "pastor-virtual",
+  "version": "2.0.0",
+  "description": "Pastor virtual que lee e interactúa con los comentarios de un TikTok LIVE, con panel de control y cerebro bíblico propio",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "demo": "node server.js --demo"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "@tiktool/live": "latest",
+    "ws": "^8.18.0"
+  },
+  "optionalDependencies": {
+    "tiktok-live-connector": "^2.0.0"
+  }
+}

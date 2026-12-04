@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pastor en vivo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #f4c97a;
+    --gold-2: #ffe7b5;
+    --ink: #120c18;
+    --cream: #fff8ec;
+    --live: #fe2c55;
+    --glass: rgba(14, 10, 22, .58);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #000; overflow: hidden; }
+  body { display: grid; place-items: center; font-family: 'Manrope', system-ui, sans-serif; color: var(--cream); }
+
+  /* Lienzo vertical 9:16 como TikTok */
+  .stage { position: relative; height: min(100vh, 177.78vw); height: min(100dvh, 177.78vw); aspect-ratio: 9/16; overflow: hidden; container-type: size; background: #07060c; isolation: isolate; }
+  .camera { position: absolute; inset: 0; animation: camera 18s ease-in-out infinite alternate; transform-origin: 50% 60%; }
+  @keyframes camera { from { transform: scale(1.0) translateY(0); } to { transform: scale(1.035) translateY(-.6cqh); } }
+
+  /* ---------- Escenario de iglesia por defecto ---------- */
+  .scene { position: absolute; inset: 0; }
+  .scene .base { position: absolute; inset: 0; background: radial-gradient(120% 70% at 50% 30%, #2a1a3d 0%, #120c1f 45%, #06050a 100%); }
+  .led { position: absolute; left: -4cqw; right: -4cqw; top: 3cqh; height: 60cqh; overflow: hidden;
+    background: radial-gradient(70% 55% at 50% 45%, #ffb35c 0%, #e2683c 28%, #7a2f6e 58%, #24164a 82%, #0d0b20 100%);
+    animation: led 14s ease-in-out infinite alternate; }
+  @keyframes led { 0% { filter: hue-rotate(0deg) brightness(.85); } 50% { filter: hue-rotate(-18deg) brightness(1); } 100% { filter: hue-rotate(12deg) brightness(.9); } }
+  .led::before { content: ''; position: absolute; inset: 0; /* textura de pantalla LED */
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(0,0,0,.22) 0 1px, transparent 1px 3px); }
+  .led::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, #06050a 100%); }
+  .cross { position: absolute; left: 50%; top: 9cqh; width: 15cqw; height: 25cqh; transform: translateX(-50%); filter: drop-shadow(0 0 2cqw #fff3d0) drop-shadow(0 0 7cqw #ffbf6b); opacity: .92; }
+  .cross::before, .cross::after { content: ''; position: absolute; background: linear-gradient(#fffaf0, #ffe1a6); border-radius: .4cqw; }
+  .cross::before { left: 50%; top: 0; width: 1.6cqw; height: 100%; transform: translateX(-50%); }
+  .cross::after { left: 0; top: 26%; width: 100%; height: 1.6cqw; }
+  .beam { position: absolute; top: -12cqh; width: 26cqw; height: 105cqh; transform-origin: 50% 0; mix-blend-mode: screen; filter: blur(1.4cqw);
+    background: linear-gradient(180deg, rgba(255,236,200,.5), rgba(255,220,170,.10) 55%, transparent 80%);
+    clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%); }
+  .beam.b1 { left: 2cqw; animation: sweep 11s ease-in-out infinite alternate; --a: -26deg; --b: -6deg; }
+  .beam.b2 { left: 22cqw; animation: sweep 13s ease-in-out infinite alternate-reverse; --a: -14deg; --b: 6deg; opacity: .7; }
+  .beam.b3 { right: 22cqw; animation: sweep 12s ease-in-out infinite alternate; --a: 14deg; --b: -6deg; opacity: .7; }
+  .beam.b4 { right: 2cqw; animation: sweep 10s ease-in-out infinite alternate-reverse; --a: 26deg; --b: 6deg; }
+  @keyframes sweep { from { transform: rotate(var(--a)); } to { transform: rotate(var(--b)); } }
+  .haze { position: absolute; inset: -10%; mix-blend-mode: screen; opacity: .5; filter: blur(5cqw);
+    background: radial-gradient(30% 20% at 30% 60%, rgba(255,210,170,.35), transparent 70%), radial-gradient(35% 22% at 72% 48%, rgba(190,170,255,.25), transparent 70%);
+    animation: haze 22s ease-in-out infinite alternate; }
+  @keyframes haze { to { transform: translate(6cqw, -3cqh) scale(1.1); } }
+  .floor { position: absolute; left: 0; right: 0; bottom: 0; height: 30cqh;
+    background: linear-gradient(180deg, #1a1220 0%, #0c0910 60%, #050407 100%); }
+  .floor::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: .35cqh; background: linear-gradient(90deg, transparent, rgba(255,214,160,.55), transparent); }
+  .floor::after { content: ''; position: absolute; left: 10%; right: 10%; top: 0; height: 14cqh; background: radial-gradient(50% 100% at 50% 0%, rgba(255,190,120,.25), transparent 70%); }
+  .uplight { position: absolute; bottom: 29cqh; width: 2cqw; height: 2cqw; border-radius: 50%; background: #ffd9a0; box-shadow: 0 0 3cqw 1.4cqw rgba(255,190,110,.7); }
+  .bokeh { position: absolute; bottom: -4cqh; border-radius: 50%; filter: blur(1.4cqw); opacity: .55; animation: bokeh 6s ease-in-out infinite alternate; }
+  @keyframes bokeh { to { opacity: .25; transform: translateY(-1cqh); } }
+  .bgmedia { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(90% 70% at 50% 45%, transparent 55%, rgba(0,0,0,.65) 100%); z-index: 3; }
+
+  /* ---------- Pastor ---------- */
+  .pastor { position: absolute; bottom: 0; left: 50%; height: 78cqh; transform: translateX(-50%); z-index: 2; }
+  .pastor .layer { position: absolute; bottom: 0; left: 50%; height: 100%; width: auto; transform: translateX(-50%); transition: opacity .35s ease; }
+  .pastor .layer.off { opacity: 0; }
+  .pastor .layer.png { transition: none; }
+  .pastor .shadow { position: absolute; bottom: -1cqh; left: 50%; width: 60cqw; height: 6cqh; transform: translateX(-50%); background: radial-gradient(50% 50% at 50% 50%, rgba(0,0,0,.65), transparent 70%); }
+  .pastor .rim { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light; background: linear-gradient(90deg, rgba(255,200,140,.35), transparent 25%, transparent 75%, rgba(170,160,255,.3)); }
+  .still .pastor { animation: breathe 5s ease-in-out infinite; transform-origin: 50% 100%; }
+  .still.talking .pastor { animation: talkbob 1.8s ease-in-out infinite; }
+  @keyframes breathe { 50% { transform: translateX(-50%) scale(1.008); } }
+  @keyframes talkbob { 0%,100% { transform: translateX(-50%) rotate(0) scale(1.004); } 30% { transform: translateX(-50%) rotate(-.5deg) scale(1.012); } 70% { transform: translateX(-50%) rotate(.45deg) scale(1.008); } }
+
+  .placeholder { position: absolute; bottom: 0; left: 50%; height: 100%; aspect-ratio: 3/4; transform: translateX(-50%); }
+  .placeholder svg { height: 100%; width: 100%; }
+  .placeholder .hint { position: absolute; left: 50%; top: 22%; transform: translateX(-50%); width: 70cqw; text-align: center; font-size: 3.2cqw; line-height: 1.35; background: var(--glass); border: 1px solid rgba(255,255,255,.12); padding: 3cqw; border-radius: 3cqw; backdrop-filter: blur(6px); }
+  .placeholder .hint b { color: var(--gold); display: block; font-size: 3.8cqw; margin-bottom: 1cqw; }
+
+  /* Atril de acrílico con micrófono de cuello de ganso */
+  .pulpit { position: absolute; left: 50%; bottom: 0; width: 48cqw; height: 27cqh; transform: translateX(-50%); z-index: 4; }
+  .pulpit .top { position: absolute; left: -4%; right: -4%; top: 0; height: 2.6cqh; border-radius: .8cqw;
+    background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,.12)); box-shadow: 0 .4cqh 1.6cqh rgba(0,0,0,.35); backdrop-filter: blur(3px); }
+  .pulpit .body { position: absolute; left: 6%; right: 6%; top: 2.2cqh; bottom: 0; clip-path: polygon(0 0, 100% 0, 88% 100%, 12% 100%);
+    background: linear-gradient(100deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,.06) 30%, rgba(255,255,255,.03) 60%, rgba(255,255,255,.16) 100%);
+    backdrop-filter: blur(5px) brightness(.85); }
+  .pulpit .body::before { content: ''; position: absolute; left: 49%; top: 18%; width: 2%; height: 46%; background: rgba(255,255,255,.4); box-shadow: 0 0 1.5cqw rgba(255,240,210,.6); }
+  .pulpit .body::after { content: ''; position: absolute; left: 38%; top: 30%; width: 24%; height: 4.5%; background: rgba(255,255,255,.4); box-shadow: 0 0 1.5cqw rgba(255,240,210,.6); }
+  .pulpit .edge { position: absolute; top: 2.2cqh; bottom: 0; width: .5cqw; background: linear-gradient(180deg, rgba(255,255,255,.7), rgba(255,255,255,.1)); }
+  .pulpit .edge.l { left: 6%; transform: skewX(7deg); transform-origin: top; }
+  .pulpit .edge.r { right: 6%; transform: skewX(-7deg); transform-origin: top; }
+  .mic { position: absolute; right: 16%; top: -15cqh; width: 16cqw; height: 16cqh; }
+  .mic svg { width: 100%; height: 100%; overflow: visible; }
+  .talking .mic .led-ring { fill: #ff3b3b; filter: drop-shadow(0 0 .8cqw #ff3b3b); }
+  .no-pulpit .pulpit, .no-mic .mic { display: none; }
+
+  /* ---------- Interfaz ---------- */
+  .top-ui { position: absolute; top: 2.4cqh; left: 3.5cqw; right: 3.5cqw; display: flex; align-items: center; gap: 2cqw; z-index: 6; }
+  .badge { display: flex; align-items: center; gap: 2cqw; background: var(--glass); backdrop-filter: blur(10px); padding: 1cqw 3cqw 1cqw 1cqw; border-radius: 99px; min-width: 0; border: 1px solid rgba(255,255,255,.08); }
+  .avatar { flex: none; width: 9cqw; height: 9cqw; border-radius: 50%; background: #2a2135 center/cover; border: .5cqw solid var(--gold); display: grid; place-items: center; font-family: 'Fraunces', serif; font-weight: 700; font-size: 4.4cqw; color: var(--gold); }
+  .who { min-width: 0; }
+  .who b { display: block; font-size: 3.4cqw; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .who span { font-size: 2.6cqw; opacity: .75; white-space: nowrap; }
+  .live { flex: none; background: var(--live); font-weight: 800; font-size: 2.7cqw; padding: .6cqw 2cqw; border-radius: 1cqw; letter-spacing: .06em; }
+  .stats { margin-left: auto; display: flex; gap: 1.5cqw; }
+  .stat { background: var(--glass); backdrop-filter: blur(10px); border-radius: 99px; padding: 1cqw 2.6cqw; font-size: 3cqw; font-weight: 800; white-space: nowrap; }
+
+  .sermon-chip { position: absolute; top: 9.6cqh; left: 50%; transform: translateX(-50%); z-index: 6; background: rgba(244,201,122,.16); border: 1px solid rgba(244,201,122,.5); color: var(--gold-2);
+    font-size: 2.6cqw; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: .8cqw 3cqw; border-radius: 99px; backdrop-filter: blur(8px); white-space: nowrap; max-width: 90cqw; overflow: hidden; text-overflow: ellipsis; transition: opacity .4s; }
+
+  .caption { position: absolute; left: 4cqw; right: 4cqw; top: 14.5cqh; z-index: 6;
+    background: linear-gradient(180deg, rgba(14,10,22,.82), rgba(14,10,22,.7)); border: 1px solid rgba(255,255,255,.1); border-left: .8cqw solid var(--gold);
+    border-radius: 2.6cqw; padding: 2.6cqw 3.4cqw; backdrop-filter: blur(12px); box-shadow: 0 2cqw 6cqw rgba(0,0,0,.45);
+    opacity: 0; transform: translateY(-1.5cqh); transition: opacity .35s, transform .35s; }
+  .caption.show { opacity: 1; transform: none; }
+  .caption .to { display: flex; flex-wrap: wrap; gap: 1.2cqw; margin-bottom: 1.2cqw; }
+  .caption .to span { background: var(--gold); color: var(--ink); font-size: 2.5cqw; font-weight: 800; padding: .4cqw 2cqw; border-radius: 99px; }
+  .caption p { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 4.6cqw; line-height: 1.24; color: rgba(255,248,236,.55); }
+  .caption p .said { color: var(--cream); }
+  .caption.cta { border-left-color: var(--live); }
+  .caption.cta p { color: #fff; font-weight: 700; }
+  .no-captions .caption { display: none; }
+
+  .feed { position: absolute; left: 3.5cqw; bottom: 2.5cqh; width: 58cqw; display: flex; flex-direction: column; gap: 1.2cqw; z-index: 7;
+    -webkit-mask-image: linear-gradient(to top, #000 65%, transparent); mask-image: linear-gradient(to top, #000 65%, transparent); }
+  .no-feed .feed { display: none; }
+  .msg { display: flex; gap: 1.8cqw; align-items: flex-start; background: rgba(10,8,16,.66); backdrop-filter: blur(8px); padding: 1.3cqw 2.4cqw 1.3cqw 1.3cqw; border-radius: 2.6cqw;
+    font-size: 2.9cqw; line-height: 1.25; width: fit-content; max-width: 100%; overflow-wrap: anywhere; animation: in .35s ease-out; }
+  .msg .pic { flex: none; width: 6cqw; height: 6cqw; border-radius: 50%; background: #4b3a63 center/cover; display: grid; place-items: center; font-weight: 800; font-size: 2.8cqw; }
+  .msg b { color: var(--gold-2); display: block; font-size: 2.5cqw; }
+  .msg.answered { box-shadow: inset 0 0 0 .4cqw var(--gold); }
+  .msg.prayer { background: rgba(70, 40, 110, .75); }
+  .msg.event { background: rgba(254,44,85,.62); }
+  .msg.event.follow { background: rgba(37,140,238,.62); }
+  @keyframes in { from { opacity: 0; transform: translateY(2cqh); } }
+
+  .toast { position: absolute; right: 3.5cqw; top: 50cqh; z-index: 8; display: flex; align-items: center; gap: 2cqw; max-width: 80cqw;
+    background: linear-gradient(90deg, rgba(254,44,85,.95), rgba(255,140,60,.95)); padding: 1.6cqw 3.4cqw 1.6cqw 1.8cqw; border-radius: 3cqw;
+    font-weight: 800; font-size: 3cqw; line-height: 1.2; box-shadow: 0 1cqw 4cqw rgba(0,0,0,.4); animation: toast 4.2s ease forwards; }
+  .toast small { display: block; font-weight: 700; opacity: .95; font-size: 2.6cqw; }
+  .toast .ico { font-size: 6.4cqw; line-height: 1; }
+  @keyframes toast { 0% { opacity: 0; transform: translateX(10cqw); } 8%, 88% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-3cqh); } }
+  .heart { position: absolute; right: 7cqw; bottom: 14cqh; font-size: 5.6cqw; z-index: 8; pointer-events: none; animation: heart 2.2s ease-out forwards; }
+  @keyframes heart { to { transform: translate(var(--dx), -38cqh) scale(1.4); opacity: 0; } }
+  .status { position: absolute; right: 3.5cqw; bottom: .8cqh; font-size: 2.2cqw; opacity: .5; z-index: 8; }
+
+  .start { position: absolute; inset: 0; z-index: 20; display: grid; place-items: center; text-align: center; padding: 8cqw; background: rgba(6,5,10,.8); backdrop-filter: blur(8px); cursor: pointer; }
+  .start h1 { font-family: 'Fraunces', serif; font-size: 8.4cqw; color: var(--gold); line-height: 1.05; margin-bottom: 3cqw; }
+  .start p { font-size: 3.5cqw; opacity: .85; margin-bottom: 6cqw; }
+  .start button { font: inherit; font-weight: 800; font-size: 4.2cqw; color: var(--ink); background: var(--gold); border: 0; border-radius: 99px; padding: 3cqw 9cqw; cursor: pointer; }
+  .start small { display: block; margin-top: 4cqw; font-size: 2.6cqw; opacity: .6; }
+  .hidden { display: none !important; }
+
+  /* ---------- Animaciones ---------- */
+  .stage.intro .scene, .stage.intro .pastor, .stage.intro .pulpit { animation: lightsOn 2.2s ease-out both; }
+  @keyframes lightsOn { from { opacity: 0; filter: brightness(.2); } to { opacity: 1; filter: none; } }
+  .cross { animation: crossPulse 4.5s ease-in-out infinite; }
+  @keyframes crossPulse { 50% { opacity: 1; filter: drop-shadow(0 0 3cqw #fff3d0) drop-shadow(0 0 10cqw #ffbf6b); } }
+  .glory .cross { animation: crossGlory 1.6s ease-out; }
+  @keyframes crossGlory { 30% { filter: drop-shadow(0 0 5cqw #fff) drop-shadow(0 0 18cqw #ffd27a) brightness(1.6); transform: translateX(-50%) scale(1.08); } }
+  .sweep { position: absolute; top: -20%; left: -60%; width: 40%; height: 140%; background: linear-gradient(90deg, transparent, rgba(255,240,210,.22), transparent); transform: skewX(-20deg); animation: sweep 8s ease-in-out infinite; mix-blend-mode: screen; }
+  @keyframes sweep { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+  .motes { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .motes i { position: absolute; bottom: -2cqh; width: var(--s); height: var(--s); border-radius: 50%; background: rgba(255,232,190,.85); box-shadow: 0 0 1.2cqw rgba(255,210,140,.9); opacity: 0; animation: mote var(--d) linear infinite; animation-delay: var(--dl); }
+  @keyframes mote { 10% { opacity: .9; } 90% { opacity: .6; } 100% { opacity: 0; transform: translate(var(--dx), -95cqh); } }
+  .praying .motes i { animation-duration: calc(var(--d) * .55); background: #ffe7a8; }
+  .halo { position: absolute; left: 50%; top: 4%; width: 95cqw; height: 60%; transform: translateX(-50%); background: radial-gradient(45% 50% at 50% 40%, rgba(255,214,150,.38), transparent 70%); opacity: .35; transition: opacity .6s; pointer-events: none; }
+  .talking .halo { opacity: .75; animation: haloPulse 2.4s ease-in-out infinite; }
+  .praying .halo { opacity: 1; background: radial-gradient(45% 50% at 50% 40%, rgba(255,226,160,.6), transparent 72%); }
+  @keyframes haloPulse { 50% { transform: translateX(-50%) scale(1.06); } }
+  .praying .scene .base, .praying .led { filter: brightness(.7) sepia(.3); transition: filter 1s; }
+  .uplight { animation: uplight 3s ease-in-out infinite alternate; }
+  .uplight:nth-child(2n) { animation-delay: -1.5s; }
+  @keyframes uplight { to { box-shadow: 0 0 5cqw 2.2cqw rgba(255,190,110,.95); } }
+  .talking .beam { opacity: 1 !important; }
+  .flash { position: absolute; inset: 0; z-index: 9; pointer-events: none; background: radial-gradient(60% 45% at 50% 35%, rgba(255,215,140,.55), transparent 70%); animation: flash 1.4s ease-out forwards; }
+  @keyframes flash { from { opacity: 1; } to { opacity: 0; } }
+  .confetti { position: absolute; top: -3cqh; width: 1.8cqw; height: 3cqw; z-index: 9; pointer-events: none; border-radius: .3cqw; animation: fall var(--t) cubic-bezier(.25,.6,.4,1) forwards; }
+  @keyframes fall { to { transform: translate(var(--x), 110cqh) rotate(var(--r)); opacity: .4; } }
+  .spark { position: absolute; z-index: 9; width: 1.6cqw; height: 1.6cqw; border-radius: 50%; pointer-events: none; animation: spark .9s ease-out forwards; }
+  @keyframes spark { to { transform: translate(var(--x), var(--y)) scale(.2); opacity: 0; } }
+  .word { position: absolute; bottom: 20cqh; z-index: 8; pointer-events: none; font-family: 'Fraunces', serif; font-weight: 700; font-size: 5cqw; color: var(--gold-2); text-shadow: 0 0 2cqw rgba(244,201,122,.9), 0 .4cqw 1cqw rgba(0,0,0,.6); white-space: nowrap; animation: rise 3.4s ease-out forwards; }
+  @keyframes rise { 0% { opacity: 0; transform: translateY(2cqh) scale(.7); } 15% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-34cqh) scale(1.15); } }
+  .trivia-bar { position: absolute; left: 4cqw; right: 4cqw; top: 13cqh; height: .9cqh; z-index: 7; border-radius: 99px; background: rgba(255,255,255,.12); overflow: hidden; }
+  .trivia-bar i { position: absolute; inset: 0; background: linear-gradient(90deg, var(--live), var(--gold)); transform-origin: left; animation: countdown 40s linear forwards; }
+  @keyframes countdown { to { transform: scaleX(0); } }
+  .trivia-tag { position: absolute; top: 9.4cqh; left: 50%; transform: translateX(-50%); z-index: 7; background: var(--live); color: #fff; font-weight: 800; font-size: 3cqw; letter-spacing: .1em; padding: .8cqw 3.4cqw; border-radius: 99px; animation: pop .5s cubic-bezier(.3,1.6,.5,1) both; }
+  @keyframes pop { from { transform: translateX(-50%) scale(.3); opacity: 0; } }
+  .caption.show { animation: capIn .45s cubic-bezier(.2,1.3,.5,1); }
+  @keyframes capIn { from { transform: translateY(-2cqh) scale(.96); } }
+  @media (prefers-reduced-motion: reduce) { .motes, .sweep, .confetti, .spark { display: none; } .camera, .beam, .haze, .cross { animation: none !important; } }
+</style>
+</head>
+<body>
+<main class="stage" id="stage">
+  <div class="camera">
+    <div class="scene" id="scene">
+      <div class="base"></div>
+      <div class="led"><div class="cross"></div></div>
+      <div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div><div class="beam b4"></div>
+      <div class="haze"></div>
+      <div class="floor"></div>
+      <div class="uplight" style="left:14cqw"></div><div class="uplight" style="left:36cqw"></div><div class="uplight" style="right:36cqw"></div><div class="uplight" style="right:14cqw"></div>
+    </div>
+    <div id="bgHolder"></div>
+
+    <div class="pastor" id="pastor">
+      <div class="shadow"></div>
+      <div id="layers"></div>
+      <div class="placeholder" id="placeholder">
+        <svg viewBox="0 0 300 400" aria-hidden="true">
+          <defs>
+            <linearGradient id="sil" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1d1626"/><stop offset="1" stop-color="#0b0910"/></linearGradient>
+            <linearGradient id="rimg" x1="0" x2="1"><stop offset="0" stop-color="#ffcf8a" stop-opacity=".9"/><stop offset=".15" stop-color="#ffcf8a" stop-opacity="0"/><stop offset=".85" stop-color="#b9b0ff" stop-opacity="0"/><stop offset="1" stop-color="#b9b0ff" stop-opacity=".8"/></linearGradient>
+          </defs>
+          <path id="silpath" d="M150 70c-26 0-44 21-44 48 0 22 10 40 24 48l-2 16c-30 6-56 16-70 30-14 15-20 50-24 188h232c-4-138-10-173-24-188-14-14-40-24-70-30l-2-16c14-8 24-26 24-48 0-27-18-48-44-48z" fill="url(#sil)"/>
+          <use href="#silpath" fill="none" stroke="url(#rimg)" stroke-width="3"/>
+        </svg>
+        <div class="hint"><b>Aquí va tu pastor</b>Sube su video o su foto desde el panel de control.</div>
+      </div>
+      <div class="rim"></div>
+    </div>
+
+    <div class="pulpit" id="pulpit">
+      <div class="mic">
+        <svg viewBox="0 0 100 100">
+          <defs><linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#1a1a1e"/><stop offset=".45" stop-color="#6b6b74"/><stop offset="1" stop-color="#141417"/></linearGradient>
+          <radialGradient id="foam" cx=".4" cy=".35"><stop offset="0" stop-color="#3a3a40"/><stop offset="1" stop-color="#0b0b0d"/></radialGradient></defs>
+          <path d="M70 100 C 70 70, 60 45, 30 28" stroke="url(#metal)" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+          <path d="M70 100 C 70 70, 60 45, 30 28" stroke="rgba(255,255,255,.25)" stroke-width=".8" fill="none" stroke-dasharray="1.2 2.4"/>
+          <rect x="62" y="94" width="16" height="7" rx="2" fill="url(#metal)"/>
+          <circle class="led-ring" cx="70" cy="93" r="1.8" fill="#5a1c1c"/>
+          <g transform="rotate(-38 28 26)"><rect x="14" y="21" width="24" height="10" rx="5" fill="url(#foam)"/><rect x="34" y="23" width="6" height="6" rx="1.5" fill="url(#metal)"/></g>
+        </svg>
+      </div>
+      <div class="top"></div>
+      <div class="body"></div>
+      <div class="edge l"></div><div class="edge r"></div>
+    </div>
+  </div>
+  <div class="vignette"></div>
+
+  <header class="top-ui">
+    <div class="badge"><div class="avatar" id="miniAvatar">P</div><div class="who"><b id="pastorName">Pastor</b><span id="churchName"></span></div></div>
+    <div class="live">EN VIVO</div>
+    <div class="stats"><div class="stat">👁 <span id="viewers">0</span></div><div class="stat">♥ <span id="likes">0</span></div></div>
+  </header>
+  <div class="sermon-chip hidden" id="sermonChip"></div>
+  <section class="caption" id="caption" aria-live="polite"><div class="to" id="replyTo"></div><p id="captionText"></p></section>
+  <section class="feed" id="feed"></section>
+  <div class="status" id="status">Conectando…</div>
+
+  <div class="start" id="start"><div>
+    <h1 id="startTitle">Pastor en vivo</h1>
+    <p>Toca para iniciar el escenario y activar la voz.</p>
+    <button type="button">Empezar</button>
+    <small id="startHint"></small>
+  </div></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const stage = $('stage');
+  const params = new URLSearchParams(location.search);
+  const PREVIEW = params.has('preview');   // vista previa del panel: sin voz
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  let config = null;
+
+  // ================= Capa de video con pantalla verde (WebGL) =================
+  const VS = `attribute vec2 p; varying vec2 uv; void main(){ uv = vec2((p.x+1.)/2., 1.-(p.y+1.)/2.); gl_Position = vec4(p,0.,1.); }`;
+  const FS = `precision mediump float; varying vec2 uv; uniform sampler2D t; uniform vec3 key; uniform float sim, smoothness, on;
+    vec2 cc(vec3 c){ return vec2(c.r*-.169+c.g*-.331+c.b*.5+.5, c.r*.5+c.g*-.419+c.b*-.081+.5); }
+    void main(){ vec4 c = texture2D(t, uv); if(on < .5){ gl_FragColor = c; return; }
+      float d = distance(cc(c.rgb), cc(key)) - sim;
+      float a = pow(clamp(d / smoothness, 0., 1.), 1.5);
+      float spill = pow(clamp(d / .1, 0., 1.), 1.5);
+      float l = dot(c.rgb, vec3(.2126,.7152,.0722));
+      gl_FragColor = vec4(mix(vec3(l), c.rgb, spill), a * c.a); }`;
+  function hexToRgb(h) { const n = parseInt(String(h || '#00ff00').slice(1), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; }
+
+  function makeLayer(src) {
+    const isVideo = /\.(mp4|webm|mov|m4v)(\?|$)/i.test(src);
+    const media = document.createElement(isVideo ? 'video' : 'img');
+    media.src = src; media.crossOrigin = 'anonymous';
+    if (isVideo) { media.muted = true; media.loop = true; media.playsInline = true; media.autoplay = true; media.preload = 'auto'; }
+    const canvas = document.createElement('canvas');
+    canvas.className = 'layer';
+    const gl = canvas.getContext('webgl', { premultipliedAlpha: false, alpha: true });
+    const layer = { media, canvas, isVideo, alive: true, active: true };
+    if (!gl) { media.className = 'layer'; layer.canvas = media; return layer; }
+    const sh = (type, code) => { const s = gl.createShader(type); gl.shaderSource(s, code); gl.compileShader(s); return s; };
+    const prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog); gl.useProgram(prog);
+    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+    for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    const U = (n) => gl.getUniformLocation(prog, n);
+    const draw = () => {
+      const w = media.videoWidth || media.naturalWidth, h = media.videoHeight || media.naturalHeight;
+      if (!w) return;
+      if (canvas.width !== w) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
+      const a = config?.avatar || {};
+      gl.uniform3fv(U('key'), hexToRgb(a.keyColor)); gl.uniform1f(U('sim'), Number(a.similarity ?? .36));
+      gl.uniform1f(U('smoothness'), Math.max(.01, Number(a.smooth ?? .08))); gl.uniform1f(U('on'), a.chroma ? 1 : 0);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, media);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    };
+    layer.redraw = draw;
+    const loop = () => { if (!layer.alive) return; if (layer.active || !isVideo) draw(); isVideo ? (media.requestVideoFrameCallback ? media.requestVideoFrameCallback(loop) : requestAnimationFrame(loop)) : null; };
+    if (isVideo) media.addEventListener('loadeddata', () => { media.play().catch(() => {}); loop(); }, { once: true });
+    else media.addEventListener('load', draw);
+    return layer;
+  }
+
+
+  // ================= Pastor con fotos PNG (poses) =================
+  const POSES = ['p_normal','p_hablando','p_ojos','p_sonrisa','p_biblia','p_biblia_hablando','p_orando','p_orando_hablando'];
+  const POSE_SLOTS = { normal: ['p_normal','p_hablando'], biblia: ['p_biblia','p_biblia_hablando'], orando: ['p_orando','p_orando_hablando'] };
+  let png = null;
+  function pngClear() { if (png) { clearInterval(png.flap); clearTimeout(png.blinkT); Object.values(png.imgs).forEach((i) => i.remove()); } png = null; }
+  function pngBuild(m) {
+    pngClear();
+    if (!m.p_normal) return;
+    png = { imgs: {}, pose: 'normal', talking: false, open: false };
+    for (const s of POSES) if (m[s]) { const i = new Image(); i.src = m[s]; i.className = 'layer png off'; i.alt = ''; $('layers').appendChild(i); png.imgs[s] = i; }
+    pngShow('p_normal'); blinkLoop();
+  }
+  function pngShow(slot) { if (!png) return; const t = png.imgs[slot] ? slot : 'p_normal'; for (const [k, i] of Object.entries(png.imgs)) i.classList.toggle('off', k !== t); }
+  const slotFor = (open) => { const P = POSE_SLOTS[png.pose]; return open && png.imgs[P[1]] ? P[1] : P[0]; };
+  function pngPose(kind, text) {
+    if (!png) return;
+    let p = 'normal';
+    if (kind === 'sermon') p = 'biblia';
+    else if (/\b(Señor|Padre)\b/.test(text) && /Amén\.?$/.test(text.trim())) p = 'orando';
+    if (!png.imgs[POSE_SLOTS[p][0]]) p = 'normal';
+    png.pose = p; pngShow(slotFor(false));
+  }
+  function pngTalk(on) {
+    if (!png) return;
+    clearInterval(png.flap); png.talking = on;
+    if (on) png.flap = setInterval(() => { png.open = !png.open && Math.random() < 0.85; pngShow(slotFor(png.open)); }, 120 + Math.random() * 50);
+    else {
+      png.pose = 'normal';
+      if (png.imgs.p_sonrisa) { pngShow('p_sonrisa'); setTimeout(() => { if (png && !png.talking) pngShow('p_normal'); }, 2200); } else pngShow('p_normal');
+    }
+  }
+  function blinkLoop() {
+    if (!png) return;
+    png.blinkT = setTimeout(() => {
+      if (png && !png.talking && png.imgs.p_ojos && !png.imgs.p_normal.classList.contains('off')) { pngShow('p_ojos'); setTimeout(() => { if (png && !png.talking) pngShow('p_normal'); }, 140); }
+      blinkLoop();
+    }, 2500 + Math.random() * 3500);
+  }
+
+
+  // ================= Animaciones =================
+  (function makeMotes() {
+    const box = document.createElement('div'); box.className = 'motes';
+    for (let i = 0; i < 26; i++) {
+      const m = document.createElement('i');
+      m.style.left = Math.random() * 100 + '%';
+      m.style.setProperty('--s', (0.4 + Math.random() * 0.9) + 'cqw');
+      m.style.setProperty('--d', (9 + Math.random() * 10) + 's');
+      m.style.setProperty('--dl', (-Math.random() * 18) + 's');
+      m.style.setProperty('--dx', (Math.random() * 16 - 8) + 'cqw');
+      box.appendChild(m);
+    }
+    document.querySelector('.camera').appendChild(box);
+    const sw = document.createElement('div'); sw.className = 'sweep'; document.querySelector('.led').appendChild(sw);
+    const halo = document.createElement('div'); halo.className = 'halo'; $('pastor').prepend(halo);
+  })();
+  const GOLD = ['#f4c97a', '#ffe7b5', '#fff8ec', '#fe2c55', '#ff9a4d', '#c9a6ff'];
+  function burst(colors = GOLD, n = 36) {
+    for (let i = 0; i < n; i++) {
+      const c = document.createElement('div'); c.className = 'confetti';
+      c.style.left = (10 + Math.random() * 80) + '%'; c.style.background = colors[i % colors.length];
+      c.style.setProperty('--x', (Math.random() * 30 - 15) + 'cqw'); c.style.setProperty('--r', (Math.random() * 900 - 450) + 'deg');
+      c.style.setProperty('--t', (2.2 + Math.random() * 1.6) + 's'); c.style.animationDelay = Math.random() * .4 + 's';
+      stage.appendChild(c); setTimeout(() => c.remove(), 4500);
+    }
+    const f = document.createElement('div'); f.className = 'flash'; stage.appendChild(f); setTimeout(() => f.remove(), 1500);
+    stage.classList.remove('glory'); void stage.offsetWidth; stage.classList.add('glory'); setTimeout(() => stage.classList.remove('glory'), 1700);
+  }
+  function sparks(color = '#7cc7ff', x = 50, y = 60) {
+    for (let i = 0; i < 16; i++) {
+      const s = document.createElement('div'); s.className = 'spark';
+      const a = (i / 16) * Math.PI * 2, d = 10 + Math.random() * 10;
+      s.style.left = x + '%'; s.style.top = y + '%'; s.style.background = color; s.style.boxShadow = `0 0 2cqw ${color}`;
+      s.style.setProperty('--x', Math.cos(a) * d + 'cqw'); s.style.setProperty('--y', Math.sin(a) * d + 'cqw');
+      stage.appendChild(s); setTimeout(() => s.remove(), 1000);
+    }
+  }
+  let lastWord = 0;
+  function floatWord(text) {
+    if (Date.now() - lastWord < 500) return; lastWord = Date.now();
+    const w = document.createElement('div'); w.className = 'word';
+    w.textContent = text.length > 22 ? text.slice(0, 20) + '…' : text;
+    w.style.left = (8 + Math.random() * 55) + '%';
+    stage.appendChild(w); setTimeout(() => w.remove(), 3500);
+  }
+  let triviaEls = [];
+  function showTrivia() {
+    triviaEls.forEach((e) => e.remove());
+    const bar = document.createElement('div'); bar.className = 'trivia-bar'; bar.innerHTML = '<i></i>';
+    const tag = document.createElement('div'); tag.className = 'trivia-tag'; tag.textContent = 'TRIVIA BÍBLICA';
+    stage.append(bar, tag); triviaEls = [bar, tag];
+    setTimeout(() => triviaEls.forEach((e) => e.remove()), 40000);
+  }
+
+  let idleLayer = null, talkLayer = null, bgEl = null, currentMedia = '';
+  function applyMedia() {
+    const m = config.media || {};
+    const key = JSON.stringify(m);
+    if (key !== currentMedia) {
+      currentMedia = key;
+      for (const l of [idleLayer, talkLayer]) if (l) { l.alive = false; l.canvas.remove(); try { l.media.pause?.(); } catch {} }
+      idleLayer = talkLayer = null;
+      const idle = m.p_normal ? '' : (m.idle || m.talk), talk = !m.p_normal && m.talk && m.talk !== idle ? m.talk : '';
+      if (idle) { idleLayer = makeLayer(idle); $('layers').appendChild(idleLayer.canvas); }
+      if (talk) { talkLayer = makeLayer(talk); talkLayer.canvas.classList.add('off'); talkLayer.active = false; $('layers').appendChild(talkLayer.canvas); }
+      pngBuild(m);
+      $('placeholder').classList.toggle('hidden', !!idle || !!m.p_normal);
+      // sin video de "hablando", la foto/video se anima suavemente
+      stage.classList.toggle('still', !!m.p_normal || (!!idle && !talk && !/\.(mp4|webm|mov|m4v)/i.test(idle)));
+      if (bgEl) bgEl.remove(); bgEl = null;
+      if (m.bg) {
+        const v = /\.(mp4|webm|mov|m4v)/i.test(m.bg);
+        bgEl = document.createElement(v ? 'video' : 'img');
+        bgEl.className = 'bgmedia'; bgEl.src = m.bg;
+        if (v) { bgEl.muted = true; bgEl.loop = true; bgEl.autoplay = true; bgEl.playsInline = true; }
+        $('bgHolder').appendChild(bgEl);
+      }
+      $('scene').classList.toggle('hidden', !!m.bg);
+      const img = m.p_normal || (m.idle && !/\.(mp4|webm|mov|m4v)/i.test(m.idle) ? m.idle : '');
+      $('miniAvatar').style.backgroundImage = img ? `url("${img}")` : '';
+      $('miniAvatar').textContent = img ? '' : (config.pastor.name || 'P').replace(/^pastor\s+/i, '').charAt(0);
+    }
+    const a = config.avatar || {};
+    const el = $('pastor');
+    el.style.height = (78 * (a.scale || 100) / 100) + 'cqh';
+    el.style.left = (a.x ?? 50) + '%';
+    el.style.bottom = (a.y || 0) + 'cqh';
+    stage.classList.toggle('no-pulpit', !a.pulpit);
+    stage.classList.toggle('no-mic', !a.mic);
+    stage.classList.toggle('no-feed', !config.stage?.feed);
+    stage.classList.toggle('no-captions', !config.stage?.captions);
+    for (const l of [idleLayer, talkLayer]) l?.redraw?.();
+    $('pastorName').textContent = config.pastor.name; $('churchName').textContent = config.pastor.church;
+    $('startTitle').textContent = config.pastor.name; document.title = config.pastor.name;
+    chooseVoice();
+  }
+
+  function setTalkingVideo(on) {
+    stage.classList.toggle('talking', on);
+    pngTalk(on);
+    if (!talkLayer) return;
+    if (on) { talkLayer.active = true; try { if (talkLayer.media.duration) talkLayer.media.currentTime = Math.random() * talkLayer.media.duration * .7; talkLayer.media.play(); } catch {} }
+    talkLayer.canvas.classList.toggle('off', !on);
+    idleLayer?.canvas.classList.toggle('off', on);
+    if (!on) setTimeout(() => { if (!stage.classList.contains('talking')) talkLayer.active = false; }, 400);
+  }
+
+  // ================= Voz =================
+  const synth = window.speechSynthesis;
+  let voice = null;
+  const MALE = /(jorge|diego|pablo|juan|carlos|raul|raúl|enrique|alvaro|álvaro|andrés|andres|gonzalo|tomas|tomás|jorge|male|hombre)/i;
+  function chooseVoice() {
+    if (!synth) return;
+    const voices = synth.getVoices();
+    const wanted = (config?.voice?.name || '').toLowerCase();
+    const es = voices.filter((v) => /^es/i.test(v.lang));
+    voice = (wanted && voices.find((v) => v.name.toLowerCase() === wanted)) || es.find((v) => MALE.test(v.name) && /(419|mx|us|co|ve)/i.test(v.lang)) || es.find((v) => MALE.test(v.name)) || es[0] || null;
+    $('startHint').textContent = voice ? `Voz: ${voice.name}` : 'No hay voz en español en este dispositivo.';
+  }
+  function sendVoices() {
+    if (!synth || !ws || ws.readyState !== 1) return;
+    ws.send(JSON.stringify({ type: 'voices', voices: synth.getVoices().filter((v) => /^es/i.test(v.lang)).map((v) => `${v.name}|${v.lang}`) }));
+  }
+  if (synth) synth.onvoiceschanged = () => { chooseVoice(); sendVoices(); };
+
+  function speak(text, onWord, words) {
+    return new Promise((resolve) => {
+      if (PREVIEW || !synth || !text) return setTimeout(resolve, 500 + words * 330);
+      const u = new SpeechSynthesisUtterance(text);
+      if (voice) { u.voice = voice; u.lang = voice.lang; } else u.lang = 'es-ES';
+      u.rate = Number(config?.voice?.rate || .95); u.pitch = Number(config?.voice?.pitch || .9);
+      u.onboundary = (e) => onWord(e.charIndex || 0);
+      let done = false; const finish = () => { if (!done) { done = true; resolve(); } };
+      u.onend = finish; u.onerror = finish;
+      setTimeout(finish, 3000 + words * 700);
+      synth.speak(u);
+    });
+  }
+
+  // ================= Lo que dice el pastor =================
+  let token = 0;
+  async function pastorSays({ text, replyTo = [], kind, sermon, part, total }) {
+    const my = ++token;
+    if (synth && !PREVIEW) synth.cancel();
+    const chip = $('sermonChip');
+    if (kind === 'sermon' && sermon) { chip.textContent = `Prédica · ${sermon} · ${part}/${total}`; chip.classList.remove('hidden'); }
+    const cap = $('caption');
+    cap.classList.toggle('cta', kind === 'interaccion' || kind === 'trivia');
+    if (kind === 'trivia') showTrivia();
+    if (/\b(Correcto|Muy bien|lo sabía)\b/.test(text)) { triviaEls.forEach((e) => e.remove()); burst(['#f4c97a', '#3ccf91', '#fff8ec'], 30); }
+    stage.classList.toggle('praying', /\b(Señor|Padre)\b/.test(text) && /Amén\.?$/.test(text.trim()));
+    $('replyTo').innerHTML = '';
+    for (const r of replyTo.slice(0, 4)) { const s = document.createElement('span'); s.textContent = '→ ' + r.nickname; $('replyTo').appendChild(s); }
+    for (const r of replyTo) { const m = [...$('feed').children].reverse().find((el) => el.dataset.nick === r.nickname); if (m) m.classList.add('answered'); }
+    const p = $('captionText'); p.innerHTML = '';
+    const words = text.split(/\s+/).filter(Boolean).map((w) => { const s = document.createElement('span'); s.textContent = w + ' '; p.appendChild(s); return s; });
+    cap.classList.add('show');
+    pngPose(kind, text);
+    setTalkingVideo(true);
+    const sentences = (text.match(/[^.!?]+[.!?]*/g) || [text]).map((s) => s.trim()).filter(Boolean);
+    let done = 0;
+    for (const s of sentences) {
+      if (my !== token) return;
+      const n = s.split(/\s+/).length, base = done;
+      await speak(s, (ci) => { const k = s.slice(0, ci).split(/\s+/).filter(Boolean).length; for (let i = 0; i <= Math.min(base + k, words.length - 1); i++) words[i].classList.add('said'); }, n);
+      done += n;
+      for (let i = 0; i < Math.min(done, words.length); i++) words[i].classList.add('said');
+      if (my !== token) return;
+      await sleep(180);
+    }
+    if (my !== token) return;
+    setTalkingVideo(false);
+    stage.classList.remove('praying');
+    await sleep(1600);
+    if (my !== token) return;
+    cap.classList.remove('show');
+    if (kind !== 'sermon') chip.classList.add('hidden');
+    if (!PREVIEW && ws && ws.readyState === 1) ws.send(JSON.stringify({ type: 'spoken' }));
+  }
+  function stopSpeaking() { token++; if (synth && !PREVIEW) synth.cancel(); setTalkingVideo(false); $('caption').classList.remove('show'); }
+
+  // ================= Comentarios, regalos, likes =================
+  function addMessage({ nickname, avatar, text, cls = '' }) {
+    const el = document.createElement('div'); el.className = 'msg ' + cls; el.dataset.nick = nickname || '';
+    const pic = document.createElement('div'); pic.className = 'pic';
+    if (avatar && /^https:\/\//.test(avatar)) pic.style.backgroundImage = `url("${avatar.replace(/["\\]/g, '')}")`; else pic.textContent = (nickname || '?').trim().charAt(0).toUpperCase();
+    const body = document.createElement('div'); const b = document.createElement('b'); b.textContent = nickname || ''; const t = document.createElement('span'); t.textContent = text;
+    body.append(b, t); el.append(pic, body); $('feed').appendChild(el);
+    while ($('feed').children.length > 6) $('feed').firstElementChild.remove();
+  }
+  function toast(icon, title, sub) {
+    const el = document.createElement('div'); el.className = 'toast';
+    const i = document.createElement('span'); i.className = 'ico'; i.textContent = icon;
+    const t = document.createElement('div'); t.textContent = title; const s = document.createElement('small'); s.textContent = sub; t.appendChild(s);
+    el.append(i, t); stage.appendChild(el); setTimeout(() => el.remove(), 4300);
+  }
+  let lastLikes = 0;
+  function setLikes(total) {
+    const diff = Math.max(0, total - lastLikes); lastLikes = total;
+    $('likes').textContent = total >= 1000 ? (total / 1000).toFixed(1) + 'K' : total;
+    for (let i = 0; i < Math.min(6, Math.ceil(diff / 10)); i++) {
+      const h = document.createElement('div'); h.className = 'heart'; h.textContent = ['♥', '💖', '💜', '🙏'][i % 4];
+      h.style.setProperty('--dx', (Math.random() * 16 - 8) + 'cqw'); h.style.animationDelay = i * .15 + 's';
+      stage.appendChild(h); setTimeout(() => h.remove(), 2700);
+    }
+  }
+  const GIFT = { rosa: '🌹', rose: '🌹', 'corazón': '💖', heart: '💖', tiktok: '🎵', dona: '🍩', donut: '🍩', 'león': '🦁', lion: '🦁', universo: '🌌', universe: '🌌' };
+
+  function handle(m) {
+    switch (m.type) {
+      case 'hello': config = m.config; applyMedia(); setLikes(m.state.likes || 0); $('viewers').textContent = m.state.viewers || 0; $('status').textContent = m.state.status; sendVoices(); break;
+      case 'config': config = m.config; applyMedia(); break;
+      case 'status': $('status').textContent = m.text; break;
+      case 'chat': if (['alabanza', 'trivia'].includes(m.cat)) floatWord(m.text); addMessage({ nickname: m.nickname, avatar: m.avatar, text: m.text, cls: m.cat === 'peticion' || m.cat === 'crisis' ? 'prayer' : '' }); break;
+      case 'gift': {
+        const icon = GIFT[(m.gift || '').toLowerCase()] || '🎁';
+        burst();
+        toast(icon, `${m.nickname} envió ${m.count > 1 ? m.count + ' × ' : ''}${m.gift}`, `Escribe amén por ${m.nickname} 🙏`);
+        addMessage({ nickname: m.nickname, avatar: m.avatar, text: `envió ${m.gift} ${icon}`, cls: 'event' });
+        break;
+      }
+      case 'follow': sparks('#7cc7ff', 20 + Math.random() * 60, 55); addMessage({ nickname: m.nickname, text: 'empezó a seguir 💙', cls: 'event follow' }); break;
+      case 'share': sparks('#3ccf91', 20 + Math.random() * 60, 55); addMessage({ nickname: m.nickname, text: 'compartió el live 🔁', cls: 'event follow' }); break;
+      case 'likes': setLikes(m.total); break;
+      case 'viewers': $('viewers').textContent = m.count; break;
+      case 'pastor': pastorSays(m); break;
+      case 'stop': stopSpeaking(); break;
+      case 'sendVoices': if (!PREVIEW) sendVoices(); break;
+    }
+  }
+
+  // ================= Conexión =================
+  let ws = null;
+  function connect() {
+    ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host);
+    ws.onopen = () => ws.send(JSON.stringify({ type: 'role', role: PREVIEW ? 'preview' : 'stage' }));
+    ws.onmessage = (e) => { try { handle(JSON.parse(e.data)); } catch (err) { console.error(err); } };
+    ws.onclose = () => { $('status').textContent = 'Sin conexión con el servidor, reintentando…'; setTimeout(connect, 3000); };
+  }
+  if (!/^https?:$/.test(location.protocol)) { $('startHint').textContent = 'Abre este escenario con "npm start" (ver LEEME).'; }
+
+  $('start').addEventListener('click', () => {
+    $('start').classList.add('hidden');
+    stage.classList.add('intro'); setTimeout(() => stage.classList.remove('intro'), 2400);
+    if (synth && !PREVIEW) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; synth.speak(u); }
+    for (const l of [idleLayer, talkLayer, { media: bgEl }]) try { l?.media?.play?.(); } catch {}
+    if (!ws) connect();
+  });
+  if (PREVIEW || params.has('auto')) $('start').click();
+  else connect(); // conecta ya para mostrar el pastor detrás del botón
+})();
+</script>
+</body>
+</html>

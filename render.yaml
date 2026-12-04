@@ -1,0 +1,11 @@
+# Despliegue en Render (https://render.com): New → Blueprint → elige este repositorio.
+services:
+  - type: web
+    name: pastor-virtual
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: PANEL_PASSWORD
+        sync: false   # Render te pedirá la clave del panel al crear el servicio

@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel del pastor</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #0d0b12; --card: #17141f; --line: #2a2536; --text: #f3eefb; --muted: #a59cb6; --gold: #f4c97a; --ok: #3ccf91; --bad: #ff5a6e; --accent: #8f6bff; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font: 14px/1.45 'Manrope', system-ui, sans-serif; }
+  header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: rgba(13,11,18,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 16px; font-weight: 800; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--bad); flex: none; }
+  .dot.on { background: var(--ok); box-shadow: 0 0 10px var(--ok); }
+  #statusText { color: var(--muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  header .stats { margin-left: auto; display: flex; gap: 10px; color: var(--muted); font-weight: 700; white-space: nowrap; }
+  main { display: grid; grid-template-columns: 340px 1fr; gap: 16px; padding: 16px; max-width: 1400px; margin: 0 auto; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } .preview { position: static !important; } }
+  .preview { position: sticky; top: 64px; align-self: start; }
+  .preview iframe { width: 100%; aspect-ratio: 9/16; border: 1px solid var(--line); border-radius: 14px; background: #000; display: block; }
+  .preview .row { margin-top: 10px; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 16px; align-content: start; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+  .card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--gold); margin-bottom: 12px; }
+  .card.wide { grid-column: 1 / -1; }
+  label { display: block; color: var(--muted); font-size: 12px; font-weight: 700; margin: 10px 0 4px; }
+  input[type=text], input[type=password], select, textarea { width: 100%; background: #0f0d15; color: var(--text); border: 1px solid var(--line); border-radius: 9px; padding: 9px 10px; font: inherit; }
+  textarea { resize: vertical; min-height: 70px; }
+  input[type=range] { width: 100%; accent-color: var(--gold); }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .row > * { flex: 1; }
+  .check { display: flex; align-items: center; gap: 8px; color: var(--text); font-weight: 600; margin: 8px 0; font-size: 14px; }
+  .check input { width: 18px; height: 18px; accent-color: var(--gold); }
+  button { font: inherit; font-weight: 800; border: 0; border-radius: 9px; padding: 10px 12px; cursor: pointer; background: #2a2536; color: var(--text); }
+  button.primary { background: var(--gold); color: #1a1208; }
+  button.ok { background: var(--ok); color: #04130c; }
+  button.bad { background: #3a1a22; color: #ffb3bd; }
+  button:active { transform: translateY(1px); }
+  .hint { color: var(--muted); font-size: 12px; margin-top: 6px; }
+  .upload { border: 1px dashed #3a3349; border-radius: 10px; padding: 10px; margin-top: 8px; }
+  .upload .row { margin-top: 6px; }
+  .upload b { font-size: 13px; }
+  .upload .file { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+  .list { display: flex; flex-direction: column; gap: 6px; max-height: 360px; overflow: auto; }
+  .item { background: #0f0d15; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; display: flex; gap: 8px; align-items: flex-start; }
+  .item .txt { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .item b { color: var(--gold); }
+  .tag { display: inline-block; font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 99px; background: #2a2536; color: var(--muted); margin-left: 4px; }
+  .tag.p5 { background: #5a1420; color: #ffc2ca; } .tag.p3 { background: #4a2a10; color: #ffd9a6; } .tag.p2 { background: #2c1f55; color: #d4c6ff; }
+  .item button { padding: 6px 9px; font-size: 12px; }
+  .log .item { flex-direction: column; gap: 2px; }
+  .log small { color: var(--muted); }
+  .val { float: right; color: var(--text); }
+  .sermon-edit { display: grid; grid-template-columns: 220px 1fr; gap: 12px; }
+  @media (max-width: 700px) { .sermon-edit { grid-template-columns: 1fr; } }
+  .sermon-edit .list .item { cursor: pointer; }
+  .sermon-edit .list .item.sel { border-color: var(--gold); }
+  .toastmsg { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--gold); color: #1a1208; font-weight: 800; padding: 10px 16px; border-radius: 10px; opacity: 0; transition: opacity .3s; pointer-events: none; }
+  .toastmsg.show { opacity: 1; }
+</style>
+</head>
+<body>
+<header>
+  <div class="dot" id="dot"></div>
+  <h1>Panel del pastor</h1>
+  <span id="statusText">Conectando…</span>
+  <div class="stats"><span>👁 <span id="viewers">0</span></span><span>♥ <span id="likes">0</span></span></div>
+</header>
+
+<main>
+  <section class="preview">
+    <iframe id="preview" src="/?preview" title="Vista previa del escenario"></iframe>
+    <div class="row"><button onclick="window.open('/', 'escenario', 'width=540,height=960')">Abrir escenario para transmitir</button></div>
+    <p class="hint">La vista previa no tiene sonido. La voz sale de la ventana del escenario.</p>
+  </section>
+
+  <section class="cols">
+    <!-- PUENTE -->
+    <div class="card">
+      <h2>Puente con TikTok</h2>
+      <label>Usuario de TikTok (sin @)</label>
+      <input type="text" data-k="tiktok.username" placeholder="tu_usuario">
+      <label>API key de Tik.Tools</label>
+      <input type="password" data-k="tiktok.tiktoolKey" placeholder="pega aquí tu key de tik.tools">
+      <label>Key de Euler Stream (opcional, solo si no usas Tik.Tools)</label>
+      <input type="password" data-k="tiktok.eulerKey" placeholder="opcional">
+      <div class="row" style="margin-top:12px">
+        <button class="ok" onclick="send('connect')">Conectar al live</button>
+        <button class="bad" onclick="send('disconnect')">Desconectar</button>
+      </div>
+      <div class="row" style="margin-top:8px"><button onclick="send('demo')">Probar con comentarios simulados</button></div>
+      <p class="hint">Primero inicia tu LIVE en TikTok y luego pulsa Conectar. Si el live aún no empieza, reintenta solo cada 20 segundos.</p>
+    </div>
+
+    <!-- CONTROL EN VIVO -->
+    <div class="card">
+      <h2>Control en vivo</h2>
+      <div class="row">
+        <button class="primary" onclick="send('preach', { id: $('sermonPick').value })">Predicar</button>
+        <button onclick="send('engage')">Invitar a participar</button>
+        <button onclick="send('trivia')">Trivia bíblica</button>
+        <button onclick="send('donate')">Invitar a apoyar</button>
+      </div>
+      <label>Sermón</label>
+      <select id="sermonPick"></select>
+      <p class="hint" id="sermonNow"></p>
+      <div class="row" style="margin-top:8px">
+        <button id="pauseBtn" onclick="togglePause()">Pausar respuestas</button>
+        <button class="bad" onclick="send('skip')">Callar / saltar</button>
+      </div>
+      <label>Que el pastor diga esto ahora</label>
+      <textarea id="sayText" placeholder="Escribe una frase, un anuncio o una oración…"></textarea>
+      <div class="row" style="margin-top:8px"><button class="primary" onclick="sayNow()">Decir</button></div>
+    </div>
+
+    <!-- COLA -->
+    <div class="card">
+      <h2>Comentarios por responder</h2>
+      <div class="list" id="queue"><p class="hint">Aún no hay comentarios.</p></div>
+    </div>
+
+    <!-- CEREBRO -->
+    <div class="card">
+      <h2>Cerebro del pastor</h2>
+      <label>Modo</label>
+      <select data-k="brain.mode">
+        <option value="ambos">Responde comentarios y predica cuando hay calma</option>
+        <option value="predicar">Predica sin parar (solo interrumpe por regalos y peticiones)</option>
+        <option value="responder">Solo responde comentarios</option>
+      </select>
+      <label>Pausa entre respuestas <span class="val" data-show="brain.gap"></span></label>
+      <input type="range" min="1" max="15" step="1" data-k="brain.gap" data-num>
+      <label>Segundos de calma antes de predicar <span class="val" data-show="brain.idle"></span></label>
+      <input type="range" min="8" max="120" step="1" data-k="brain.idle" data-num>
+      <label>Invitar a participar (cada cuántas respuestas) <span class="val" data-show="brain.engageEvery"></span></label>
+      <input type="range" min="2" max="12" step="1" data-k="brain.engageEvery" data-num>
+      <label class="check"><input type="checkbox" data-k="brain.trivia"> Hacer trivias bíblicas de vez en cuando</label>
+      <label class="check"><input type="checkbox" data-k="brain.donate"> Invitar a apoyar con regalos (voluntario)</label>
+      <label>Invitar a apoyar cada (minutos) <span class="val" data-show="brain.donateEvery"></span></label>
+      <input type="range" min="3" max="30" step="1" data-k="brain.donateEvery" data-num>
+      <p class="hint">Las respuestas salen de los temas, versículos y oraciones de <b>data/conocimiento.json</b>. No usa ninguna IA externa.</p>
+    </div>
+
+    <!-- IA OPCIONAL -->
+    <div class="card">
+      <h2>IA para casos especiales (opcional)</h2>
+      <label class="check"><input type="checkbox" data-k="ai.enabled"> Usar IA solo cuando el cerebro propio no sepa responder</label>
+      <label>API key de Claude (console.anthropic.com)</label>
+      <input type="password" data-k="ai.key" placeholder="sk-ant-…">
+      <p class="hint">El cerebro propio responde casi todo. La IA solo entra con preguntas que no reconoce o comentarios largos que no encajan en ningún tema. Los regalos, las oraciones, las crisis y los sermones siguen saliendo del cerebro propio. Si la IA falla o tarda, responde el cerebro propio.</p>
+    </div>
+
+    <!-- PASTOR -->
+    <div class="card">
+      <h2>Pastor e iglesia</h2>
+      <label>Nombre del pastor</label><input type="text" data-k="pastor.name">
+      <label>Iglesia</label><input type="text" data-k="pastor.church">
+      <label>Respuesta cuando preguntan dirección u horarios</label><textarea data-k="pastor.info"></textarea>
+      <label>Línea de ayuda para casos de crisis (opcional)</label><input type="text" data-k="pastor.helpline" placeholder="Ej.: En Venezuela puedes llamar al …">
+    </div>
+
+    <!-- VOZ -->
+    <div class="card">
+      <h2>Voz</h2>
+      <label>Voz (de la computadora o teléfono del escenario)</label>
+      <select data-k="voice.name" id="voiceSel"><option value="">Automática</option></select>
+      <label>Velocidad <span class="val" data-show="voice.rate"></span></label>
+      <input type="range" min="0.6" max="1.4" step="0.05" data-k="voice.rate" data-num>
+      <label>Tono <span class="val" data-show="voice.pitch"></span></label>
+      <input type="range" min="0.5" max="1.5" step="0.05" data-k="voice.pitch" data-num>
+      <p class="hint">Abre primero el escenario para que aparezcan sus voces.</p>
+    </div>
+
+    <!-- AVATAR -->
+    <div class="card wide">
+      <h2>Avatar del pastor y escenario</h2>
+      <div class="cols">
+        <div>
+          <div class="upload"><b>1. Pastor en reposo</b> <span class="hint">(video en bucle o foto)</span>
+            <div class="file" id="f-idle"></div>
+            <div class="row"><input type="file" accept="video/*,image/*" id="u-idle"><button onclick="clearMedia('idle')">Quitar</button></div></div>
+          <div class="upload"><b>2. Pastor hablando</b> <span class="hint">(video en bucle gesticulando, con micrófono)</span>
+            <div class="file" id="f-talk"></div>
+            <div class="row"><input type="file" accept="video/*" id="u-talk"><button onclick="clearMedia('talk')">Quitar</button></div></div>
+          <div class="upload"><b>3. Fondo</b> <span class="hint">(opcional: foto o video de tu iglesia)</span>
+            <div class="file" id="f-bg"></div>
+            <div class="row"><input type="file" accept="video/*,image/*" id="u-bg"><button onclick="clearMedia('bg')">Quitar</button></div></div>
+          <p class="hint" id="upStatus"></p>
+        </div>
+        <div>
+          <label class="check"><input type="checkbox" data-k="avatar.chroma"> Quitar pantalla verde</label>
+          <div class="row"><div><label>Color del fondo a quitar</label><input type="color" data-k="avatar.keyColor" style="width:100%;height:38px;border:0;background:none"></div></div>
+          <label>Sensibilidad <span class="val" data-show="avatar.similarity"></span></label>
+          <input type="range" min="0.05" max="0.6" step="0.01" data-k="avatar.similarity" data-num>
+          <label>Suavizado de bordes <span class="val" data-show="avatar.smooth"></span></label>
+          <input type="range" min="0.01" max="0.3" step="0.01" data-k="avatar.smooth" data-num>
+          <label>Tamaño <span class="val" data-show="avatar.scale"></span></label>
+          <input type="range" min="50" max="160" step="1" data-k="avatar.scale" data-num>
+          <label>Posición horizontal <span class="val" data-show="avatar.x"></span></label>
+          <input type="range" min="10" max="90" step="1" data-k="avatar.x" data-num>
+          <label>Altura <span class="val" data-show="avatar.y"></span></label>
+          <input type="range" min="-30" max="30" step="1" data-k="avatar.y" data-num>
+          <label class="check"><input type="checkbox" data-k="avatar.pulpit"> Atril de acrílico</label>
+          <label class="check"><input type="checkbox" data-k="avatar.mic"> Micrófono en el atril</label>
+          <label class="check"><input type="checkbox" data-k="stage.captions"> Subtítulos de lo que dice</label>
+          <label class="check"><input type="checkbox" data-k="stage.feed"> Comentarios en pantalla</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- POSES PNG -->
+    <div class="card wide">
+      <h2>Pastor con fotos PNG (poses)</h2>
+      <p class="hint">Sube fotos PNG <b>sin fondo</b> del mismo pastor, con el mismo encuadre. Si subes la foto "Normal", se usan las fotos en lugar del video: mueve la boca al hablar, parpadea, toma la Biblia al predicar, junta las manos al orar y sonríe al terminar. Solo la primera es obligatoria.</p>
+      <div class="cols" style="margin-top:8px">
+          <div class="upload"><b>Normal, boca cerrada (obligatoria)</b><div class="file" id="f-p_normal"></div><div class="row"><input type="file" accept="image/png,image/webp" id="u-p_normal"><button onclick="clearMedia('p_normal')">Quitar</button></div></div>
+          <div class="upload"><b>Normal, boca abierta</b><div class="file" id="f-p_hablando"></div><div class="row"><input type="file" accept="image/png,image/webp" id="u-p_hablando"><button onclick="clearMedia('p_hablando')">Quitar</button></div></div>
+          <div class="upload"><b>Normal, ojos cerrados (parpadeo)</b><div class="file" id="f-p_ojos"></div><div class="row"><input type="file" accept="image/png,image/webp" id="u-p_ojos"><button onclick="clearMedia('p_ojos')">Quitar</button></div></div>
+          <div class="upload"><b>Sonriendo</b><div class="file" id="f-p_sonrisa"></div><div class="row"><input type="file" accept="image/png,image/webp" id="u-p_sonrisa"><button onclick="clearMedia('p_sonrisa')">Quitar</button></div></div>
+          <div class="upload"><b>Con Biblia, boca cerrada</b><div class="file" id="f-p_biblia"></div><div class="row"><input type="file" accept="image/png,image/webp" id="u-p_biblia"><button onclick="clearMedia('p_biblia')">Quitar</button></div></div>
+          <div class="upload"><b>Con Biblia, boca abierta</b><div class="file" id="f-p_biblia_hablando"></div><div class="row"><input type="file" accept="image/png,image/webp" id="u-p_biblia_hablando"><button onclick="clearMedia('p_biblia_hablando')">Quitar</button></div></div>
+          <div class="upload"><b>Manos juntas orando, boca cerrada</b><div class="file" id="f-p_orando"></div><div class="row"><input type="file" accept="image/png,image/webp" id="u-p_orando"><button onclick="clearMedia('p_orando')">Quitar</button></div></div>
+          <div class="upload"><b>Manos juntas orando, boca abierta</b><div class="file" id="f-p_orando_hablando"></div><div class="row"><input type="file" accept="image/png,image/webp" id="u-p_orando_hablando"><button onclick="clearMedia('p_orando_hablando')">Quitar</button></div></div>
+      </div>
+    </div>
+
+    <!-- HISTORIAL -->
+    <div class="card">
+      <h2>Lo que ha dicho el pastor</h2>
+      <div class="list log" id="log"></div>
+    </div>
+
+    <!-- SERMONES -->
+    <div class="card wide">
+      <h2>Sermones</h2>
+      <div class="sermon-edit">
+        <div>
+          <div class="list" id="sermonList"></div>
+          <div class="row" style="margin-top:8px"><button onclick="newSermon()">+ Nuevo sermón</button></div>
+        </div>
+        <div>
+          <label>Título</label><input type="text" id="sTitle">
+          <label>Partes (deja una línea en blanco entre cada parte; cada parte se dice de una vez)</label>
+          <textarea id="sParts" style="min-height:260px"></textarea>
+          <div class="row" style="margin-top:8px"><button class="primary" onclick="saveSermon()">Guardar sermón</button><button class="bad" onclick="deleteSermon()">Borrar</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="toastmsg" id="toast"></div>
+<div id="claveBox" hidden style="position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.8);display:grid;place-items:center">
+  <form id="claveForm" class="card" style="width:min(360px,90vw)"><h2>Clave del panel</h2><input type="password" id="claveIn" placeholder="Escribe la clave" autofocus><div class="row" style="margin-top:10px"><button class="primary">Entrar</button></div></form>
+</div>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  let ws, config = {}, paused = false, sermons = [], selSermon = -1;
+  const get = (o, k) => k.split('.').reduce((a, p) => a?.[p], o);
+  function send(type, extra = {}) { if (ws?.readyState === 1) ws.send(JSON.stringify({ type, ...extra })); }
+  function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 2000); }
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  // ---- Campos ligados a la configuración ----
+  function fillFields() {
+    document.querySelectorAll('[data-k]').forEach((el) => {
+      if (document.activeElement === el) return;
+      const v = get(config, el.dataset.k);
+      if (el.type === 'checkbox') el.checked = !!v; else el.value = v ?? '';
+    });
+    document.querySelectorAll('[data-show]').forEach((el) => el.textContent = get(config, el.dataset.show));
+    for (const s of ['idle', 'talk', 'bg', 'p_normal', 'p_hablando', 'p_ojos', 'p_sonrisa', 'p_biblia', 'p_biblia_hablando', 'p_orando', 'p_orando_hablando']) $('f-' + s).textContent = config.media?.[s] ? 'Cargado: ' + config.media[s].split('/').pop() : 'Sin archivo';
+  }
+  let saveTimer;
+  document.querySelectorAll('[data-k]').forEach((el) => {
+    const evt = el.type === 'range' ? 'input' : 'change';
+    el.addEventListener(evt, () => {
+      let v = el.type === 'checkbox' ? el.checked : el.value;
+      if (el.dataset.num !== undefined) v = Number(v);
+      const parts = el.dataset.k.split('.'); const patch = {}; let o = patch;
+      parts.slice(0, -1).forEach((p) => { o = o[p] = {}; }); o[parts.at(-1)] = v;
+      const show = document.querySelector(`[data-show="${el.dataset.k}"]`); if (show) show.textContent = v;
+      clearTimeout(saveTimer); saveTimer = setTimeout(() => send('setConfig', { config: patch }), el.type === 'range' ? 120 : 0);
+    });
+  });
+
+  // ---- Subidas ----
+  for (const slot of ['idle', 'talk', 'bg', 'p_normal', 'p_hablando', 'p_ojos', 'p_sonrisa', 'p_biblia', 'p_biblia_hablando', 'p_orando', 'p_orando_hablando']) {
+    $('u-' + slot).addEventListener('change', async (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      $('upStatus').textContent = `Subiendo ${f.name}…`;
+      try {
+        const r = await fetch(`/api/upload?slot=${slot}&name=${encodeURIComponent(f.name)}`, { method: 'POST', body: f, headers: { 'x-clave': getClave() } });
+        if (!r.ok) throw new Error(await r.text());
+        $('upStatus').textContent = 'Listo ✔'; toast('Archivo cargado');
+      } catch (err) { $('upStatus').textContent = 'No se pudo subir: ' + err.message; }
+      e.target.value = '';
+    });
+  }
+  function clearMedia(slot) { send('clearMedia', { slot }); }
+
+  // ---- Control ----
+  function togglePause() { paused = !paused; send('pause', { paused }); }
+  function sayNow() { const t = $('sayText').value.trim(); if (!t) return; send('say', { text: t }); $('sayText').value = ''; }
+
+  function renderQueue(q) {
+    const box = $('queue');
+    if (!q.length) { box.innerHTML = '<p class="hint">Aún no hay comentarios.</p>'; return; }
+    box.innerHTML = q.map((i) => `<div class="item"><div class="txt"><b>${esc(i.nickname)}</b><span class="tag p${i.priority >= 5 ? 5 : i.priority >= 3 ? 3 : i.priority >= 2 ? 2 : 1}">${esc(i.cat)}</span><br>${esc(i.text)}</div>
+      <button class="primary" onclick="send('answer',{id:${i.id}})">Responder</button><button onclick="send('drop',{id:${i.id}})">✕</button></div>`).join('');
+  }
+  function addLog(e) {
+    const el = document.createElement('div'); el.className = 'item';
+    el.innerHTML = `<small>${new Date(e.at).toLocaleTimeString()} · ${esc(e.kind)}${e.to ? ' → ' + esc(e.to) : ''}</small><div>${esc(e.text)}</div>`;
+    $('log').prepend(el); while ($('log').children.length > 60) $('log').lastChild.remove();
+  }
+
+  // ---- Sermones ----
+  function renderSermons(list) {
+    $('sermonPick').innerHTML = '<option value="">Siguiente / al azar</option>' + list.map((s) => `<option value="${esc(s.id)}">${esc(s.titulo)}</option>`).join('');
+  }
+  function renderSermonEditor() {
+    $('sermonList').innerHTML = sermons.map((s, i) => `<div class="item ${i === selSermon ? 'sel' : ''}" onclick="pickSermon(${i})"><div class="txt"><b>${esc(s.titulo)}</b><br><small class="hint">${s.partes.length} partes</small></div></div>`).join('');
+  }
+  function pickSermon(i) { selSermon = i; const s = sermons[i]; $('sTitle').value = s.titulo; $('sParts').value = s.partes.join('\n\n'); renderSermonEditor(); }
+  function newSermon() { selSermon = -1; $('sTitle').value = ''; $('sParts').value = ''; $('sTitle').focus(); renderSermonEditor(); }
+  function saveSermon() {
+    const titulo = $('sTitle').value.trim(); const partes = $('sParts').value.split(/\n\s*\n/).map((p) => p.trim().replace(/\s+/g, ' ')).filter(Boolean);
+    if (!titulo || !partes.length) return toast('Falta el título o las partes');
+    const s = { ...(sermons[selSermon] || {}), titulo, partes };
+    if (selSermon >= 0) sermons[selSermon] = s; else { sermons.push(s); selSermon = sermons.length - 1; }
+    send('saveSermons', { sermons }); toast('Sermón guardado');
+  }
+  function deleteSermon() { if (selSermon < 0) return; sermons.splice(selSermon, 1); selSermon = -1; send('saveSermons', { sermons }); newSermon(); }
+
+  function handle(m) {
+    switch (m.type) {
+      case 'hello':
+        config = m.config; fillFields(); renderQueue(m.queue || []); (m.log || []).forEach(addLog);
+        renderSermons(m.sermons || []); setStatus(m.state.live, m.state.status);
+        $('viewers').textContent = m.state.viewers; $('likes').textContent = m.state.likes;
+        paused = m.state.paused; $('pauseBtn').textContent = paused ? 'Reanudar respuestas' : 'Pausar respuestas';
+        if (m.sermon) $('sermonNow').textContent = `Predicando: ${m.sermon.titulo} (${m.sermon.part}/${m.sermon.total})`;
+        send('getSermons'); send('getVoices'); break;
+      case 'auth': if (!m.ok) { try { localStorage.removeItem('pv_clave'); } catch {} askClave(); } break;
+      case 'config': config = m.config; fillFields(); break;
+      case 'status': setStatus(m.live, m.text); break;
+      case 'queue': renderQueue(m.queue); break;
+      case 'log': addLog(m.entry); break;
+      case 'likes': $('likes').textContent = m.total; break;
+      case 'viewers': $('viewers').textContent = m.count; break;
+      case 'paused': paused = m.paused; $('pauseBtn').textContent = paused ? 'Reanudar respuestas' : 'Pausar respuestas'; break;
+      case 'sermon': if (m.sermon) $('sermonNow').textContent = `Predicando: ${m.sermon.titulo} (${m.sermon.part}/${m.sermon.total})`; break;
+      case 'sermons': renderSermons(m.sermons); if (m.full) { sermons = m.full; renderSermonEditor(); } break;
+      case 'voices': {
+        const sel = $('voiceSel'); const cur = config.voice?.name || '';
+        sel.innerHTML = '<option value="">Automática</option>' + m.voices.map((v) => { const [n, l] = v.split('|'); return `<option value="${esc(n)}">${esc(n)} (${esc(l)})</option>`; }).join('');
+        sel.value = cur; break;
+      }
+    }
+  }
+  function setStatus(live, text) { $('dot').classList.toggle('on', !!live); $('statusText').textContent = text; }
+  function connect() {
+    ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host);
+    ws.onopen = () => send('role', { role: 'panel', clave: getClave() });
+    ws.onmessage = (e) => { try { handle(JSON.parse(e.data)); } catch (err) { console.error(err); } };
+    ws.onclose = () => { setStatus(false, 'Sin conexión con el servidor…'); setTimeout(connect, 3000); };
+  }
+  function getClave() { try { return localStorage.getItem('pv_clave') || ''; } catch { return ''; } }
+  function askClave() {
+    $('claveBox').hidden = false;
+    $('claveForm').onsubmit = (e) => { e.preventDefault(); try { localStorage.setItem('pv_clave', $('claveIn').value); } catch {} $('claveBox').hidden = true; ws.close(); };
+  }
+  connect();
+</script>
+</body>
+</html>

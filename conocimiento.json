@@ -1,0 +1,1202 @@
+{
+  "_nota": "Cerebro del pastor. Los versículos están parafraseados (no son citas textuales); puedes reemplazarlos por el texto exacto de tu traducción. Palabras clave: sin tildes; terminadas en * buscan el inicio de la palabra. Variables: {nombre} {pastor} {iglesia} {quien} {lugar} {ref} {texto}.",
+  "temas": [
+    {
+      "id": "salud",
+      "palabras": [
+        "enferm*",
+        "salud",
+        "sana*",
+        "sane",
+        "hospital*",
+        "cancer",
+        "operacion",
+        "operar",
+        "cirugia",
+        "dolor*",
+        "diagnostic*",
+        "tratamiento",
+        "medico*",
+        "quimio*",
+        "fiebre",
+        "covid"
+      ],
+      "versiculos": [
+        {
+          "ref": "Santiago 5:15",
+          "texto": "la oración de fe salvará al enfermo y el Señor lo levantará"
+        },
+        {
+          "ref": "Jeremías 17:14",
+          "texto": "si el Señor nos sana, quedamos sanos; si él nos salva, quedamos salvos"
+        },
+        {
+          "ref": "Salmo 103:3",
+          "texto": "él es quien perdona nuestras maldades y sana nuestras dolencias"
+        },
+        {
+          "ref": "Isaías 53:5",
+          "texto": "por sus heridas fuimos sanados"
+        }
+      ],
+      "oraciones": [
+        "Señor, pongo en tus manos la salud de {quien}. Dale fuerza a su cuerpo, guía a los médicos y llena de paz a su familia. Amén.",
+        "Padre, te pido por {quien}. Toca su cuerpo con tu mano sanadora y quita todo temor de su corazón. En el nombre de Jesús, amén."
+      ]
+    },
+    {
+      "id": "familia",
+      "palabras": [
+        "familia*",
+        "hogar",
+        "matrimonio",
+        "esposo",
+        "esposa",
+        "divorci*",
+        "pelea*",
+        "separ*",
+        "pareja",
+        "casa"
+      ],
+      "versiculos": [
+        {
+          "ref": "Josué 24:15",
+          "texto": "yo y mi casa serviremos al Señor"
+        },
+        {
+          "ref": "Hechos 16:31",
+          "texto": "cree en el Señor Jesús y serás salvo tú y tu casa"
+        },
+        {
+          "ref": "Colosenses 3:13",
+          "texto": "debemos soportarnos y perdonarnos unos a otros, así como Cristo nos perdonó"
+        },
+        {
+          "ref": "Salmo 127:1",
+          "texto": "si el Señor no edifica la casa, en vano trabajan los que la edifican"
+        }
+      ],
+      "oraciones": [
+        "Señor, entra en el hogar de {quien}. Trae unidad donde hay división y perdón donde hay heridas. Que tu paz gobierne esa casa. Amén.",
+        "Padre, bendice a la familia de {quien}. Restaura lo que está roto y llena de amor cada relación. En el nombre de Jesús, amén."
+      ],
+      "orarPorUsuario": true
+    },
+    {
+      "id": "trabajo",
+      "palabras": [
+        "trabajo",
+        "empleo",
+        "desemple*",
+        "deuda*",
+        "dinero",
+        "negocio*",
+        "economi*",
+        "pagar",
+        "renta",
+        "alquiler",
+        "finanza*",
+        "entrevista"
+      ],
+      "versiculos": [
+        {
+          "ref": "Filipenses 4:19",
+          "texto": "mi Dios suplirá todo lo que te falta conforme a sus riquezas en gloria"
+        },
+        {
+          "ref": "Mateo 6:33",
+          "texto": "busquemos primero el reino de Dios, y todo lo demás será añadido"
+        },
+        {
+          "ref": "Salmo 37:25",
+          "texto": "el salmista nunca vio al justo desamparado"
+        },
+        {
+          "ref": "Proverbios 16:3",
+          "texto": "encomienda al Señor tus obras, y tus planes serán afirmados"
+        }
+      ],
+      "oraciones": [
+        "Señor, tú eres el proveedor de {quien}. Abre puertas de trabajo, da sabiduría para cada decisión y suple cada necesidad. Amén.",
+        "Padre, te presento la situación económica de {quien}. Que vea tu provisión y tu fidelidad esta misma semana. En el nombre de Jesús, amén."
+      ]
+    },
+    {
+      "id": "ansiedad",
+      "palabras": [
+        "ansied*",
+        "preocup*",
+        "angusti*",
+        "miedo*",
+        "temor*",
+        "nervio*",
+        "estres*",
+        "panico",
+        "insomnio",
+        "no puedo dormir"
+      ],
+      "versiculos": [
+        {
+          "ref": "Filipenses 4:6-7",
+          "texto": "no nos preocupemos por nada, sino que lo llevemos todo a Dios en oración, y su paz guardará nuestro corazón"
+        },
+        {
+          "ref": "1 Pedro 5:7",
+          "texto": "echemos toda nuestra ansiedad sobre él, porque él cuida de nosotros"
+        },
+        {
+          "ref": "Isaías 41:10",
+          "texto": "no temas, porque yo estoy contigo; yo te fortalezco y te sostengo"
+        },
+        {
+          "ref": "Juan 14:27",
+          "texto": "Jesús dijo: la paz les dejo, mi paz les doy; no se turbe su corazón ni tenga miedo"
+        }
+      ],
+      "oraciones": [
+        "Señor, calma el corazón de {quien}. Quita la ansiedad y el miedo, y llénale de esa paz que sobrepasa todo entendimiento. Amén.",
+        "Padre, abraza a {quien} en este momento. Que sienta que no está sola ni solo, y que tú tienes el control. Amén."
+      ]
+    },
+    {
+      "id": "tristeza",
+      "palabras": [
+        "triste*",
+        "tristeza",
+        "solo",
+        "sola",
+        "soledad",
+        "deprim*",
+        "depresion",
+        "llor*",
+        "vacio",
+        "desanim*",
+        "nadie me quiere"
+      ],
+      "versiculos": [
+        {
+          "ref": "Salmo 34:18",
+          "texto": "el Señor está cerca de los que tienen el corazón quebrantado"
+        },
+        {
+          "ref": "Mateo 11:28",
+          "texto": "Jesús dice: vengan a mí todos los cansados y cargados, y yo les daré descanso"
+        },
+        {
+          "ref": "Salmo 30:5",
+          "texto": "el llanto puede durar toda la noche, pero en la mañana llega la alegría"
+        },
+        {
+          "ref": "Isaías 61:3",
+          "texto": "Dios da corona en lugar de ceniza y alegría en lugar de luto"
+        }
+      ],
+      "oraciones": [
+        "Señor, consuela a {quien}. Seca sus lágrimas, sana su corazón y recuérdale cuánto la amas. Amén.",
+        "Padre, acompaña a {quien} en esta tristeza. Que tu presencia llene cada espacio vacío. En el nombre de Jesús, amén."
+      ]
+    },
+    {
+      "id": "duelo",
+      "palabras": [
+        "falleci*",
+        "murio",
+        "muerte",
+        "perdi a",
+        "luto",
+        "partio",
+        "difunt*",
+        "funeral",
+        "velorio",
+        "se nos fue"
+      ],
+      "versiculos": [
+        {
+          "ref": "Juan 11:25",
+          "texto": "Jesús dijo: yo soy la resurrección y la vida"
+        },
+        {
+          "ref": "Apocalipsis 21:4",
+          "texto": "Dios enjugará toda lágrima, y ya no habrá muerte ni llanto ni dolor"
+        },
+        {
+          "ref": "Mateo 5:4",
+          "texto": "dichosos los que lloran, porque ellos recibirán consolación"
+        },
+        {
+          "ref": "2 Corintios 1:3-4",
+          "texto": "Dios es Padre de misericordias y Dios de toda consolación, que nos consuela en todas nuestras tribulaciones"
+        }
+      ],
+      "oraciones": [
+        "Señor, abraza a {quien} en este dolor tan grande. Dale consuelo, fuerza para cada día y la esperanza de tu vida eterna. Amén."
+      ],
+      "orarPorUsuario": true
+    },
+    {
+      "id": "perdon",
+      "palabras": [
+        "perdon*",
+        "culpa*",
+        "pecado*",
+        "peque",
+        "arrepent*",
+        "me equivoque",
+        "verguenza"
+      ],
+      "versiculos": [
+        {
+          "ref": "1 Juan 1:9",
+          "texto": "si confesamos nuestros pecados, él es fiel y justo para perdonarnos"
+        },
+        {
+          "ref": "Isaías 1:18",
+          "texto": "aunque nuestros pecados sean rojos como la grana, él los deja blancos como la nieve"
+        },
+        {
+          "ref": "Salmo 103:12",
+          "texto": "tan lejos como está el oriente del occidente, así aleja de nosotros nuestras culpas"
+        },
+        {
+          "ref": "Miqueas 7:19",
+          "texto": "Dios volverá a tener misericordia y echará nuestros pecados en lo profundo del mar"
+        }
+      ],
+      "oraciones": [
+        "Señor, gracias porque tu perdón alcanza a {quien}. Quita toda culpa y vergüenza, y dale un nuevo comienzo hoy. Amén."
+      ]
+    },
+    {
+      "id": "salvacion",
+      "palabras": [
+        "salvo",
+        "salvacion",
+        "aceptar a cristo",
+        "aceptar a jesus",
+        "acepto a jesus",
+        "acepto a cristo",
+        "entregar mi vida",
+        "conocer a dios",
+        "convertir*",
+        "bautiz*",
+        "volver a dios",
+        "reconciliar*"
+      ],
+      "versiculos": [
+        {
+          "ref": "Juan 3:16",
+          "texto": "Dios amó tanto al mundo que dio a su único Hijo, para que todo el que cree en él no se pierda, sino que tenga vida eterna"
+        },
+        {
+          "ref": "Romanos 10:9",
+          "texto": "si confiesas con tu boca que Jesús es el Señor y crees en tu corazón que Dios lo levantó de los muertos, serás salvo"
+        },
+        {
+          "ref": "Apocalipsis 3:20",
+          "texto": "Jesús está a la puerta y llama; si alguno abre, él entrará"
+        }
+      ],
+      "oraciones": [
+        "Repite conmigo, {nombre}: Señor Jesús, creo que moriste y resucitaste por mí. Perdona mis pecados. Hoy te abro mi corazón y te entrego mi vida. Amén.",
+        "Señor, gracias porque {quien} quiere acercarse a ti. Recíbele en tus brazos y escribe su nombre en tu libro de la vida. Amén."
+      ]
+    },
+    {
+      "id": "adicciones",
+      "palabras": [
+        "adicc*",
+        "droga*",
+        "alcohol*",
+        "vicio*",
+        "fumar",
+        "apuesta*",
+        "pornograf*",
+        "tomar mucho"
+      ],
+      "versiculos": [
+        {
+          "ref": "1 Corintios 10:13",
+          "texto": "Dios es fiel y con cada prueba nos da también la salida"
+        },
+        {
+          "ref": "Juan 8:36",
+          "texto": "si el Hijo nos hace libres, seremos verdaderamente libres"
+        },
+        {
+          "ref": "2 Corintios 5:17",
+          "texto": "el que está en Cristo es una nueva criatura; lo viejo pasó y todo es hecho nuevo"
+        },
+        {
+          "ref": "Gálatas 5:1",
+          "texto": "Cristo nos hizo libres; estemos firmes y no volvamos a la esclavitud"
+        }
+      ],
+      "oraciones": [
+        "Señor, rompe toda cadena en la vida de {quien}. Dale libertad, dominio propio y personas que le acompañen en este camino. Amén."
+      ]
+    },
+    {
+      "id": "direccion",
+      "palabras": [
+        "decision*",
+        "direccion",
+        "camino",
+        "proposito",
+        "futuro",
+        "estudio*",
+        "examen*",
+        "universidad",
+        "no se que hacer",
+        "voluntad de dios"
+      ],
+      "versiculos": [
+        {
+          "ref": "Proverbios 3:5-6",
+          "texto": "confía en el Señor con todo tu corazón, reconócelo en todos tus caminos, y él enderezará tus veredas"
+        },
+        {
+          "ref": "Salmo 32:8",
+          "texto": "Dios dice: yo te enseñaré el camino por donde debes andar"
+        },
+        {
+          "ref": "Jeremías 29:11",
+          "texto": "Dios tiene para nosotros pensamientos de paz y no de mal, para darnos un futuro y una esperanza"
+        },
+        {
+          "ref": "Isaías 30:21",
+          "texto": "tus oídos oirán una palabra que dirá: este es el camino, anden por él"
+        }
+      ],
+      "oraciones": [
+        "Señor, guía los pasos de {quien}. Dale claridad en sus decisiones y abre las puertas correctas. Amén."
+      ]
+    },
+    {
+      "id": "hijos",
+      "palabras": [
+        "mis hijos",
+        "mi hijo",
+        "mi hija",
+        "adolescente*",
+        "rebelde*",
+        "mis nietos",
+        "mi nieto",
+        "mi nieta"
+      ],
+      "versiculos": [
+        {
+          "ref": "Proverbios 22:6",
+          "texto": "instruye al niño en su camino, y aun cuando sea viejo no se apartará de él"
+        },
+        {
+          "ref": "Isaías 54:13",
+          "texto": "todos tus hijos serán enseñados por el Señor, y grande será su paz"
+        },
+        {
+          "ref": "Salmo 127:3",
+          "texto": "los hijos son herencia del Señor"
+        }
+      ],
+      "oraciones": [
+        "Señor, cubre a los hijos de {quien}. Protégelos, guárdalos de todo mal y atráelos a tu presencia. Amén."
+      ],
+      "orarPorUsuario": true
+    },
+    {
+      "id": "fortaleza",
+      "palabras": [
+        "fuerza*",
+        "cansad*",
+        "rendir*",
+        "debil*",
+        "prueba*",
+        "lucha*",
+        "agotad*",
+        "no puedo mas"
+      ],
+      "versiculos": [
+        {
+          "ref": "Isaías 40:31",
+          "texto": "los que esperan en el Señor renovarán sus fuerzas y levantarán alas como las águilas"
+        },
+        {
+          "ref": "Filipenses 4:13",
+          "texto": "todo lo puedo en Cristo que me fortalece"
+        },
+        {
+          "ref": "2 Corintios 12:9",
+          "texto": "su gracia nos basta, porque su poder se perfecciona en nuestra debilidad"
+        }
+      ],
+      "oraciones": [
+        "Señor, renueva las fuerzas de {quien}. Cuando sienta que no puede más, sé tú su fortaleza. Amén."
+      ]
+    },
+    {
+      "id": "proteccion",
+      "palabras": [
+        "proteccion",
+        "proteja",
+        "peligro*",
+        "viaje",
+        "viajar",
+        "insegur*",
+        "robo*",
+        "violencia",
+        "amenaza*"
+      ],
+      "versiculos": [
+        {
+          "ref": "Salmo 121:7-8",
+          "texto": "el Señor te guardará de todo mal; guardará tu salida y tu entrada"
+        },
+        {
+          "ref": "Salmo 91:1",
+          "texto": "el que habita al abrigo del Altísimo morará bajo la sombra del Omnipotente"
+        },
+        {
+          "ref": "Salmo 46:1",
+          "texto": "Dios es nuestro amparo y fortaleza, nuestro pronto auxilio en las tribulaciones"
+        }
+      ],
+      "oraciones": [
+        "Señor, cubre a {quien} con tu protección. Guarda su salida y su entrada, y rodéale con tus ángeles. Amén."
+      ]
+    },
+    {
+      "id": "gratitud",
+      "palabras": [
+        "testimonio",
+        "milagro",
+        "me sano",
+        "respondio",
+        "gracias a dios",
+        "consegui el",
+        "consegui la",
+        "dios me dio"
+      ],
+      "versiculos": [
+        {
+          "ref": "1 Tesalonicenses 5:18",
+          "texto": "demos gracias a Dios en todo"
+        },
+        {
+          "ref": "Salmo 103:2",
+          "texto": "bendice, alma mía, al Señor, y no olvides ninguno de sus beneficios"
+        },
+        {
+          "ref": "Salmo 136:1",
+          "texto": "alaben al Señor porque él es bueno, porque para siempre es su misericordia"
+        }
+      ],
+      "oraciones": [
+        "Gracias, Señor, por lo que has hecho en la vida de {quien}. Que este testimonio fortalezca la fe de todos los que escuchan. Amén."
+      ],
+      "orarPorUsuario": true
+    },
+    {
+      "id": "migracion",
+      "palabras": [
+        "emigr*",
+        "migra*",
+        "otro pais",
+        "lejos de mi pais",
+        "lejos de mi familia",
+        "extrano a mi familia",
+        "papeles",
+        "visa",
+        "frontera",
+        "extranjero*",
+        "exterior"
+      ],
+      "versiculos": [
+        {
+          "ref": "Deuteronomio 31:8",
+          "texto": "el Señor va delante de ti; él estará contigo, no te dejará ni te desamparará"
+        },
+        {
+          "ref": "Salmo 139:9-10",
+          "texto": "aunque habite en el extremo del mar, aun allí me guiará su mano"
+        },
+        {
+          "ref": "Génesis 28:15",
+          "texto": "yo estoy contigo y te guardaré por dondequiera que vayas"
+        }
+      ],
+      "oraciones": [
+        "Señor, acompaña a {quien} en tierra lejana. Abre puertas, arregla cada trámite y protege a su familia de este y del otro lado. Amén.",
+        "Padre, une los corazones de {quien} y su familia aunque estén lejos. Que pronto vuelvan a abrazarse. Amén."
+      ],
+      "orarPorUsuario": true
+    },
+    {
+      "id": "matrimonio",
+      "palabras": [
+        "mi matrimonio",
+        "mi esposo",
+        "mi esposa",
+        "mi pareja",
+        "mi novio",
+        "mi novia",
+        "casarme",
+        "infidel*",
+        "engan*",
+        "reconciliacion"
+      ],
+      "versiculos": [
+        {
+          "ref": "Eclesiastés 4:12",
+          "texto": "el cordón de tres dobleces no se rompe pronto"
+        },
+        {
+          "ref": "1 Corintios 13:7",
+          "texto": "el amor todo lo sufre, todo lo cree, todo lo espera, todo lo soporta"
+        },
+        {
+          "ref": "Efesios 4:2-3",
+          "texto": "sopórtense con paciencia y amor, procurando guardar la unidad en el vínculo de la paz"
+        }
+      ],
+      "oraciones": [
+        "Señor, restaura el matrimonio de {quien}. Sana las heridas, devuelve el amor y pon tu paz en medio de ellos. Amén.",
+        "Padre, sé el centro de la relación de {quien}. Dales paciencia, perdón y un amor que se renueve cada día. Amén."
+      ],
+      "orarPorUsuario": true
+    },
+    {
+      "id": "conflictos",
+      "palabras": [
+        "enemig*",
+        "envidia*",
+        "chisme*",
+        "me odian",
+        "me traicion*",
+        "traicion",
+        "injustici*",
+        "me humill*",
+        "abuso",
+        "me hicieron dano"
+      ],
+      "versiculos": [
+        {
+          "ref": "Romanos 12:19-21",
+          "texto": "no nos venguemos; dejemos lugar a Dios, y venzamos el mal con el bien"
+        },
+        {
+          "ref": "Éxodo 14:14",
+          "texto": "el Señor peleará por ustedes, y ustedes estarán tranquilos"
+        },
+        {
+          "ref": "Isaías 54:17",
+          "texto": "ninguna arma forjada contra ti prosperará"
+        }
+      ],
+      "oraciones": [
+        "Señor, defiende a {quien}. Sana la herida de la traición, dale paz y haz justicia a su favor. Amén."
+      ],
+      "orarPorUsuario": true
+    },
+    {
+      "id": "embarazo",
+      "palabras": [
+        "embaraz*",
+        "quedar embarazada",
+        "tener un bebe",
+        "fertilidad",
+        "parto",
+        "dar a luz",
+        "mi bebe"
+      ],
+      "versiculos": [
+        {
+          "ref": "Salmo 139:13-14",
+          "texto": "tú formaste mis entrañas, me hiciste en el vientre de mi madre; te alabo porque formidables son tus obras"
+        },
+        {
+          "ref": "1 Samuel 1:27",
+          "texto": "Ana dijo: por este niño oraba, y el Señor me dio lo que le pedí"
+        }
+      ],
+      "oraciones": [
+        "Señor, bendice el vientre de {quien}. Cuida a la mamá y al bebé, y da un parto en paz. Amén.",
+        "Padre, tú escuchaste a Ana. Escucha hoy el anhelo de {quien} y llena su hogar de vida. Amén."
+      ],
+      "orarPorUsuario": true
+    },
+    {
+      "id": "dudas",
+      "palabras": [
+        "dudas",
+        "dudo",
+        "no creo",
+        "perdi la fe",
+        "alejad*",
+        "me aleje",
+        "frio espiritualmente",
+        "dios no me escucha",
+        "dios me abandono"
+      ],
+      "versiculos": [
+        {
+          "ref": "Marcos 9:24",
+          "texto": "un padre le dijo a Jesús: creo, ayuda mi incredulidad"
+        },
+        {
+          "ref": "Hebreos 13:5",
+          "texto": "Dios dijo: no te dejaré ni te desampararé"
+        },
+        {
+          "ref": "Jeremías 29:13",
+          "texto": "me buscarán y me hallarán, porque me buscarán de todo corazón"
+        }
+      ],
+      "oraciones": [
+        "Señor, fortalece la fe de {quien}. Aun en la duda, muéstrale que sigues aquí y que nunca le has soltado. Amén."
+      ],
+      "orarPorUsuario": true
+    },
+    {
+      "id": "cumpleanos",
+      "palabras": [
+        "cumpleanos",
+        "cumplo anos",
+        "mi cumple",
+        "aniversario"
+      ],
+      "versiculos": [
+        {
+          "ref": "Números 6:24-26",
+          "texto": "el Señor te bendiga y te guarde; haga resplandecer su rostro sobre ti y tenga de ti misericordia"
+        },
+        {
+          "ref": "Salmo 90:12",
+          "texto": "enséñanos a contar nuestros días, de modo que traigamos al corazón sabiduría"
+        }
+      ],
+      "oraciones": [
+        "¡Feliz cumpleaños, {nombre}! Familia, escriban feliz cumpleaños a {nombre}. Señor, bendice este nuevo año de su vida con salud, propósito y alegría. Amén."
+      ],
+      "sinIntro": true,
+      "orarPorUsuario": true
+    }
+  ],
+  "introPeticion": [
+    "{nombre}, recibo tu petición.",
+    "{nombre}, gracias por confiarnos esto.",
+    "Vamos a orar por ti, {nombre}.",
+    "{nombre}, no estás solo en esto.",
+    "Te escucho, {nombre}."
+  ],
+  "introVersiculo": [
+    "La Biblia dice en {ref}: {texto}.",
+    "Recuerda lo que enseña {ref}: {texto}.",
+    "En {ref} encontramos esta promesa: {texto}.",
+    "Dice la Palabra en {ref}: {texto}."
+  ],
+  "oracionGeneral": [
+    "Señor, tú conoces la necesidad de {quien}. Responde a su corazón, dale paz y muéstrale tu fidelidad. Amén.",
+    "Padre, presento a {quien} delante de ti. Que sienta tu amor y tu cuidado hoy mismo. En el nombre de Jesús, amén."
+  ],
+  "saludos": [
+    "¡Hola {nombre}! Bienvenido, qué alegría que estés aquí.",
+    "¡Bendiciones, {nombre}! Gracias por acompañarnos.",
+    "{nombre}, qué bueno leerte. Dios te bendiga.",
+    "¡Bienvenidos {nombre}! Este es su lugar."
+  ],
+  "saludosLugar": [
+    "¡Un saludo para {nombre} hasta {lugar}! Dios bendiga tu tierra.",
+    "{nombre}, bendiciones hasta {lugar}. Gracias por conectarte.",
+    "¡Qué lindo, {nombre} desde {lugar}! Bienvenido a esta familia."
+  ],
+  "alabanza": [
+    "¡Amén, {nombre}! Gloria a Dios.",
+    "¡Así es, {nombre}! Dios es bueno todo el tiempo.",
+    "¡Aleluya, {nombre}! El Señor es fiel.",
+    "Amén y amén, {nombre}. Él merece toda la gloria."
+  ],
+  "comentario": [
+    "Gracias por tu mensaje, {nombre}. Dios te bendiga.",
+    "{nombre}, te leo. Qué bueno tenerte aquí.",
+    "Amén, {nombre}. Seguimos juntos en este tiempo."
+  ],
+  "regalos": [
+    "¡Muchas gracias, {nombre}, por {regalo}! Hermanos, escriban amén por {nombre} y vamos a bendecir su vida. Señor, bendice a {nombre} y a toda su casa. Amén.",
+    "{nombre}, gracias de corazón por {regalo}. Familia, oremos todos por {nombre}: Padre, prospera su camino y guarda su casa. Escriban amén por {nombre}.",
+    "¡Qué bendición, {nombre}! Gracias por {regalo}. Les pido a todos que escriban el nombre de {nombre} en los comentarios mientras oramos: Señor, bendice a {nombre} y a toda su familia. Amén."
+  ],
+  "seguidores": [
+    "¡Bienvenido a la familia, {nombre}! Gracias por seguirnos.",
+    "{nombre}, gracias por seguirnos. Aquí siempre tendrás un lugar.",
+    "¡Gracias por el seguimiento, {nombre}! Dios te bendiga."
+  ],
+  "compartir": [
+    "Gracias, {nombre}, por compartir este live. Así la Palabra llega a más corazones.",
+    "{nombre}, gracias por compartir. Dios usa eso para bendecir a otros."
+  ],
+  "entradas": [
+    "¡Bienvenidos {nombre}! Qué alegría tenerlos aquí. Escríbanme sus peticiones de oración.",
+    "Saludos a {nombre}, que acaban de llegar. Están en el lugar correcto.",
+    "Bienvenidos {nombre}. Si necesitan oración, escríbanla en los comentarios."
+  ],
+  "reflexiones": [
+    "Quiero recordarte lo que dice {ref}: {texto}. Escríbeme tu petición y oramos juntos.",
+    "Dios no se ha olvidado de ti. {ref} dice: {texto}. Cuéntame en los comentarios cómo estás hoy.",
+    "Si tienes una necesidad, este es el momento. Recuerda {ref}: {texto}. Escríbela y oramos."
+  ],
+  "preguntaGeneral": [
+    "Buena pregunta, {nombre}. Te animo a buscar la respuesta en la Palabra y en oración; Dios se deja encontrar por quien lo busca.",
+    "{nombre}, gracias por preguntar. Es un tema que merece calma; escríbenos en privado y con gusto conversamos más."
+  ],
+  "preguntas": [
+    {
+      "palabras": [
+        "eres real",
+        "eres una ia",
+        "eres ia",
+        "inteligencia artificial",
+        "eres robot",
+        "es un robot",
+        "eres humano",
+        "es real",
+        "es grabado",
+        "es un video",
+        "eres virtual"
+      ],
+      "respuestas": [
+        "{nombre}, soy un pastor virtual de {iglesia}, creado para acompañarte en oración y en la Palabra. Pero el amor de Dios por ti es completamente real."
+      ]
+    },
+    {
+      "palabras": [
+        "como orar",
+        "como oro",
+        "ensename a orar",
+        "como se ora",
+        "como hablo con dios"
+      ],
+      "respuestas": [
+        "{nombre}, orar es hablar con Dios como con un Padre. Empieza dándole gracias, cuéntale lo que hay en tu corazón y pídele su ayuda. Jesús nos enseñó el Padre Nuestro en Mateo seis."
+      ]
+    },
+    {
+      "palabras": [
+        "acercarme a dios",
+        "acercarme mas a dios",
+        "crecer en la fe",
+        "crecer espiritualmente",
+        "conocer mas a dios",
+        "acercarme a jesus",
+        "tener mas fe"
+      ],
+      "respuestas": [
+        "{nombre}, acercarse a Dios empieza con pasos sencillos: hablar con él cada día, leer un poco de la Biblia, empezando por el evangelio de Juan, y reunirte con otros creyentes. Santiago cuatro dice: acérquense a Dios, y él se acercará a ustedes."
+      ]
+    },
+    {
+      "palabras": [
+        "como ser salvo",
+        "como acepto",
+        "como me salvo",
+        "como entrego mi vida",
+        "quiero aceptar",
+        "quiero a jesus",
+        "quiero conocer a dios"
+      ],
+      "respuestas": [
+        "{nombre}, es sencillo: reconoce que necesitas a Dios, cree que Jesús murió y resucitó por ti, y entrégale tu vida. Repite conmigo: Señor Jesús, entra en mi corazón y sé mi Salvador. Amén."
+      ]
+    },
+    {
+      "palabras": [
+        "donde queda",
+        "donde estan",
+        "direccion de la iglesia",
+        "horario*",
+        "a que hora",
+        "cuando son los cultos",
+        "como los visito"
+      ],
+      "respuestas": [
+        "{nombre}, {info}"
+      ]
+    },
+    {
+      "palabras": [
+        "como se llama",
+        "cual es su nombre",
+        "quien es usted",
+        "quien eres"
+      ],
+      "respuestas": [
+        "{nombre}, soy {pastor}, de {iglesia}. Estoy aquí para orar contigo y compartir la Palabra."
+      ]
+    },
+    {
+      "palabras": [
+        "un versiculo",
+        "una palabra",
+        "dame una palabra",
+        "palabra de dios",
+        "versiculo para"
+      ],
+      "respuestas": [
+        "{nombre}, aquí tienes una palabra de {ref}: {texto}."
+      ]
+    },
+    {
+      "palabras": [
+        "dios existe",
+        "existe dios",
+        "por que dios permite",
+        "porque dios permite",
+        "por que sufrimos",
+        "por que hay sufrimiento"
+      ],
+      "respuestas": [
+        "{nombre}, es una pregunta profunda. No siempre entendemos el porqué del dolor, pero la Biblia nos muestra a un Dios que sufre con nosotros y que en Jesús venció a la muerte. No caminas solo."
+      ]
+    },
+    {
+      "palabras": [
+        "como leo la biblia",
+        "como leer la biblia",
+        "por donde empiezo a leer",
+        "donde empiezo la biblia"
+      ],
+      "respuestas": [
+        "{nombre}, te recomiendo empezar por el evangelio de Juan, un capítulo por día. Lee despacio, pregúntale a Dios qué quiere decirte y anota un versículo que te hable."
+      ]
+    },
+    {
+      "palabras": [
+        "que significa amen",
+        "significado de amen"
+      ],
+      "respuestas": [
+        "{nombre}, amén significa así sea. Es decir: estoy de acuerdo y lo creo. Por eso lo decimos al final de una oración."
+      ]
+    },
+    {
+      "palabras": [
+        "dios me perdona",
+        "me puede perdonar",
+        "tengo perdon",
+        "dios me va a perdonar"
+      ],
+      "respuestas": [
+        "{nombre}, sí. No hay pecado tan grande que la gracia de Dios no alcance. Primera de Juan uno nueve dice que si confesamos nuestros pecados, él es fiel y justo para perdonarnos."
+      ]
+    },
+    {
+      "palabras": [
+        "versiculo del dia",
+        "palabra del dia",
+        "palabra de hoy"
+      ],
+      "respuestas": [
+        "{nombre}, la palabra de hoy es de {ref}: {texto}."
+      ]
+    },
+    {
+      "palabras": [
+        "que iglesia",
+        "de que iglesia",
+        "que religion",
+        "son catolicos",
+        "son evangelicos",
+        "son cristianos"
+      ],
+      "respuestas": [
+        "{nombre}, somos {iglesia}, una comunidad cristiana que cree en Jesús como Salvador. Aquí todos son bienvenidos, vengan de donde vengan."
+      ]
+    },
+    {
+      "palabras": [
+        "whatsapp",
+        "telefono",
+        "contacto",
+        "redes sociales",
+        "instagram",
+        "facebook"
+      ],
+      "respuestas": [
+        "{nombre}, {info}"
+      ]
+    }
+  ],
+  "crisis": {
+    "palabras": [
+      "suicid*",
+      "matarme",
+      "quitarme la vida",
+      "no quiero vivir",
+      "hacerme dano",
+      "me quiero morir",
+      "acabar con todo",
+      "cortarme"
+    ],
+    "respuestas": [
+      "{nombre}, me importas mucho y tu vida tiene un valor inmenso. Por favor, ahora mismo habla con alguien de confianza o llama a una línea de ayuda de tu país. Si estás en peligro, llama a emergencias. No estás solo. {ayuda}"
+    ]
+  },
+  "insultos": [
+    "idiota",
+    "estupido",
+    "imbecil",
+    "puta*",
+    "mierda",
+    "marica",
+    "pendej*",
+    "verga",
+    "cono",
+    "hdp",
+    "malparid*",
+    "gonorrea",
+    "maldit*"
+  ],
+  "interaccion": [
+    "Si crees que Dios tiene el control, escribe amén en los comentarios.",
+    "Escribe desde dónde nos estás viendo, quiero saludarte por tu nombre.",
+    "Comparte este live con alguien que necesite escuchar esto hoy.",
+    "¿Por quién quieres que oremos hoy? Escríbelo en los comentarios.",
+    "Escribe gloria a Dios si él ha sido fiel contigo esta semana.",
+    "Si este mensaje te está hablando, deja un corazón y escribe: esto es para mí.",
+    "Mientras oramos, escribe el nombre de alguien de tu familia y lo presentamos delante de Dios.",
+    "Escribe el nombre de alguien que necesita un milagro y vamos a orar por esa persona ahora.",
+    "Si hoy Dios te habló, comparte este live con una persona que esté pasando un mal momento.",
+    "Pon tu mano en tu corazón y escribe: Señor, aquí estoy.",
+    "¿Cuál es tu versículo favorito? Escríbelo en los comentarios.",
+    "Toca la pantalla y envía corazones si crees que Dios va a hacer algo grande en tu vida.",
+    "Escribe una palabra de agradecimiento a Dios por algo de esta semana.",
+    "Saluda a los que van llegando y diles que aquí estamos orando.",
+    "Todos los que creen que Dios es fiel, escriban amén en los comentarios.",
+    "Escribe gracias Señor si hoy amaneciste con vida y salud.",
+    "Vamos a llenar los comentarios de gratitud: escribe una cosa por la que le das gracias a Dios hoy.",
+    "Si Dios ha sido bueno contigo, escribe gloria a Dios.",
+    "Declara con fe y escribe: amén, lo recibo.",
+    "Escribe aleluya si sabes que Dios tiene el control de tu vida."
+  ],
+  "valores": [
+    {
+      "valor": "la fe",
+      "ref": "Hebreos 11:6",
+      "texto": "sin fe es imposible agradar a Dios"
+    },
+    {
+      "valor": "el amor",
+      "ref": "1 Corintios 13:4",
+      "texto": "el amor es paciente, es bondadoso"
+    },
+    {
+      "valor": "el perdón",
+      "ref": "Efesios 4:32",
+      "texto": "sean bondadosos y perdónense unos a otros, como Dios los perdonó en Cristo"
+    },
+    {
+      "valor": "la gratitud",
+      "ref": "1 Tesalonicenses 5:18",
+      "texto": "den gracias a Dios en todo"
+    },
+    {
+      "valor": "la humildad",
+      "ref": "Santiago 4:10",
+      "texto": "humíllense delante del Señor, y él los exaltará"
+    },
+    {
+      "valor": "la honestidad",
+      "ref": "Proverbios 12:22",
+      "texto": "Dios se agrada de los que actúan con verdad"
+    },
+    {
+      "valor": "la familia",
+      "ref": "Josué 24:15",
+      "texto": "yo y mi casa serviremos al Señor"
+    },
+    {
+      "valor": "la esperanza",
+      "ref": "Romanos 15:13",
+      "texto": "que el Dios de esperanza los llene de gozo y paz"
+    },
+    {
+      "valor": "la paciencia",
+      "ref": "Gálatas 6:9",
+      "texto": "no nos cansemos de hacer el bien, porque a su tiempo cosecharemos si no desmayamos"
+    },
+    {
+      "valor": "la generosidad",
+      "ref": "Hechos 20:35",
+      "texto": "más bienaventurado es dar que recibir"
+    },
+    {
+      "valor": "la obediencia",
+      "ref": "Juan 14:15",
+      "texto": "Jesús dijo: si me aman, guarden mis mandamientos"
+    },
+    {
+      "valor": "la valentía",
+      "ref": "Josué 1:9",
+      "texto": "esfuérzate y sé valiente; no temas ni desmayes, porque el Señor tu Dios estará contigo"
+    },
+    {
+      "valor": "el servicio",
+      "ref": "Marcos 10:45",
+      "texto": "Jesús no vino para ser servido, sino para servir"
+    },
+    {
+      "valor": "la fidelidad",
+      "ref": "Lucas 16:10",
+      "texto": "el que es fiel en lo poco, también en lo más es fiel"
+    },
+    {
+      "valor": "el dominio propio",
+      "ref": "Proverbios 16:32",
+      "texto": "mejor es el que domina su espíritu que el que conquista una ciudad"
+    },
+    {
+      "valor": "la oración",
+      "ref": "1 Tesalonicenses 5:17",
+      "texto": "oren sin cesar"
+    }
+  ],
+  "reflexionValor": [
+    "Hablemos un momento de {valor}. {ref} dice: {texto}. ¿Cómo estás viviendo {valor} esta semana? Escríbemelo.",
+    "Un valor que Dios quiere formar en ti es {valor}. Como enseña {ref}: {texto}. Escribe amén si quieres crecer en {valor}."
+  ],
+  "trivia": [
+    {
+      "pregunta": "¿Quién construyó el arca por orden de Dios?",
+      "respuesta": "Noé",
+      "acepta": [
+        "noe"
+      ]
+    },
+    {
+      "pregunta": "¿Cuántos discípulos eligió Jesús?",
+      "respuesta": "doce",
+      "acepta": [
+        "12",
+        "doce"
+      ]
+    },
+    {
+      "pregunta": "¿En qué ciudad nació Jesús?",
+      "respuesta": "Belén",
+      "acepta": [
+        "belen"
+      ]
+    },
+    {
+      "pregunta": "¿Quién venció al gigante Goliat?",
+      "respuesta": "David",
+      "acepta": [
+        "david"
+      ]
+    },
+    {
+      "pregunta": "¿Quién fue tragado por un gran pez?",
+      "respuesta": "Jonás",
+      "acepta": [
+        "jonas"
+      ]
+    },
+    {
+      "pregunta": "¿Cuál es el primer libro de la Biblia?",
+      "respuesta": "Génesis",
+      "acepta": [
+        "genesis"
+      ]
+    },
+    {
+      "pregunta": "¿Quién negó a Jesús tres veces?",
+      "respuesta": "Pedro",
+      "acepta": [
+        "pedro"
+      ]
+    },
+    {
+      "pregunta": "¿Quién fue echado al foso de los leones?",
+      "respuesta": "Daniel",
+      "acepta": [
+        "daniel"
+      ]
+    },
+    {
+      "pregunta": "¿Qué mar se abrió para que pasara el pueblo de Israel?",
+      "respuesta": "el mar Rojo",
+      "acepta": [
+        "rojo"
+      ]
+    },
+    {
+      "pregunta": "¿Cuál fue el primer milagro de Jesús?",
+      "respuesta": "convertir el agua en vino en las bodas de Caná",
+      "acepta": [
+        "vino",
+        "cana"
+      ]
+    },
+    {
+      "pregunta": "¿Quién recibió los diez mandamientos?",
+      "respuesta": "Moisés",
+      "acepta": [
+        "moises"
+      ]
+    },
+    {
+      "pregunta": "¿Cuántos días estuvo Jesús en el desierto?",
+      "respuesta": "cuarenta días",
+      "acepta": [
+        "40",
+        "cuarenta"
+      ]
+    },
+    {
+      "pregunta": "¿Quién fue la madre de Jesús?",
+      "respuesta": "María",
+      "acepta": [
+        "maria"
+      ]
+    },
+    {
+      "pregunta": "¿Qué discípulo traicionó a Jesús?",
+      "respuesta": "Judas",
+      "acepta": [
+        "judas"
+      ]
+    },
+    {
+      "pregunta": "¿Cuál es el libro más corto de los evangelios?",
+      "respuesta": "Marcos",
+      "acepta": [
+        "marcos"
+      ]
+    },
+    {
+      "pregunta": "¿Qué hombre muy bajito se subió a un árbol para ver a Jesús?",
+      "respuesta": "Zaqueo",
+      "acepta": [
+        "zaqueo"
+      ]
+    }
+  ],
+  "triviaIntro": [
+    "¡Momento de trivia bíblica! Escribe tu respuesta en los comentarios: {pregunta}",
+    "Vamos a ver quién sabe. Responde rápido en los comentarios: {pregunta}",
+    "Pregunta para la familia del live: {pregunta} El primero que acierte se lleva un saludo especial."
+  ],
+  "triviaGanador": [
+    "¡Correcto, {nombre}! La respuesta es {respuesta}. ¡Felicidades! Que Dios te siga dando sabiduría.",
+    "¡Muy bien, {nombre}! Era {respuesta}. Se nota que lees la Palabra.",
+    "¡{nombre} lo sabía! La respuesta es {respuesta}. Un aplauso de corazones para {nombre}."
+  ],
+  "triviaNadie": [
+    "Nadie acertó esta vez. La respuesta era {respuesta}. ¡Atentos a la próxima pregunta!",
+    "La respuesta correcta era {respuesta}. Gracias a todos por participar."
+  ],
+  "donacion": [
+    "Si este live te ha bendecido y quieres apoyar este ministerio, puedes enviar un regalo con el botón de regalos de TikTok. Es totalmente voluntario; lo más importante es que estés aquí.",
+    "Cada regalo nos ayuda a seguir llevando la Palabra a más personas. Si puedes y lo deseas, envía un regalo. Y si no, tu oración y tu compañía valen muchísimo.",
+    "Gracias a todos los que apoyan este ministerio. Si quieres sumarte, usa el botón de regalos. Nadie está obligado; como dice segunda de Corintios nueve, que cada uno dé como lo decidió en su corazón, con alegría.",
+    "Este live es posible gracias a ustedes. Si quieres apoyar, envía un regalo. Y también puedes ayudar gratis: dale like, comparte el live y sigue la cuenta."
+  ]
+}
