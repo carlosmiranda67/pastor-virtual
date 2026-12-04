@@ -20,7 +20,7 @@ fs.mkdirSync(MEDIA, { recursive: true });
 
 // ---------- Configuración (se edita desde el panel) ----------
 const DEFAULTS = {
-  tiktok: { username: '', tiktoolKey: '', eulerKey: '' },
+  tiktok: { username: 'carlos.miranda0657', tiktoolKey: '', eulerKey: '' },
   pastor: { name: 'Pastor Daniel', church: 'Iglesia Luz Viva', info: 'escríbenos en privado y con gusto te damos la dirección y los horarios.', helpline: '' },
   voice: { name: '', rate: 0.92, pitch: 0.9, hombre: true },
   media: { idle: '', talk: '', bg: '' },
@@ -417,12 +417,21 @@ function who(d = {}) {
 
 // Tik.Tools a veces marca la sala como alive:false (live pausado) y la librería se rinde; pedimos la sala nosotros y se la fijamos
 async function resolveRoomId(user, key) {
-  try {
-    const r = await fetch('https://api.tik.tools/webcast/room_id', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-api-key': key }, body: JSON.stringify({ unique_id: user }) });
-    const j = await r.json().catch(() => ({}));
-    if (j?.status_code === 0 && j.data?.room_id) { diag(`ℹ Sala de @${user}: ${j.data.room_id} (alive=${j.data.alive}${j.data.alive === false ? ' → live pausado o terminado; se intenta conectar igual' : ''})`); return String(j.data.room_id); }
-    diag(`ℹ room_id sin sala: ${JSON.stringify(j).slice(0, 160)}`);
-  } catch (e) { diag(`ℹ room_id error: ${e.message}`); }
+  const k = String(key || '').trim();
+  const tries = [
+    ['x-api-key', 'https://api.tik.tools/webcast/room_id', { 'Content-Type': 'application/json', 'x-api-key': k }],
+    ['?apiKey=', 'https://api.tik.tools/webcast/room_id?apiKey=' + encodeURIComponent(k), { 'Content-Type': 'application/json' }],
+    ['Bearer', 'https://api.tik.tools/webcast/room_id', { 'Content-Type': 'application/json', Authorization: 'Bearer ' + k }],
+  ];
+  for (const [name, url, headers] of tries) {
+    try {
+      const r = await fetch(url, { method: 'POST', headers, body: JSON.stringify({ unique_id: user }) });
+      const txt = await r.text();
+      let j = {}; try { j = JSON.parse(txt); } catch { /* */ }
+      if (j?.status_code === 0 && j.data?.room_id) { diag(`ℹ Sala de @${user}: ${j.data.room_id} (alive=${j.data.alive}${j.data.alive === false ? ' → pausado/terminado; se intenta conectar igual' : ''}) [${name}]`); return String(j.data.room_id); }
+      diag(`ℹ room_id [${name}] HTTP ${r.status}: ${txt.replace(/tk_\w+/g, 'KEY').slice(0, 160) || '(vacío)'}`);
+    } catch (e) { diag(`ℹ room_id [${name}] error de red: ${e.message}`); }
+  }
   return '';
 }
 
