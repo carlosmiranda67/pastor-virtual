@@ -1714,5 +1714,75 @@
  "dinamicaNadie": [
   "Si hoy no quisiste escribir, no pasa nada, Dios te escucha igual. Seguimos con la palabra.",
   "No importa si no escribes. Dios conoce tu corazón. Sigamos."
+ ],
+ "regalosGracias": [
+  "¡Muchas gracias, {nombre}, por {regalo}! Dios te bendiga grandemente.",
+  "{nombre}, gracias de corazón por {regalo}. Eres una bendición para este live.",
+  "¡Qué bendición, {nombre}! Gracias por {regalo}. Dios ve tu generosidad.",
+  "Gracias, {nombre}, por {regalo}. Que el Señor te lo multiplique."
+ ],
+ "palabrasJesus": [
+  {
+   "ref": "Lucas 6:38",
+   "texto": "den, y se les dará; medida buena, apretada, remecida y rebosando"
+  },
+  {
+   "ref": "Hechos 20:35",
+   "texto": "más bienaventurado es dar que recibir"
+  },
+  {
+   "ref": "Mateo 11:28",
+   "texto": "vengan a mí todos los que están cansados y cargados, y yo les daré descanso"
+  },
+  {
+   "ref": "Juan 14:27",
+   "texto": "la paz les dejo, mi paz les doy; no se turbe su corazón ni tenga miedo"
+  },
+  {
+   "ref": "Juan 10:10",
+   "texto": "yo he venido para que tengan vida, y vida en abundancia"
+  },
+  {
+   "ref": "Mateo 6:33",
+   "texto": "busquen primero el reino de Dios y su justicia, y todas estas cosas les serán añadidas"
+  },
+  {
+   "ref": "Mateo 7:7",
+   "texto": "pidan, y se les dará; busquen, y hallarán; llamen, y se les abrirá"
+  },
+  {
+   "ref": "Marcos 11:24",
+   "texto": "todo lo que pidan orando, crean que lo recibirán, y lo tendrán"
+  },
+  {
+   "ref": "Juan 16:33",
+   "texto": "en el mundo tendrán aflicción, pero confíen, yo he vencido al mundo"
+  },
+  {
+   "ref": "Mateo 28:20",
+   "texto": "yo estoy con ustedes todos los días, hasta el fin del mundo"
+  },
+  {
+   "ref": "Lucas 12:32",
+   "texto": "no temas, manada pequeña, porque a su Padre le ha placido darles el reino"
+  },
+  {
+   "ref": "Mateo 25:40",
+   "texto": "todo lo que hicieron por uno de estos mis hermanos más pequeños, por mí lo hicieron"
+  }
+ ],
+ "regalosOracion": [
+  "Padre celestial, bendice a {nombre}. Multiplica lo que sembró, guarda su casa y su salud, y llénalo de tu paz. En el nombre de Jesús, amén.",
+  "Señor, te pedimos por {nombre}: abre puertas que nadie puede cerrar, protege a su familia y cumple los sueños que pusiste en su corazón. En el nombre de Jesús, amén.",
+  "Dios amado, cuida a {nombre} y a todos los suyos. Que no le falte provisión, ni alegría, ni tu presencia. Te lo pedimos en el nombre de Jesús, amén.",
+  "Padre, honra la generosidad de {nombre}. Dale sabiduría, fortaleza y cada cosa buena que necesita esta semana. En el nombre de Jesús, amén."
+ ],
+ "regalosCierre": [
+  "Familia, escriban amén por {nombre}.",
+  "Todos juntos, escriban el nombre de {nombre} y un amén en los comentarios.",
+  "Escriban amén por {nombre} y declaremos bendición sobre su vida."
+ ],
+ "padreNuestro": [
+  "Ahora oremos todos juntos el Padre Nuestro por {nombre}: Padre nuestro que estás en el cielo, santificado sea tu nombre. Venga tu reino. Hágase tu voluntad, así en la tierra como en el cielo. Danos hoy nuestro pan de cada día. Perdona nuestras ofensas, como también nosotros perdonamos a los que nos ofenden. No nos dejes caer en tentación, y líbranos del mal. Porque tuyo es el reino, el poder y la gloria, por siempre. Amén."
  ]
 }

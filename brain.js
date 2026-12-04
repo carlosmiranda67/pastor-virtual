@@ -133,7 +133,13 @@ function reply(items, cfg = {}) {
     }
     case 'gift': {
       const regalo = first.count > 1 ? `esos ${first.count} regalos` : 'ese regalo';
-      return fill(pick(K.regalos), { ...base, nombre, regalo });
+      // agradece, comparte palabras de Jesús, ora por la persona y a veces reza el Padre Nuestro
+      const j = pick(K.palabrasJesus || [{ ref: 'Hechos 20:35', texto: 'más bienaventurado es dar que recibir' }]);
+      const v2 = { ...base, nombre, regalo };
+      const partes = [fill(pick(K.regalosGracias), v2), `Jesús dijo en ${speakRef(j.ref)}: ${j.texto}.`, fill(pick(K.regalosOracion), v2)];
+      if (first.count >= 3 || Math.random() < 0.4) partes.push(fill(pick(K.padreNuestro), v2));
+      partes.push(fill(pick(K.regalosCierre), v2));
+      return partes.join(' ');
     }
     case 'follow': return fill(pick(K.seguidores), { ...base, nombre });
     case 'share': return fill(pick(K.compartir), { ...base, nombre });
