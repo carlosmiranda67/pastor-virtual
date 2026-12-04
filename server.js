@@ -74,8 +74,30 @@ function serveFile(req, res, file) {
   });
 }
 
+// ---- Voz masculina neuronal (Edge TTS), con caché; si falla el escenario usa la voz del aparato ----
+const ttsCache = new Map();
+async function ttsMp3(text, voiceName) {
+  const key = voiceName + '|' + text;
+  if (ttsCache.has(key)) return ttsCache.get(key);
+  const { MsEdgeTTS, OUTPUT_FORMAT } = require('msedge-tts');
+  const t = new MsEdgeTTS();
+  await t.setMetadata(voiceName, OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3);
+  const r = await t.toStream(text, { rate: -0.08, pitch: '-4Hz' });
+  const buf = await new Promise((ok, no) => { const ch = []; r.audioStream.on('data', (d) => ch.push(d)); r.audioStream.on('end', () => ok(Buffer.concat(ch))); r.audioStream.on('error', no); setTimeout(() => no(new Error('timeout')), 15000); });
+  if (!buf.length) throw new Error('vacío');
+  ttsCache.set(key, buf); if (ttsCache.size > 300) ttsCache.delete(ttsCache.keys().next().value);
+  return buf;
+}
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://x');
+  if (url.pathname === '/tts') {
+    const text = (url.searchParams.get('t') || '').slice(0, 600);
+    const v = /^[a-z]{2}-[A-Z]{2}-\w+Neural$/.test(url.searchParams.get('v') || '') ? url.searchParams.get('v') : 'es-MX-JorgeNeural';
+    if (!text) { res.writeHead(400); return res.end(); }
+    ttsMp3(text, v).then((b) => { res.writeHead(200, { 'Content-Type': 'audio/mpeg', 'Content-Length': b.length, 'Cache-Control': 'public, max-age=86400' }); res.end(b); })
+      .catch((e) => { console.log('TTS falló:', e.message); res.writeHead(503); res.end(); });
+    return;
+  }
   // Subida de video/foto: POST /api/upload?slot=idle|talk|bg&name=archivo.mp4  (cuerpo = archivo)
   if (req.method === 'POST' && url.pathname === '/api/upload') {
     if (!authOk(req.headers['x-clave'] || '')) { res.writeHead(401); return res.end('Clave incorrecta'); }
@@ -160,7 +182,7 @@ wss.on('connection', (ws) => {
       case 'disconnect': stopBridge(); stopDemo(); break;
       case 'demo': stopBridge(); demo = true; startDemo(); break;
       case 'apertura': startOpening(); tick(); break;
-      case 'say': if (m.text && m.text.trim()) speakNow(m.text.trim(), [], 'manual'); break;
+      case 'say': if (m.text && m.text.trim()) { const n=[...wss.clients].filter(c=>c.role==='stage'&&c.readyState===1).length; if(!n) ws.send(JSON.stringify({type:'toast',text:'⚠ No hay escenario abierto. Ábrelo en este u otro aparato y toca Empezar.'})); else ws.send(JSON.stringify({type:'toast',text:'🔊 Enviado a '+n+' escenario(s). Suena donde esté abierto (sube volumen, quita audífonos).'})); speakNow(m.text.trim(), [], 'manual'); } break;
       case 'preach': if (m.id) brain.startSermon(m.id); preachNow(); break;
       case 'dinamica': speakNow(brain.startDynamic() || 'Escribe amén en el chat si crees.', [], 'interaccion'); break;
       case 'engage': speakNow(brain.reply([{ kind: 'engage' }], brainCfg()), [], 'interaccion'); break;

@@ -505,7 +505,25 @@
 
   function speak(text, onWord, words) {
     return new Promise((resolve) => {
-      if (PREVIEW || !synth || !text) return setTimeout(resolve, 500 + words * 330);
+      if (PREVIEW || !text) return setTimeout(resolve, 500 + words * 330);
+      if (neuralOk && config?.voice?.neural !== false) {
+        const a = new Audio('/tts?v=' + encodeURIComponent(config?.voice?.neuralName || 'es-MX-JorgeNeural') + '&t=' + encodeURIComponent(text));
+        a.volume = 1; let done = false, tick = null;
+        const finish = () => { if (!done) { done = true; clearInterval(tick); resolve(); } };
+        a.onloadedmetadata = () => { tick = setInterval(() => { if (a.duration) onWord(Math.floor(text.length * a.currentTime / a.duration)); }, 120); };
+        a.onended = finish;
+        a.onerror = () => { if (!done) { neuralFails++; if (neuralFails >= 2) neuralOk = false; done = true; clearInterval(tick); speakSynth(text, onWord, words).then(resolve); } };
+        a.play().catch(() => { if (!done) { done = true; neuralFails++; if (neuralFails >= 2) neuralOk = false; speakSynth(text, onWord, words).then(resolve); } });
+        setTimeout(finish, 20000 + words * 700);
+        return;
+      }
+      speakSynth(text, onWord, words).then(resolve);
+    });
+  }
+  let neuralOk = true, neuralFails = 0;
+  function speakSynth(text, onWord, words) {
+    return new Promise((resolve) => {
+      if (!synth) return setTimeout(resolve, 500 + words * 330);
       const u = new SpeechSynthesisUtterance(text);
       if (voice) { u.voice = voice; u.lang = voice.lang; } else u.lang = 'es-ES';
       u.rate = Number(config?.voice?.rate || .92);
@@ -627,7 +645,7 @@
   $('start').addEventListener('click', () => {
     $('start').classList.add('hidden');
     stage.classList.add('intro'); setTimeout(() => stage.classList.remove('intro'), 2400);
-    if (synth && !PREVIEW) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; synth.speak(u); }
+    if (!PREVIEW) { try{ const a=new Audio('/tts?t='+encodeURIComponent('Voz activada. Dios te bendiga.')); a.play().catch(()=>{ const u = new SpeechSynthesisUtterance('Voz activada. Dios te bendiga.'); u.lang='es-ES'; u.pitch=0.5; synth.speak(u); }); }catch{} }
     for (const l of [idleLayer, talkLayer, { media: bgEl }]) try { l?.media?.play?.(); } catch {}
     // pantalla completa (sin barra de direcciones) y pantalla siempre encendida
     try { const de = document.documentElement; (de.requestFullscreen || de.webkitRequestFullscreen)?.call(de, { navigationUI: 'hide' }); } catch {}

@@ -10,7 +10,8 @@
   "engines": { "node": ">=18" },
   "dependencies": {
     "@tiktool/live": "latest",
-    "ws": "^8.18.0"
+    "ws": "^8.18.0",
+    "msedge-tts": "^2.0.0"
   },
   "optionalDependencies": {
     "tiktok-live-connector": "^2.0.0"
