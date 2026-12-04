@@ -98,6 +98,9 @@
   .mic svg { width: 100%; height: 100%; overflow: visible; }
   .talking .mic .led-ring { fill: #ff3b3b; filter: drop-shadow(0 0 .8cqw #ff3b3b); }
   .no-pulpit .pulpit, .no-mic .mic { display: none; }
+  /* con video propio: el video ya trae su mesa; se quita el atril del escenario y se funde el borde de abajo */
+  .video-mode .pulpit, .video-mode .mic { display: none; }
+  .video-mode .pastor .layer { -webkit-mask-image: linear-gradient(to bottom, #000 90%, transparent 100%); mask-image: linear-gradient(to bottom, #000 90%, transparent 100%); }
 
   /* ---------- Interfaz ---------- */
   .top-ui { position: absolute; top: 2.4cqh; left: 3.5cqw; right: 3.5cqw; display: flex; align-items: center; gap: 2cqw; z-index: 6; }
@@ -277,6 +280,17 @@
   const FS = `precision mediump float; varying vec2 uv; uniform sampler2D t; uniform vec3 key; uniform float sim, smoothness, on;
     vec2 cc(vec3 c){ return vec2(c.r*-.169+c.g*-.331+c.b*.5+.5, c.r*.5+c.g*-.419+c.b*-.081+.5); }
     void main(){ vec4 c = texture2D(t, uv); if(on < .5){ gl_FragColor = c; return; }
+      // el color del fondo se toma solo de las esquinas del video (no importa el tono de verde)
+      vec3 k = (texture2D(t, vec2(.03,.03)).rgb + texture2D(t, vec2(.97,.03)).rgb + texture2D(t, vec2(.03,.45)).rgb + texture2D(t, vec2(.97,.45)).rgb) / 4.;
+      if(k.g > max(k.r, k.b) + .08){
+        // fondo verde: solo se quita lo que es MÁS verde que rojo y azul; piel, traje y camisa quedan intactos
+        float kd = k.g - max(k.r, k.b);
+        float gd = c.g - max(c.r, c.b);
+        float lo = kd * clamp(1. - sim * 1.6, .25, .9);
+        float a = 1. - smoothstep(lo, lo + max(.02, smoothness) * 1.6, gd);
+        vec3 rgb = c.rgb; rgb.g = min(rgb.g, max(rgb.r, rgb.b) + .02); // quita el reflejo verde en los bordes
+        gl_FragColor = vec4(rgb, a * c.a); return;
+      }
       float d = distance(cc(c.rgb), cc(key)) - sim;
       float a = pow(clamp(d / smoothness, 0., 1.), 1.5);
       float spill = pow(clamp(d / .1, 0., 1.), 1.5);
@@ -449,6 +463,7 @@
     el.style.left = (a.x ?? 50) + '%';
     el.style.bottom = (a.y || 0) + 'cqh';
     stage.classList.toggle('no-pulpit', !a.pulpit);
+    stage.classList.toggle('video-mode', /\.(mp4|webm|mov|m4v)(\?|$)/i.test(config.media?.idle || config.media?.talk || '') && !a.pulpitConVideo);
     stage.classList.toggle('no-mic', !a.mic);
     stage.classList.toggle('no-feed', !config.stage?.feed);
     stage.classList.toggle('no-captions', !config.stage?.captions);
