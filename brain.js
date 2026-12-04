@@ -127,6 +127,10 @@ function reply(items, cfg = {}) {
   const nombre = joinNames([...new Set(names)]);
 
   switch (first.kind) {
+    case 'dinamica': {
+      const d = (K.dinamicas || []).find((x) => x.id === first.dyn) || (K.dinamicas || [])[0];
+      return fill(pick(d.gracias), { ...base, nombre });
+    }
     case 'gift': {
       const regalo = first.count > 1 ? `esos ${first.count} regalos` : 'ese regalo';
       return fill(pick(K.regalos), { ...base, nombre, regalo });
@@ -190,6 +194,27 @@ function reply(items, cfg = {}) {
   }
 }
 
+// ---------- Dinámicas: el pastor pide algo (amén, gloria, 1...) y agradece a cada uno ----------
+let dyn = null; // { d, until, count }
+function startDynamic() {
+  const d = pick(K.dinamicas || []);
+  if (!d) return null;
+  dyn = { d, until: Date.now() + 50000, count: 0 };
+  return pick(d.pide);
+}
+function dynamicId() { return dyn ? dyn.d.id : ''; }
+function dynamicMatch(raw) {
+  if (!dyn || Date.now() > dyn.until) return false;
+  if (new RegExp(dyn.d.re).test(norm(raw))) { dyn.count++; return true; }
+  return false;
+}
+function dynamicExpired() {
+  if (!dyn || Date.now() <= dyn.until) return null;
+  const { d, count } = dyn; dyn = null;
+  return count > 0 ? fill(pick(d.cierre), { n: count }) : pick(K.dinamicaNadie || ['Seguimos con la palabra.']);
+}
+const dynamicActive = () => !!(dyn && Date.now() <= dyn.until);
+
 // ---------- Trivia bíblica ----------
 let trivia = null; // { item, until, solved }
 function startTrivia(cfg = {}) {
@@ -247,4 +272,4 @@ function sermonState() {
   return s ? { id: s.id, titulo: s.titulo, part: current.part, total: s.partes.length } : null;
 }
 
-module.exports = { load, classify, reply, startTrivia, checkTrivia, triviaWinner, triviaExpired, triviaActive, cleanName, listSermons, getSermons, saveSermons, startSermon, preachNext, sermonState, norm };
+module.exports = { startDynamic, dynamicId, dynamicMatch, dynamicExpired, dynamicActive, load, classify, reply, startTrivia, checkTrivia, triviaWinner, triviaExpired, triviaActive, cleanName, listSermons, getSermons, saveSermons, startSermon, preachNext, sermonState, norm };

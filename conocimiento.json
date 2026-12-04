@@ -712,7 +712,10 @@
   "¡Amén, {nombre}! Gloria a Dios.",
   "¡Así es, {nombre}! Dios es bueno todo el tiempo.",
   "¡Aleluya, {nombre}! El Señor es fiel.",
-  "Amén y amén, {nombre}. Él merece toda la gloria."
+  "Amén y amén, {nombre}. Él merece toda la gloria.",
+  "Gracias por ese amén, {nombre}. Dios te bendiga.",
+  "Amén, {nombre}. Gracias por estar aquí, tu fe nos edifica.",
+  "¡Aleluya, {nombre}! Gracias por unirte a la alabanza."
  ],
  "comentario": [
   "Gracias por tu mensaje, {nombre}. Dios te bendiga.",
@@ -1571,5 +1574,145 @@
  "metaVistas": [
   "¡Ya somos {n} personas orando juntas! Bienvenidos todos. Escriban su nombre y desde dónde nos ven.",
   "¡{n} personas conectadas! Qué hermoso. Compartan el live para que lleguen más."
+ ],
+ "dinamicas": [
+  {
+   "id": "amen",
+   "pide": [
+    "Vamos a hacer algo hermoso. Si crees que Dios es fiel, escribe amén en el chat. Quiero leer cada uno.",
+    "Escribe amén si hoy quieres declarar que Dios está contigo. Los voy leyendo uno por uno.",
+    "Familia, un amén bien grande en el chat si crees que Dios te va a sorprender esta semana."
+   ],
+   "re": "\\bam+en\\b",
+   "gracias": [
+    "Gracias por ese amén, {nombre}. Dios te bendiga.",
+    "Amén, {nombre}, gracias por unirte. Se siente tu fe.",
+    "Gracias {nombre} por ese amén. Cada uno cuenta delante de Dios.",
+    "Recibo tu amén, {nombre}. Que el Señor te cuide hoy."
+   ],
+   "cierre": [
+    "¡Gloria a Dios! Ya son {n} amenes en el chat. Gracias a cada uno, siento la fe de esta familia.",
+    "Wow, {n} amenes. Gracias, hermanos. Dios escucha cada voz que se une.",
+    "{n} personas dijeron amén. Gracias de corazón, así se construye una familia de fe."
+   ]
+  },
+  {
+   "id": "gloria",
+   "pide": [
+    "Escribe gloria a Dios en el chat si hoy tienes algo que agradecerle. Quiero leer sus gracias.",
+    "Hagamos una alabanza juntos: escribe aleluya o gloria a Dios, y levantemos su nombre."
+   ],
+   "re": "gloria|aleluya",
+   "gracias": [
+    "Gloria a Dios contigo, {nombre}. Gracias por alabar.",
+    "Aleluya, {nombre}. Gracias por unirte a esta alabanza.",
+    "Gracias {nombre}, tu gratitud bendice este lugar."
+   ],
+   "cierre": [
+    "¡Aleluya! {n} voces alabando a Dios. Gracias por unirse a la alabanza.",
+    "Qué hermosa alabanza, {n} personas dándole gloria a Dios. Gracias."
+   ]
+  },
+  {
+   "id": "recibo",
+   "pide": [
+    "Si esta palabra te habló al corazón, escribe yo recibo. Dios tiene algo para ti.",
+    "Escribe yo recibo si quieres recibir la bendición de Dios para tu casa hoy."
+   ],
+   "re": "\\brecib\\w*|yo si\\b|amen",
+   "gracias": [
+    "Que así sea, {nombre}. Lo recibes en el nombre de Jesús.",
+    "Amén, {nombre}. Recibe lo que Dios tiene para ti.",
+    "Gracias {nombre}. Y que Dios te lo cumpla."
+   ],
+   "cierre": [
+    "¡{n} personas recibieron la palabra! Que el Señor la cumpla en cada vida.",
+    "Hermosa respuesta, {n} corazones abiertos. Dios les bendiga."
+   ]
+  },
+  {
+   "id": "uno",
+   "pide": [
+    "Escribe un 1 en el chat si hoy decides confiar en Dios. Los voy contando.",
+    "Si estás conmigo en oración, escribe un 1 en el chat y oramos por todos los que escriban."
+   ],
+   "re": "(^|\\s)1(\\s|$)",
+   "gracias": [
+    "Gracias {nombre}, te contamos y oramos por ti.",
+    "Aquí estás, {nombre}. Dios te ve y te bendice."
+   ],
+   "cierre": [
+    "Ya van {n} personas con su 1. Vamos a orar por todos juntos, tomados de la mano.",
+    "¡{n} corazones confiando en Dios! Gracias por responder."
+   ]
+  },
+  {
+   "id": "orando",
+   "pide": [
+    "Escribe orando en el chat si estás orando conmigo ahora mismo.",
+    "Hermanos, escriban orando si se unen a esta oración. Quiero saber cuántos estamos."
+   ],
+   "re": "\\bor(ando|o)\\b",
+   "gracias": [
+    "Gracias por orar conmigo, {nombre}.",
+    "Gracias {nombre}, tu oración suma. Dios escucha."
+   ],
+   "cierre": [
+    "{n} personas orando juntas. Dios escucha cuando su pueblo se une.",
+    "¡Qué hermoso! {n} hermanos en oración. Gracias."
+   ]
+  },
+  {
+   "id": "fe",
+   "pide": [
+    "Escribe fe en el chat si hoy aún crees que Dios puede hacer un milagro en tu vida.",
+    "Si todavía crees, escribe creo en el chat. Quiero ver cuántos creemos juntos."
+   ],
+   "re": "\\bfe\\b|\\bcreo\\b",
+   "gracias": [
+    "Gracias por tu fe, {nombre}. Dios la honra.",
+    "Amén, {nombre}. Tu fe se nota."
+   ],
+   "cierre": [
+    "{n} personas de fe en este live. Gracias, hermanos, sigan creyendo.",
+    "Cuánta fe en el chat, {n} personas. Dios honra a los que creen."
+   ]
+  },
+  {
+   "id": "bendecido",
+   "pide": [
+    "Escribe bendecido o bendecida si hoy Dios te ha dado algo bueno, por pequeño que sea.",
+    "Cuéntame en una palabra una bendición de esta semana. Escribe bendecido y la celebramos."
+   ],
+   "re": "bendecid\\w*|bendicion\\w*",
+   "gracias": [
+    "Qué bueno, {nombre}. Dios te bendiga más y más.",
+    "Gracias por compartirlo, {nombre}. Gloria a Dios por esa bendición."
+   ],
+   "cierre": [
+    "{n} bendiciones compartidas. Gracias, familia, sigan agradeciendo.",
+    "Dios es bueno. {n} testimonios de bendición en el chat. Gracias."
+   ]
+  },
+  {
+   "id": "jesus",
+   "pide": [
+    "Escribe Jesús en el chat si él es el centro de tu vida. Lo escribimos juntos.",
+    "Digamos juntos el nombre que es sobre todo nombre. Escribe Jesús en el chat."
+   ],
+   "re": "jesus|cristo",
+   "gracias": [
+    "Su nombre es poder, {nombre}. Gracias por escribirlo.",
+    "Jesús, {nombre}. Gracias por declarar su nombre."
+   ],
+   "cierre": [
+    "{n} veces el nombre de Jesús en este chat. Que su paz llene este lugar.",
+    "Qué poderoso, {n} personas declarando su nombre. Gracias."
+   ]
+  }
+ ],
+ "dinamicaNadie": [
+  "Si hoy no quisiste escribir, no pasa nada, Dios te escucha igual. Seguimos con la palabra.",
+  "No importa si no escribes. Dios conoce tu corazón. Sigamos."
  ]
 }

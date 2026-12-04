@@ -36,8 +36,16 @@ function merge(a, b) {
 }
 let config = DEFAULTS;
 try { config = merge(DEFAULTS, JSON.parse(fs.readFileSync(CONFIG_FILE, 'utf8'))); } catch { /* primera vez */ }
+applyEnv();
 const saveConfig = () => fs.writeFileSync(CONFIG_FILE, JSON.stringify(config, null, 2));
 // Las keys nunca se mandan a las pantallas: solo se indica si existen
+function applyEnv() {
+  const e = process.env;
+  if (e.TIKTOK_USER) config.tiktok.username = e.TIKTOK_USER.trim();
+  if (e.TIKTOOL_KEY) config.tiktok.tiktoolKey = e.TIKTOOL_KEY.trim();
+  if (e.EULER_KEY) config.tiktok.eulerKey = e.EULER_KEY.trim();
+  if (e.AI_KEY) { config.ai.key = e.AI_KEY.trim(); config.ai.enabled = true; }
+}
 const publicConfig = () => ({ ...config, ai: { ...config.ai, key: config.ai.key ? '••••' : '' }, tiktok: { username: config.tiktok.username, tiktoolKey: config.tiktok.tiktoolKey ? '••••' : '', tiktoolTail: config.tiktok.tiktoolKey ? config.tiktok.tiktoolKey.slice(-4) : '', eulerKey: config.tiktok.eulerKey ? '••••' : '' } });
 
 const PORT = Number(process.env.PORT || 3000);
@@ -94,7 +102,7 @@ const server = http.createServer((req, res) => {
   if (p === '/panel') p = '/panel.html';
   const file = path.join(PUB, p);
   // solo se sirven las páginas y los archivos subidos; nunca el código ni la configuración
-  if (!file.startsWith(PUB) || !(/^\/[\w-]+\.html$/.test(p) || p.startsWith('/media/'))) { res.writeHead(404); return res.end('No encontrado'); }
+  if (!file.startsWith(PUB) || !(/^\/[\w-]+\.html$/.test(p) || /^\/(manifest\.json|icon-(192|512)\.png)$/.test(p) || p.startsWith('/media/'))) { res.writeHead(404); return res.end('No encontrado'); }
   serveFile(req, res, file);
 });
 
@@ -118,7 +126,7 @@ wss.on('connection', (ws) => {
   ws.on('message', (raw) => {
     let m; try { m = JSON.parse(raw); } catch { return; }
     // las órdenes del panel solo se aceptan de un panel con la clave correcta
-    const PANEL_ONLY = ['setConfig', 'clearMedia', 'connect', 'disconnect', 'demo', 'say', 'preach', 'engage', 'donate', 'trivia', 'answer', 'drop', 'skip', 'pause', 'saveSermons'];
+    const PANEL_ONLY = ['setConfig', 'clearMedia', 'connect', 'disconnect', 'demo', 'say', 'preach', 'engage', 'dinamica', 'donate', 'trivia', 'answer', 'drop', 'skip', 'pause', 'saveSermons'];
     if (PANEL_ONLY.includes(m.type) && ws.role !== 'panel') return;
     switch (m.type) {
       case 'role':
@@ -152,6 +160,7 @@ wss.on('connection', (ws) => {
       case 'demo': stopBridge(); demo = true; startDemo(); break;
       case 'say': if (m.text && m.text.trim()) speakNow(m.text.trim(), [], 'manual'); break;
       case 'preach': if (m.id) brain.startSermon(m.id); preachNow(); break;
+      case 'dinamica': speakNow(brain.startDynamic() || 'Escribe amén en el chat si crees.', [], 'interaccion'); break;
       case 'engage': speakNow(brain.reply([{ kind: 'engage' }], brainCfg()), [], 'interaccion'); break;
       case 'donate': lastDonateAt = Date.now(); speakNow(brain.reply([{ kind: 'donate' }], brainCfg()), [], 'interaccion'); break;
       case 'trivia': speakNow(brain.startTrivia(), [], 'trivia'); break;
@@ -186,6 +195,11 @@ function onChat({ user, nickname, avatar, text }) {
     broadcast('chat', { user, nickname, avatar, text, cat: 'trivia' });
     lastActivityAt = Date.now();
     return enqueue({ kind: 'trivia', priority: 4, cat: 'trivia', user, nickname, text, win: brain.triviaWinner(nickname) });
+  }
+  if (brain.dynamicMatch(text)) { // respuesta a la dinámica: se agradece por nombre
+    broadcast('chat', { user, nickname, avatar, text, cat: 'alabanza' });
+    lastActivityAt = Date.now();
+    return enqueue({ kind: 'dinamica', priority: 1, cat: 'dinamica', dyn: brain.dynamicId(), user, nickname, text });
   }
   const c = brain.classify(text);
   broadcast('chat', { user, nickname, avatar, text, cat: c.cat });
@@ -293,7 +307,7 @@ function takeBatch() {
   let batch = [top];
   // regalos y saludos se agrupan; peticiones y preguntas van de una en una
   if (['follow', 'share'].includes(top.kind)) batch = queue.filter((q) => q.kind === top.kind).slice(0, 3);
-  else if (['saludo', 'alabanza', 'comentario'].includes(top.cat)) batch = queue.filter((q) => q.cat === top.cat).slice(0, 3);
+  else if (['saludo', 'alabanza', 'comentario', 'dinamica'].includes(top.cat)) batch = queue.filter((q) => q.cat === top.cat).slice(0, top.cat === 'dinamica' ? 4 : 3);
   for (const b of batch) queue.splice(queue.indexOf(b), 1);
   return batch;
 }
@@ -307,6 +321,8 @@ function tick() {
   // cada pocas respuestas, una invitación a participar
   const expired = brain.triviaExpired();
   if (expired) return speakNow(expired, [], 'interaccion');
+  const dClose = brain.dynamicExpired();
+  if (dClose) return speakNow(dClose, [], 'interaccion');
   // invitación voluntaria a apoyar con regalos, cada cierto número de minutos
   if (config.brain.donate && Date.now() - lastDonateAt > config.brain.donateEvery * 60000 && !queue.some((q) => q.priority >= 2)) {
     lastDonateAt = Date.now();
@@ -317,7 +333,10 @@ function tick() {
   if (repliesSinceEngage >= config.brain.engageEvery && !queue.some((q) => q.priority >= 3)) {
     repliesSinceEngage = 0;
     // la mitad de las veces, una trivia bíblica; la otra, una invitación a participar
-    const q = config.brain.trivia !== false && !brain.triviaActive() && Math.random() < 0.5 ? brain.startTrivia() : null;
+    const r = Math.random();
+    const q = config.brain.trivia !== false && !brain.triviaActive() && r < 0.35 ? brain.startTrivia() : null;
+    const dq = !q && !brain.triviaActive() && !brain.dynamicActive() && r < 0.75 ? brain.startDynamic() : null;
+    if (dq) return speakNow(dq, [], 'interaccion');
     return q ? speakNow(q, [], 'trivia') : speakNow(brain.reply([{ kind: 'engage' }], brainCfg()), [], 'interaccion');
   }
   if (mode === 'predicar') {
