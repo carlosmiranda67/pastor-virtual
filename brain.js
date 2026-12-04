@@ -149,6 +149,10 @@ function reply(items, cfg = {}) {
       return fill(pick(K.reflexiones), { ...base, ...anyVerse() });
     }
     case 'engage': return fill(pick(K.interaccion), base);
+    case 'apertura': return fill(pick(K.apertura), base);
+    case 'gancho': return fill(pick(K.gancho), base);
+    case 'ruegoCompartir': return fill(pick(K.compartir), base);
+    case 'oracionTodos': return fill(pick(K.oracionTodos), base);
     case 'donate': return fill(pick(K.donacion), base);
     case 'recap': return fill(pick(K.recap), { ...base, sermon: (sermonState() || {}).titulo || 'el amor de Dios' });
     case 'puente': return fill(pick(K.puente), base);

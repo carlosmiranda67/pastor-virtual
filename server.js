@@ -127,7 +127,7 @@ wss.on('connection', (ws) => {
   ws.on('message', (raw) => {
     let m; try { m = JSON.parse(raw); } catch { return; }
     // las órdenes del panel solo se aceptan de un panel con la clave correcta
-    const PANEL_ONLY = ['setConfig', 'clearMedia', 'connect', 'disconnect', 'demo', 'say', 'preach', 'engage', 'dinamica', 'reloadAll', 'donate', 'trivia', 'answer', 'drop', 'skip', 'pause', 'saveSermons'];
+    const PANEL_ONLY = ['setConfig', 'clearMedia', 'connect', 'disconnect', 'demo', 'say', 'preach', 'engage', 'dinamica', 'reloadAll', 'apertura', 'donate', 'trivia', 'answer', 'drop', 'skip', 'pause', 'saveSermons'];
     if (PANEL_ONLY.includes(m.type) && ws.role !== 'panel') return;
     switch (m.type) {
       case 'role':
@@ -159,6 +159,7 @@ wss.on('connection', (ws) => {
       }
       case 'disconnect': stopBridge(); stopDemo(); break;
       case 'demo': stopBridge(); demo = true; startDemo(); break;
+      case 'apertura': startOpening(); tick(); break;
       case 'say': if (m.text && m.text.trim()) speakNow(m.text.trim(), [], 'manual'); break;
       case 'preach': if (m.id) brain.startSermon(m.id); preachNow(); break;
       case 'dinamica': speakNow(brain.startDynamic() || 'Escribe amén en el chat si crees.', [], 'interaccion'); break;
@@ -226,6 +227,22 @@ function onLikes(total) { state.likes = total; broadcast('likes', { total }); me
 function onViewers(count) { state.viewers = count; broadcast('viewers', { count }); meta('vistas', count, [10, 25, 50, 100, 200, 500, 1000]); }
 
 // ---------- Decide qué decir ----------
+// ---- Apertura del live: los primeros minutos engancha a la gente para que se quede ----
+const OPENING = [
+  { at: 0, k: 'apertura' }, { at: 30, k: 'dinamica' }, { at: 75, k: 'gancho' }, { at: 120, k: 'trivia' },
+  { at: 170, k: 'ruegoCompartir' }, { at: 220, k: 'gancho' }, { at: 270, k: 'dinamica' }, { at: 330, k: 'oracionTodos' },
+  { at: 400, k: 'gancho' }, { at: 470, k: 'ruegoCompartir' }];
+let liveStartAt = 0, openingIdx = 0;
+function startOpening() { liveStartAt = Date.now(); openingIdx = 0; }
+function openingStep() {
+  if (!liveStartAt || openingIdx >= OPENING.length) return null;
+  const st = OPENING[openingIdx];
+  if (Date.now() - liveStartAt < st.at * 1000) return null;
+  openingIdx++;
+  if (st.k === 'dinamica') return brain.startDynamic();
+  if (st.k === 'trivia') return brain.triviaActive() ? null : brain.startTrivia();
+  return brain.reply([{ kind: st.k }], brainCfg());
+}
 let lastDonateAt = Date.now(), lastRecapAt = Date.now(), lastKind = '';
 let speaking = false, speakingTimer = null, lastReplyAt = 0, repliesSinceEngage = 0, tickTimer = null;
 const brainCfg = () => ({ pastor: config.pastor.name, church: config.pastor.church, info: config.pastor.info, helpline: config.pastor.helpline });
@@ -323,6 +340,10 @@ function tick() {
   // cada pocas respuestas, una invitación a participar
   const expired = brain.triviaExpired();
   if (expired) return speakNow(expired, [], 'interaccion');
+  if (!queue.some((q) => q.priority >= 3) && !brain.triviaActive() && !brain.dynamicActive()) {
+    const op = openingStep();
+    if (op) return speakNow(op, [], 'interaccion');
+  }
   const dClose = brain.dynamicExpired();
   if (dClose) return speakNow(dClose, [], 'interaccion');
   // invitación voluntaria a apoyar con regalos, cada cierto número de minutos
@@ -394,7 +415,7 @@ function startBridge() {
     return setStatus(false, 'Falta instalar el puente: ejecuta npm install');
   }
   bridge = conn;
-  const ok = () => { if (bridge !== conn) return; setStatus(true, `Conectado a @${user} (${kind})`); console.log(`✅ Conectado al live de @${user} por ${kind}`); tick(); };
+  const ok = () => { if (bridge !== conn) return; if (!state.live && Date.now() - liveStartAt > 600000) startOpening(); setStatus(true, `Conectado a @${user} (${kind})`); console.log(`✅ Conectado al live de @${user} por ${kind}`); tick(); };
   const tryConnect = () => {
     if (bridge !== conn) return;
     setStatus(false, `Conectando a @${user}…`);
@@ -436,6 +457,7 @@ function startBridge() {
 let demoTimer = null, demoLikes = null;
 function stopDemo() { clearInterval(demoTimer); clearInterval(demoLikes); demoTimer = demoLikes = null; }
 function startDemo() {
+  startOpening();
   stopDemo();
   const people = ['María José', 'Carlos_77', 'luz.divina', 'Pedro Antonio', 'Ana Gabriela', 'jose.r', 'Yelitza', 'Hermano Luis', 'Daniela 💕', 'Rafa'];
   const comments = ['Bendiciones pastor desde Caracas', 'Amén 🙏', 'Pastor ore por mi mamá que está enferma', 'Hola a todos!', '¿Cómo puedo acercarme más a Dios?', 'Gloria a Dios', 'Saludos desde Colombia', 'Oren por mi trabajo por favor', 'Qué hermoso mensaje', '¿Pastor usted es real?', 'Dios es fiel', 'Necesito paz en mi familia', 'Tengo mucha ansiedad', 'Gracias a Dios conseguí el trabajo'];

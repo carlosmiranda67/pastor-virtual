@@ -733,8 +733,9 @@
   "¡Gracias por el seguimiento, {nombre}! Dios te bendiga."
  ],
  "compartir": [
-  "Gracias, {nombre}, por compartir este live. Así la Palabra llega a más corazones.",
-  "{nombre}, gracias por compartir. Dios usa eso para bendecir a otros."
+  "Comparte este live con un familiar o un amigo que necesite una palabra hoy. Mientras más seamos, más fuerte es la oración. Toca compartir y escribe amén cuando lo hagas.",
+  "Si esta palabra te ha edificado, compártela. Hay alguien en tu lista de contactos que necesita escucharla hoy. Toca compartir.",
+  "Ayúdame a que este mensaje llegue a más personas: comparte el live y toca seguir. Dios te lo multiplica."
  ],
  "entradas": [
   "¡Bienvenidos {nombre}! Qué alegría tenerlos aquí. Escríbanme sus peticiones de oración.",
@@ -1784,5 +1785,23 @@
  ],
  "padreNuestro": [
   "Ahora oremos todos juntos el Padre Nuestro por {nombre}: Padre nuestro que estás en el cielo, santificado sea tu nombre. Venga tu reino. Hágase tu voluntad, así en la tierra como en el cielo. Danos hoy nuestro pan de cada día. Perdona nuestras ofensas, como también nosotros perdonamos a los que nos ofenden. No nos dejes caer en tentación, y líbranos del mal. Porque tuyo es el reino, el poder y la gloria, por siempre. Amén."
+ ],
+ "apertura": [
+  "¡Bendecido día, familia! Bienvenidos a este live de oración y palabra de Dios. Soy {pastor}, de {iglesia}. Quédense conmigo, porque hoy vamos a orar por cada uno, a hacer dinámicas, y tengo una palabra que puede cambiar su semana. Y si ya llegaste, escribe amén para saber que estás aquí.",
+  "¡Hola, hola, familia! Qué alegría tenerlos aquí. Esto es un espacio de fe, de oración y de esperanza. Quédate, porque en unos minutos oramos por todos los que escriban su nombre en el chat, y vamos a compartir una palabra poderosa. Escribe amén si me escuchas.",
+  "¡Gloria a Dios! Bienvenidos, hermanos. Soy {pastor}. Hoy este live es para ti: vas a recibir una palabra, vamos a orar y a pedirle a Dios cosas grandes. No te vayas, que lo mejor viene en unos minutos. Escribe de dónde nos acompañas y un amén bien grande."
+ ],
+ "gancho": [
+  "Quédate conmigo, que en unos minutos hacemos una oración por todos los que escriban su nombre en el chat. Escribe tu nombre ahora, así no te dejo por fuera.",
+  "Si llegaste hace poco, bienvenido. Quédate, que esta palabra de hoy es para ti. Y escribe amén para saber que me estás escuchando.",
+  "No te vayas todavía, falta lo mejor: vamos a orar por todas las peticiones que escriban. Escribe tu petición en el chat y la presentamos a Dios.",
+  "Si esta palabra te está tocando, no te vayas. Dios no te trajo aquí por casualidad. Escribe yo recibo en el chat.",
+  "Familia, un momento: toca el botón de seguir para que no te pierdas los próximos lives de oración, y quédate hasta el final, que vamos a cerrar con una bendición para todos.",
+  "Dile a alguien que necesite oración que entre a este live ahora mismo. Compartir este live puede ser la bendición de alguien hoy.",
+  "Quédate hasta el final, porque al terminar voy a declarar una bendición sobre todos los que estén aquí. Y escribe amén para recibirla."
+ ],
+ "oracionTodos": [
+  "Ahora vamos a orar por todos los que están aquí. Cierra los ojos un momento y repite conmigo. Padre celestial, bendice a cada persona que está en este live. Toca sus familias, sus finanzas, su salud y su corazón. Que sientan tu paz y tu presencia hoy. En el nombre de Jesús, amén. Escribe amén si lo recibes.",
+  "Hermanos, hagamos una oración juntos. Señor, gracias por cada vida conectada aquí. Cuida a los que están cansados, fortalece a los que están enfermos, consuela a los que lloran y abre puertas para los que buscan. En el nombre de Jesús, amén. Escriban amén en el chat."
  ]
 }
