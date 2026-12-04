@@ -65,7 +65,7 @@
   <div class="dot" id="dot"></div>
   <h1>Panel del pastor</h1>
   <span id="statusText">Conectando…</span>
-  <div class="stats"><span>👁 <span id="viewers">0</span></span><span>♥ <span id="likes">0</span></span></div>
+  <div class="stats"><span>👁 <span id="viewers">0</span></span><span>♥ <span id="likes">0</span></span><span>🪙 <span id="coins">0</span></span><span>💬 <span id="comments">0</span></span></div>
 </header>
 
 <main>
@@ -90,7 +90,12 @@
         <button class="ok" onclick="connectNow()">Conectar al live</button>
         <button class="bad" onclick="send('disconnect')">Desconectar</button>
       </div>
+      <label>Ruta de conexión</label>
+      <select data-k="tiktok.ruta"><option value="">Tik.Tools (navegador del panel)</option><option value="euler">tiktok-live-connector (necesita key Euler)</option></select>
       <div class="row" style="margin-top:8px"><button onclick="send('demo')">Probar con comentarios simulados</button></div>
+      <div class="row" style="margin-top:8px"><button onclick="send('sim',{kind:'chat'})">Simular comentario</button><button onclick="send('sim',{kind:'gift',gift:'Rosa',coins:1})">Simular regalo</button><button onclick="send('sim',{kind:'like'})">Simular likes</button><button onclick="send('sim',{kind:'follow'})">Simular seguidor</button></div>
+      <label>Comentarios</label><div id="feedC" style="max-height:160px;overflow:auto"></div>
+      <label>Regalos y nuevos seguidores</label><div id="feedG" style="max-height:160px;overflow:auto"></div>
       <p class="hint">Primero inicia tu LIVE en TikTok y luego pulsa Conectar. Si el live aún no empieza, reintenta solo cada 20 segundos.</p>
       <label>Consola de conexión (qué está pasando y qué error da)</label>
       <pre id="diag" style="background:#000;color:#7CFC9A;font:12px/1.45 ui-monospace,Menlo,monospace;padding:10px;border-radius:10px;height:200px;overflow:auto;white-space:pre-wrap;word-break:break-word;margin:6px 0">Esperando datos…</pre>
@@ -288,7 +293,7 @@
     if (!u) { toast('Escribe tu usuario de TikTok'); return; }
     if (!k && !e && !config.tiktok?.tiktoolKey) { toast('Pega tu key de Tik.Tools'); return; }
     try { const o = JSON.parse(localStorage.getItem('pv_tk') || '{}'); localStorage.setItem('pv_tk', JSON.stringify({ u, k: k && !/^•+$/.test(k) ? k : o.k || '', e: e || o.e || '' })); } catch {}
-    send('connect', { tiktok: { username: u, tiktoolKey: k, eulerKey: e } });
+    send('connect', { tiktok: { username: u, tiktoolKey: k, eulerKey: e, ruta: document.querySelector('[data-k="tiktok.ruta"]').value } });
     toast('Conectando… mira el estado arriba');
   }
   function keyInfo() { const t = config.tiktok?.tiktoolTail; $('keyInfo').textContent = t ? `✔ Key guardada (termina en …${t}). Si pegas otra, reemplaza esta.` : 'Aún no hay key guardada.'; }
@@ -411,7 +416,7 @@
           send('getKey');
         }, 300);
         renderSermons(m.sermons || []); setStatus(m.state.live, m.state.status);
-        $('viewers').textContent = m.state.viewers; $('likes').textContent = m.state.likes;
+        $('viewers').textContent = m.state.viewers; $('likes').textContent = m.state.likes; $('coins').textContent = m.state.coins || 0; $('comments').textContent = m.state.comments || 0;
         paused = m.state.paused; $('pauseBtn').textContent = paused ? 'Reanudar respuestas' : 'Pausar respuestas';
         if (m.sermon) $('sermonNow').textContent = `Predicando: ${m.sermon.titulo} (${m.sermon.part}/${m.sermon.total})`;
         send('getSermons'); send('getVoices'); break;
@@ -421,6 +426,11 @@
       case 'queue': renderQueue(m.queue); break;
       case 'log': addLog(m.entry); break;
       case 'likes': $('likes').textContent = m.total; break;
+      case 'coins': $('coins').textContent = m.total; break;
+      case 'comments': $('comments').textContent = m.count; break;
+      case 'chat': feedAdd('feedC', `${m.nickname || m.user}: ${m.text}`); break;
+      case 'gift': feedAdd('feedG', `🎁 ${m.nickname || m.user} envió ${m.count > 1 ? m.count + ' × ' : ''}${m.gift}${m.coins ? ' (' + m.coins + ' 🪙)' : ''}`); break;
+      case 'follow': feedAdd('feedG', `➕ ${m.nickname || m.user} empezó a seguir`); break;
       case 'viewers': $('viewers').textContent = m.count; break;
       case 'paused': paused = m.paused; $('pauseBtn').textContent = paused ? 'Reanudar respuestas' : 'Pausar respuestas'; break;
       case 'sermon': if (m.sermon) $('sermonNow').textContent = `Predicando: ${m.sermon.titulo} (${m.sermon.part}/${m.sermon.total})`; break;
@@ -432,6 +442,7 @@
       }
     }
   }
+  function feedAdd(id, text) { const b = $(id), d = document.createElement('div'); d.className = 'item'; d.textContent = String(text).slice(0, 300); b.prepend(d); while (b.children.length > 40) b.lastChild.remove(); }
   function setStatus(live, text) { $('dot').classList.toggle('on', !!live); $('statusText').textContent = text; }
   function connect() {
     ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host);

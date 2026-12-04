@@ -26,7 +26,7 @@
 
   /* Lienzo vertical 9:16 como TikTok */
   .stage { position: relative; height: min(100vh, 177.78vw); height: min(100dvh, 177.78vw); aspect-ratio: 9/16; overflow: hidden; container-type: size; background: #07060c; isolation: isolate; }
-  .camera { position: absolute; inset: 0; animation: camera 18s ease-in-out infinite alternate; transform-origin: 50% 60%; }
+  .camera { position: absolute; inset: 0; animation: camera 18s ease-in-out infinite alternate; transform-origin: var(--ox,50%) var(--oy,60%); scale: var(--zs,1); translate: var(--tx,0) var(--ty,0); transition: scale 3.2s cubic-bezier(.45,.05,.25,1), translate 3.2s cubic-bezier(.45,.05,.25,1), transform-origin 3.2s cubic-bezier(.45,.05,.25,1); }
   @keyframes camera { from { transform: scale(1.0) translateY(0); } to { transform: scale(1.035) translateY(-.6cqh); } }
 
   /* ---------- Escenario de iglesia por defecto ---------- */
@@ -66,7 +66,7 @@
   .vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(90% 70% at 50% 45%, transparent 55%, rgba(0,0,0,.65) 100%); z-index: 3; }
 
   /* ---------- Pastor ---------- */
-  .pastor { position: absolute; bottom: 0; left: 50%; height: 78cqh; transform: translateX(-50%); z-index: 2; }
+  .pastor { position: absolute; bottom: 0; left: 50%; height: 58cqh; bottom: 31cqh; transform: translateX(-50%); z-index: 2; }
   .pastor .layer { position: absolute; bottom: 0; left: 50%; height: 100%; width: auto; transform: translateX(-50%); transition: opacity .35s ease; }
   .pastor .layer.off { opacity: 0; }
   .pastor .layer.png { transition: none; }
@@ -116,21 +116,22 @@
   .sermon-chip { position: absolute; top: 9.6cqh; left: 50%; transform: translateX(-50%); z-index: 6; background: rgba(244,201,122,.16); border: 1px solid rgba(244,201,122,.5); color: var(--gold-2);
     font-size: 2.6cqw; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: .8cqw 3cqw; border-radius: 99px; backdrop-filter: blur(8px); white-space: nowrap; max-width: 90cqw; overflow: hidden; text-overflow: ellipsis; transition: opacity .4s; }
 
-  .caption { position: absolute; left: 4cqw; right: 4cqw; top: 14.5cqh; z-index: 6;
+  .caption { position: absolute; left: 3cqw; right: 3cqw; bottom: 17.5cqh; max-height: 13cqh; overflow: hidden; z-index: 6;
     background: linear-gradient(180deg, rgba(14,10,22,.82), rgba(14,10,22,.7)); border: 1px solid rgba(255,255,255,.1); border-left: .8cqw solid var(--gold);
-    border-radius: 2.6cqw; padding: 2.6cqw 3.4cqw; backdrop-filter: blur(12px); box-shadow: 0 2cqw 6cqw rgba(0,0,0,.45);
+    border-radius: 2.6cqw; padding: 1.8cqw 3cqw; backdrop-filter: blur(12px); box-shadow: 0 2cqw 6cqw rgba(0,0,0,.45);
     opacity: 0; transform: translateY(-1.5cqh); transition: opacity .35s, transform .35s; }
   .caption.show { opacity: 1; transform: none; }
   .caption .to { display: flex; flex-wrap: wrap; gap: 1.2cqw; margin-bottom: 1.2cqw; }
   .caption .to span { background: var(--gold); color: var(--ink); font-size: 2.5cqw; font-weight: 800; padding: .4cqw 2cqw; border-radius: 99px; }
-  .caption p { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 4.6cqw; line-height: 1.24; color: rgba(255,248,236,.55); }
+  .caption p { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 3.9cqw; line-height: 1.22; color: rgba(255,248,236,.55); }
   .caption p .said { color: var(--cream); }
   .caption.cta { border-left-color: var(--live); }
   .caption.cta p { color: #fff; font-weight: 700; }
   .no-captions .caption { display: none; }
 
-  .feed { position: absolute; left: 3.5cqw; bottom: 2.5cqh; width: 58cqw; display: flex; flex-direction: column; gap: 1.2cqw; z-index: 7;
-    -webkit-mask-image: linear-gradient(to top, #000 65%, transparent); mask-image: linear-gradient(to top, #000 65%, transparent); }
+  .feed { position: absolute; left: 3cqw; right: 3cqw; bottom: 1.5cqh; height: 14.5cqh; overflow: hidden; justify-content: flex-end; display: flex; flex-direction: column; gap: 1cqw; z-index: 7;
+    -webkit-mask-image: linear-gradient(to top, #000 78%, transparent); mask-image: linear-gradient(to top, #000 78%, transparent); }
+  .dock { position: absolute; left: 0; right: 0; bottom: 0; height: 36cqh; z-index: 5; pointer-events: none; background: linear-gradient(to top, #07060c 0, rgba(7,6,12,.97) 62%, rgba(7,6,12,.7) 82%, transparent 100%); }
   .no-feed .feed { display: none; }
   .msg { display: flex; gap: 1.8cqw; align-items: flex-start; background: rgba(10,8,16,.66); backdrop-filter: blur(8px); padding: 1.3cqw 2.4cqw 1.3cqw 1.3cqw; border-radius: 2.6cqw;
     font-size: 2.9cqw; line-height: 1.25; width: fit-content; max-width: 100%; overflow-wrap: anywhere; animation: in .35s ease-out; }
@@ -142,7 +143,7 @@
   .msg.event.follow { background: rgba(37,140,238,.62); }
   @keyframes in { from { opacity: 0; transform: translateY(2cqh); } }
 
-  .toast { position: absolute; right: 3.5cqw; top: 50cqh; z-index: 8; display: flex; align-items: center; gap: 2cqw; max-width: 80cqw;
+  .toast { position: absolute; right: 3.5cqw; top: 62cqh; z-index: 8; display: flex; align-items: center; gap: 2cqw; max-width: 80cqw;
     background: linear-gradient(90deg, rgba(254,44,85,.95), rgba(255,140,60,.95)); padding: 1.6cqw 3.4cqw 1.6cqw 1.8cqw; border-radius: 3cqw;
     font-weight: 800; font-size: 3cqw; line-height: 1.2; box-shadow: 0 1cqw 4cqw rgba(0,0,0,.4); animation: toast 4.2s ease forwards; }
   .toast small { display: block; font-weight: 700; opacity: .95; font-size: 2.6cqw; }
@@ -255,6 +256,7 @@
   </header>
   <div class="sermon-chip hidden" id="sermonChip"></div>
   <section class="caption" id="caption" aria-live="polite"><div class="to" id="replyTo"></div><p id="captionText"></p></section>
+  <div class="dock"></div>
   <section class="feed" id="feed"></section>
   <div class="status" id="status">Conectando…</div>
 
@@ -273,6 +275,32 @@
   const params = new URLSearchParams(location.search);
   const PREVIEW = params.has('preview');   // vista previa del panel: sin voz
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  // ---- Director de cámara: cambia de ángulo/plano sobre el pastor ----
+  const SHOTS = [
+    { n: 'general',  zs: 1.00, ox: 50, oy: 40, tx: 0,  ty: 0 },
+    { n: 'medio',    zs: 1.25, ox: 50, oy: 20, tx: 0,  ty: 3 },
+    { n: 'primer',   zs: 1.55, ox: 50, oy: 20, tx: 0,  ty: 5 },
+    { n: 'izq',      zs: 1.3,  ox: 50, oy: 20, tx: 4,  ty: 3 },
+    { n: 'der',      zs: 1.3,  ox: 50, oy: 20, tx: -4, ty: 3 },
+    { n: 'cerrado',  zs: 1.75, ox: 50, oy: 20, tx: 0,  ty: 6 },
+  ];
+  let shotI = 0, camOn = true;
+  function setShot(i) {
+    const c = SHOTS[i], cam = document.querySelector('.camera');
+    if (!cam) return;
+    cam.style.setProperty('--zs', c.zs); cam.style.setProperty('--ox', c.ox + '%'); cam.style.setProperty('--oy', c.oy + '%');
+    cam.style.setProperty('--tx', c.tx + '%'); cam.style.setProperty('--ty', c.ty + '%');
+  }
+  function nextShot() {
+    if (!camOn) { setShot(0); return; }
+    let i; do { i = Math.floor(Math.random() * SHOTS.length); } while (i === shotI);
+    shotI = i; setShot(i);
+  }
+  setTimeout(nextShot, 4000);
+  (function loop() { setTimeout(() => { nextShot(); loop(); }, 7000 + Math.random() * 7000); })();
+  window.__setCamAuto = (on) => { camOn = !!on; nextShot(); };
+  if (params.get('cam') === 'off') camOn = false;
+
   let config = null;
 
   // ================= Capa de video con pantalla verde (WebGL) =================

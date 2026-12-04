@@ -14,6 +14,6 @@
     "msedge-tts": "^2.0.0"
   },
   "optionalDependencies": {
-    "tiktok-live-connector": "^2.0.0"
+    "tiktok-live-connector": "2.5.0"
   }
 }

@@ -20,7 +20,7 @@ fs.mkdirSync(MEDIA, { recursive: true });
 
 // ---------- Configuración (se edita desde el panel) ----------
 const DEFAULTS = {
-  tiktok: { username: 'carlos.miranda0657', tiktoolKey: '', eulerKey: '' },
+  tiktok: { username: 'carlos.miranda0657', tiktoolKey: '', eulerKey: '', ruta: '' },
   pastor: { name: 'Pastor Daniel', church: 'Iglesia Luz Viva', info: 'escríbenos en privado y con gusto te damos la dirección y los horarios.', helpline: '' },
   voice: { name: '', rate: 0.92, pitch: 0.9, hombre: true },
   media: { idle: '', talk: '', bg: '' },
@@ -43,14 +43,15 @@ function applyEnv() {
   const e = process.env;
   if (e.TIKTOK_USER) config.tiktok.username = e.TIKTOK_USER.trim();
   if (e.TIKTOOL_KEY) config.tiktok.tiktoolKey = e.TIKTOOL_KEY.trim();
-  if (e.EULER_KEY) config.tiktok.eulerKey = e.EULER_KEY.trim();
+  if (e.EULER_KEY || e.EULER_API_KEY) config.tiktok.eulerKey = (e.EULER_API_KEY || e.EULER_KEY).trim();
+  if (e.TIKTOK_RUTA) config.tiktok.ruta = e.TIKTOK_RUTA.trim().toLowerCase();
   if (e.AI_KEY) { config.ai.key = e.AI_KEY.trim(); config.ai.enabled = true; }
 }
-const publicConfig = () => ({ ...config, ai: { ...config.ai, key: config.ai.key ? '••••' : '' }, tiktok: { username: config.tiktok.username, tiktoolKey: config.tiktok.tiktoolKey ? '••••' : '', tiktoolTail: config.tiktok.tiktoolKey ? config.tiktok.tiktoolKey.slice(-4) : '', eulerKey: config.tiktok.eulerKey ? '••••' : '' } });
+const publicConfig = () => ({ ...config, ai: { ...config.ai, key: config.ai.key ? '••••' : '' }, tiktok: { username: config.tiktok.username, tiktoolKey: config.tiktok.tiktoolKey ? '••••' : '', tiktoolTail: config.tiktok.tiktoolKey ? config.tiktok.tiktoolKey.slice(-4) : '', eulerKey: config.tiktok.eulerKey ? '••••' : '', ruta: config.tiktok.ruta || '' } });
 
 const PORT = Number(process.env.PORT || 3000);
 // Clave del panel: obligatoria cuando está publicado en internet (variable PANEL_PASSWORD)
-const PANEL_PASSWORD = (process.env.PANEL_PASSWORD || '').trim();
+const PANEL_PASSWORD = (process.env.PANEL_CLAVE || process.env.PANEL_PASSWORD || '').trim();
 const authOk = (k) => !PANEL_PASSWORD || String(k || '').trim() === PANEL_PASSWORD;
 let demo = process.argv.includes('--demo');
 
@@ -138,7 +139,7 @@ function diag(line) {
   for (const c of wss.clients) if (c.readyState === 1 && c.role === 'panel') c.send(msg);
 }
 for (const k of ['log', 'warn', 'error']) { const o = console[k].bind(console); console[k] = (...a) => { o(...a); try { diag(a.map((x) => (x && x.stack) || (typeof x === 'object' ? JSON.stringify(x) : String(x))).join(' ').slice(0, 400)); } catch { /* */ } }; }
-const state = { likes: 0, viewers: 0, live: false, status: 'Desconectado', paused: false };
+const state = { coins: 0, comments: 0, likes: 0, viewers: 0, live: false, status: 'Desconectado', paused: false };
 const log = [];
 
 const BUILD = String(Date.now()); // cambia en cada reinicio/despliegue: las pantallas abiertas se recargan solas
@@ -157,7 +158,7 @@ wss.on('connection', (ws) => {
   ws.on('message', (raw) => {
     let m; try { m = JSON.parse(raw); } catch { return; }
     // las órdenes del panel solo se aceptan de un panel con la clave correcta
-    const PANEL_ONLY = ['setConfig', 'clearMedia', 'connect', 'disconnect', 'demo', 'say', 'preach', 'engage', 'dinamica', 'reloadAll', 'apertura', 'donate', 'trivia', 'answer', 'drop', 'skip', 'pause', 'saveSermons', 'getKey', 'extStatus', 'extEvent', 'extDiag'];
+    const PANEL_ONLY = ['setConfig', 'clearMedia', 'connect', 'disconnect', 'demo', 'sim', 'say', 'preach', 'engage', 'dinamica', 'reloadAll', 'apertura', 'donate', 'trivia', 'answer', 'drop', 'skip', 'pause', 'saveSermons', 'getKey', 'extStatus', 'extEvent', 'extDiag'];
     if (PANEL_ONLY.includes(m.type) && ws.role !== 'panel') return;
     switch (m.type) {
       case 'role':
@@ -184,6 +185,7 @@ wss.on('connection', (ws) => {
         const nt = { ...config.tiktok };
         if (typeof t.username === 'string') nt.username = t.username.trim();
         for (const k of ['tiktoolKey', 'eulerKey']) if (typeof t[k] === 'string' && t[k].trim() && !/^•+$/.test(t[k].trim())) nt[k] = t[k].trim();
+        if (t.ruta === 'euler' || t.ruta === '') nt.ruta = t.ruta;
         config.tiktok = nt; saveConfig(); broadcast('config', { config: publicConfig() });
         demo = false; stopDemo(); startBridge(); break;
       }
@@ -192,6 +194,12 @@ wss.on('connection', (ws) => {
       case 'extStatus': { if (m.live && !state.live && Date.now() - liveStartAt > 600000) startOpening(); setStatus(!!m.live, String(m.text || '').slice(0, 160)); if (m.live) tick(); break; }
       case 'extEvent': bridgeEvent(String(m.ev || ''), m.data && typeof m.data === 'object' ? m.data : {}); break;
       case 'extDiag': diag(String(m.line || '').slice(0, 300)); break;
+      case 'sim': { const n = String(m.nick || 'Hermano Prueba').slice(0, 40), u = n.toLowerCase().replace(/\W/g, '');
+        if (m.kind === 'chat') bridgeEvent('chat', { user: { uniqueId: u, nickname: n }, comment: String(m.text || 'Amén, Dios te bendiga').slice(0, 300) });
+        else if (m.kind === 'gift') bridgeEvent('gift', { user: { uniqueId: u, nickname: n }, giftName: m.gift || 'Rosa', repeatCount: 1, diamondCount: Number(m.coins) || 1 });
+        else if (m.kind === 'like') onLikes(state.likes + 15);
+        else if (m.kind === 'follow') bridgeEvent('follow', { user: { uniqueId: u, nickname: n } });
+        break; }
       case 'demo': stopBridge(); demo = true; startDemo(); break;
       case 'apertura': startOpening(); tick(); break;
       case 'say': if (m.text && m.text.trim()) { const n=[...wss.clients].filter(c=>c.role==='stage'&&c.readyState===1).length; if(!n) ws.send(JSON.stringify({type:'toast',text:'⚠ No hay escenario abierto. Ábrelo en este u otro aparato y toca Empezar.'})); else ws.send(JSON.stringify({type:'toast',text:'🔊 Enviado a '+n+' escenario(s). Suena donde esté abierto (sube volumen, quita audífonos).'})); speakNow(m.text.trim(), [], 'manual'); } break;
@@ -228,6 +236,7 @@ function enqueue(item) {
 // ---------- Eventos del live ----------
 let lastActivityAt = Date.now();
 function onChat({ user, nickname, avatar, text }) {
+  state.comments++; broadcast('comments', { count: state.comments });
   if (brain.checkTrivia(text)) { // primer acierto de la trivia: se celebra de inmediato
     broadcast('chat', { user, nickname, avatar, text, cat: 'trivia' });
     lastActivityAt = Date.now();
@@ -243,8 +252,9 @@ function onChat({ user, nickname, avatar, text }) {
   lastActivityAt = Date.now();
   if (c.priority >= 0) enqueue({ kind: 'chat', user, nickname, text, ...c });
 }
-function onGift({ user, nickname, avatar, gift, count }) {
-  broadcast('gift', { user, nickname, avatar, gift, count });
+function onGift({ user, nickname, avatar, gift, count, coins = 0 }) {
+  state.coins += coins; broadcast('coins', { total: state.coins });
+  broadcast('gift', { user, nickname, avatar, gift, count, coins });
   enqueue({ kind: 'gift', priority: 3, cat: 'regalo', user, nickname, text: `envió ${count > 1 ? count + ' × ' : ''}${gift}`, gift, count });
 }
 function onFollow({ user, nickname }) { broadcast('follow', { user, nickname }); enqueue({ kind: 'follow', priority: 3, cat: 'seguidor', user, nickname, text: 'empezó a seguir' }); }
@@ -445,11 +455,12 @@ function bridgeEvent(ev, d) {
   d = d || {};
   if (d.msgId) { if (seenMsgs.has(d.msgId)) return; seenMsgs.add(d.msgId); if (seenMsgs.size > 600) seenMsgs.delete(seenMsgs.values().next().value); }
   switch (ev) {
-    case 'chat': onChat({ ...who(d), text: d.comment || '' }); break;
+    case 'chat': onChat({ ...who(d), text: String(d.comment || d.content || '').slice(0, 300) }); break;
     case 'gift': {
       const type = d.giftType ?? d.giftDetails?.giftType;
       if (d.repeatEnd === false || (type === 1 && d.repeatEnd === undefined && d.combo)) return; // en racha: se agradece al terminar
-      onGift({ ...who(d), gift: d.giftName || d.giftDetails?.giftName || 'un regalo', count: d.repeatCount || 1 }); break;
+      { const gd = (d.gift && typeof d.gift === 'object' ? d.gift : null) || d.giftDetails || {}; const n = d.repeatCount || 1; const dm = Number(d.diamondCount ?? gd.diamondCount ?? gd.diamond_count ?? d.giftDiamondCount ?? 0) || 0;
+      onGift({ ...who(d), gift: d.giftName || gd.giftName || gd.name || (typeof d.gift === 'string' ? d.gift : '') || 'un regalo', count: n, coins: dm * n }); } break;
     }
     case 'like': { const t = d.totalLikes ?? d.totalLikeCount; if (t) onLikes(t); break; }
     case 'member': onJoin(who(d)); break;
@@ -474,28 +485,29 @@ function startBridge() {
   const { username, tiktoolKey, eulerKey } = config.tiktok;
   if (!username) return setStatus(false, 'Falta el usuario de TikTok (panel → Puente)');
   const user = username.replace(/^@/, '').trim();
-  if (tiktoolKey) { // Tik.Tools bloquea la IP de Render (Cloudflare 403): la conexión se hace desde el navegador del panel
+  const ruta = config.tiktok.ruta === 'euler';
+  if (tiktoolKey && !ruta) { // Tik.Tools bloquea la IP de Render (Cloudflare 403): la conexión se hace desde el navegador del panel
     setStatus(false, `Esperando al panel para conectar a @${user}…`);
     diag('▶ Tik.Tools se conecta desde el navegador del panel (el servidor de Render recibe 403 de Cloudflare). Mantén el panel abierto.');
     const msg = JSON.stringify({ type: 'bridgeGo', user, key: tiktoolKey });
     for (const c of wss.clients) if (c.readyState === 1 && c.role === 'panel') c.send(msg);
     return;
   }
-  let conn, kind, alt = false;
+  let conn, kind, alt = false, intentos = 0;
   const make = (useAlt) => {
-    if (tiktoolKey && !useAlt) {
+    if (tiktoolKey && !useAlt && !ruta) {
       const { TikTokLive } = require('@tiktool/live');
       return [new TikTokLive({ uniqueId: user, apiKey: tiktoolKey, autoReconnect: true }), 'Tik.Tools'];
     }
     const lib = require('tiktok-live-connector');
     const Conn = lib.TikTokLiveConnection || lib.WebcastPushConnection;
-    return [new Conn(user, eulerKey ? { signApiKey: eulerKey, enableExtendedGiftInfo: true } : { enableExtendedGiftInfo: true }), 'tiktok-live-connector'];
+    return [new Conn(user, { processInitialData: false, signApiKey: eulerKey || process.env.EULER_API_KEY || undefined }), 'tiktok-live-connector'];
   };
   try { [conn, kind] = make(false); }
   catch { return setStatus(false, 'Falta instalar el puente: ejecuta npm install'); }
   bridge = conn;
   diag(`▶ Puente: usuario=@${user} · ruta=${kind} · key Tik.Tools=${tiktoolKey ? 'sí (…' + tiktoolKey.slice(-4) + ')' : 'NO'} · key Euler=${eulerKey ? 'sí' : 'no'}`);
-  const ok = () => { if (bridge !== conn) return; if (!state.live && Date.now() - liveStartAt > 600000) startOpening(); setStatus(true, `Conectado a @${user} (${kind})`); console.log(`✅ Conectado al live de @${user} por ${kind}`); tick(); };
+  const ok = () => { if (bridge !== conn) return; intentos = 0; if (!state.live && Date.now() - liveStartAt > 600000) startOpening(); setStatus(true, `Conectado a @${user} (${kind})`); console.log(`✅ Conectado al live de @${user} por ${kind}`); tick(); };
   const tryConnect = () => {
     if (bridge !== conn) return;
     setStatus(false, `Conectando a @${user}…`); diag(`… Intentando conectar a @${user} por ${kind}`);
@@ -509,6 +521,10 @@ function startBridge() {
         if (tiktoolKey && eulerKey && !bad) { // si una ruta dice "no está en vivo", prueba la otra (directa) en el siguiente intento
           try { const [c2, k2] = make(!alt); const old = conn; try { old.removeAllListeners?.(); old.disconnect?.(); } catch { /* */ } alt = !alt; conn = c2; kind = k2; bridge = conn; attach(conn); console.log('Probando ruta alterna:', kind); } catch (e2) { console.log('Ruta alterna no disponible:', e2.message); }
         }
+        if (kind === 'tiktok-live-connector') {
+          if (++intentos >= 5) { setStatus(false, `❌ @${user} no está en vivo o no se pudo conectar (5 intentos). Inicia el live y pulsa Conectar.`); diag('⛔ 5 intentos fallidos. Se detiene.'); return; }
+          return retry(tryConnect, 10000, `⏳ Intento ${intentos}/5 falló (${err?.message || err}). Reintento en 10 s.`);
+        }
         retry(tryConnect, 12000, `⏳ No se pudo conectar (${err?.message || err}). Reintento en 12 s.`); });
   };
 
@@ -518,7 +534,7 @@ function startBridge() {
   const ended = () => { if (bridge !== c) return; setStatus(false, 'El live terminó'); retry(tryConnect, 20000, '🔴 El live terminó. Esperando el próximo…'); };
   c.on('streamEnd', ended);
   c.on('control', (d) => Number(d.action) === 3 && ended());
-  c.on('disconnected', () => { if (bridge === c && state.live) { setStatus(false, 'Reconectando…'); retry(tryConnect, 5000, 'Se perdió la conexión. Reintentando…'); } });
+  c.on('disconnected', () => { if (bridge === c && state.live) { setStatus(false, 'Reconectando…'); intentos = 0; retry(tryConnect, kind === 'tiktok-live-connector' ? 10000 : 5000, 'Se perdió la conexión. Reintentando…'); } });
   c.on('error', (e) => console.log('Aviso del puente:', e?.message || e));
   };
   attach(conn);
