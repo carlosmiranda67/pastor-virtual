@@ -26,7 +26,7 @@ const DEFAULTS = {
   media: { idle: '', talk: '', bg: '' },
   avatar: { chroma: true, keyColor: '#00ff00', similarity: 0.36, smooth: 0.08, scale: 100, x: 50, y: 0, pulpit: true, mic: true },
   stage: { feed: true, captions: true },
-  brain: { mode: 'ambos', gap: 3, idle: 25, engageEvery: 3, trivia: true, donate: true, donateEvery: 6 },
+  brain: { mode: 'ambos', gap: 2, idle: 12, engageEvery: 3, trivia: true, donate: true, donateEvery: 6 },
   ai: { enabled: false, key: '', model: 'claude-haiku-5-5' },
 };
 function merge(a, b) {
@@ -38,7 +38,7 @@ let config = DEFAULTS;
 try { config = merge(DEFAULTS, JSON.parse(fs.readFileSync(CONFIG_FILE, 'utf8'))); } catch { /* primera vez */ }
 const saveConfig = () => fs.writeFileSync(CONFIG_FILE, JSON.stringify(config, null, 2));
 // Las keys nunca se mandan a las pantallas: solo se indica si existen
-const publicConfig = () => ({ ...config, ai: { ...config.ai, key: config.ai.key ? '••••' : '' }, tiktok: { username: config.tiktok.username, tiktoolKey: config.tiktok.tiktoolKey ? '••••' : '', eulerKey: config.tiktok.eulerKey ? '••••' : '' } });
+const publicConfig = () => ({ ...config, ai: { ...config.ai, key: config.ai.key ? '••••' : '' }, tiktok: { username: config.tiktok.username, tiktoolKey: config.tiktok.tiktoolKey ? '••••' : '', tiktoolTail: config.tiktok.tiktoolKey ? config.tiktok.tiktoolKey.slice(-4) : '', eulerKey: config.tiktok.eulerKey ? '••••' : '' } });
 
 const PORT = Number(process.env.PORT || 3000);
 // Clave del panel: obligatoria cuando está publicado en internet (variable PANEL_PASSWORD)
@@ -132,6 +132,7 @@ wss.on('connection', (ws) => {
         const next = merge(config, m.config || {});
         for (const k of ['tiktoolKey', 'eulerKey']) if (next.tiktok[k] === '••••') next.tiktok[k] = config.tiktok[k];
         if (next.ai.key === '••••') next.ai.key = config.ai.key;
+        for (const k of ['tiktoolKey', 'eulerKey']) if (typeof next.tiktok[k] === 'string') next.tiktok[k] = next.tiktok[k].trim();
         const bridgeChanged = JSON.stringify(next.tiktok) !== JSON.stringify(config.tiktok);
         config = next; saveConfig();
         broadcast('config', { config: publicConfig() });
@@ -139,7 +140,14 @@ wss.on('connection', (ws) => {
         break;
       }
       case 'clearMedia': if (SLOTS.includes(m.slot)) { config.media[m.slot] = ''; saveConfig(); broadcast('config', { config: publicConfig() }); } break;
-      case 'connect': demo = false; stopDemo(); startBridge(); break;
+      case 'connect': {
+        const t = m.tiktok || {};
+        const nt = { ...config.tiktok };
+        if (typeof t.username === 'string') nt.username = t.username.trim();
+        for (const k of ['tiktoolKey', 'eulerKey']) if (typeof t[k] === 'string' && t[k].trim() && !/^•+$/.test(t[k].trim())) nt[k] = t[k].trim();
+        config.tiktok = nt; saveConfig(); broadcast('config', { config: publicConfig() });
+        demo = false; stopDemo(); startBridge(); break;
+      }
       case 'disconnect': stopBridge(); stopDemo(); break;
       case 'demo': stopBridge(); demo = true; startDemo(); break;
       case 'say': if (m.text && m.text.trim()) speakNow(m.text.trim(), [], 'manual'); break;
@@ -191,11 +199,18 @@ function onGift({ user, nickname, avatar, gift, count }) {
 function onFollow({ user, nickname }) { broadcast('follow', { user, nickname }); enqueue({ kind: 'follow', priority: 3, cat: 'seguidor', user, nickname, text: 'empezó a seguir' }); }
 function onShare({ user, nickname }) { broadcast('share', { user, nickname }); enqueue({ kind: 'share', priority: 3, cat: 'compartir', user, nickname, text: 'compartió el live' }); }
 function onJoin({ nickname, user }) { recentJoins.push(nickname || user); if (recentJoins.length > 20) recentJoins.shift(); }
-function onLikes(total) { state.likes = total; broadcast('likes', { total }); }
-function onViewers(count) { state.viewers = count; broadcast('viewers', { count }); }
+const hitMeta = new Set();
+function meta(what, n, list) {
+  const t = list.filter((x) => n >= x && !hitMeta.has(what + x)).pop();
+  if (!t) return;
+  list.filter((x) => x <= t).forEach((x) => hitMeta.add(what + x));
+  enqueue({ kind: 'milestone', priority: 3, cat: 'meta', what, n: t, nickname: '', text: `meta de ${what}: ${t}` });
+}
+function onLikes(total) { state.likes = total; broadcast('likes', { total }); meta('likes', total, [100, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000]); }
+function onViewers(count) { state.viewers = count; broadcast('viewers', { count }); meta('vistas', count, [10, 25, 50, 100, 200, 500, 1000]); }
 
 // ---------- Decide qué decir ----------
-let lastDonateAt = Date.now();
+let lastDonateAt = Date.now(), lastRecapAt = Date.now(), lastKind = '';
 let speaking = false, speakingTimer = null, lastReplyAt = 0, repliesSinceEngage = 0, tickTimer = null;
 const brainCfg = () => ({ pastor: config.pastor.name, church: config.pastor.church, info: config.pastor.info, helpline: config.pastor.helpline });
 
@@ -209,6 +224,7 @@ function pastorFinishedSpeaking() {
 function speakNow(text, replyTo = [], kind = 'respuesta', extra = {}) {
   if (!text) return;
   speaking = true;
+  lastKind = kind;
   lastReplyAt = Date.now();
   lastActivityAt = Date.now();
   broadcast('pastor', { text, replyTo, kind, ...extra });
@@ -259,6 +275,8 @@ async function respond(batch) {
 }
 
 function preachNow() {
+  // entre parte y parte del sermón, a veces una pregunta al público
+  if (lastKind === 'sermon' && Math.random() < 0.35) return speakNow(brain.reply([{ kind: 'puente' }], brainCfg()), [], 'interaccion');
   const part = brain.preachNext();
   if (!part) return false;
   speakNow(part.text, [], 'sermon', { sermon: part.sermon, part: part.part, total: part.total });
@@ -294,6 +312,8 @@ function tick() {
     lastDonateAt = Date.now();
     return speakNow(brain.reply([{ kind: 'donate' }], brainCfg()), [], 'interaccion');
   }
+  // como un streamer: resumen para los que llegan cada 4 minutos
+  if (Date.now() - lastRecapAt > 240000 && !queue.some((q) => q.priority >= 2)) { lastRecapAt = Date.now(); return speakNow(brain.reply([{ kind: 'recap' }], brainCfg()), [], 'interaccion'); }
   if (repliesSinceEngage >= config.brain.engageEvery && !queue.some((q) => q.priority >= 3)) {
     repliesSinceEngage = 0;
     // la mitad de las veces, una trivia bíblica; la otra, una invitación a participar
@@ -358,7 +378,12 @@ function startBridge() {
     if (bridge !== conn) return;
     setStatus(false, `Conectando a @${user}…`);
     Promise.resolve(conn.connect()).then(() => ok())
-      .catch((err) => { if (bridge !== conn) return; setStatus(false, 'Esperando que empiece el live…'); retry(tryConnect, 20000, `⏳ No se pudo conectar (${err?.message || err}). Reintento en 20 s.`); });
+      .catch((err) => {
+        if (bridge !== conn) return;
+        const msg = String(err?.message || err || '');
+        const bad = /401|403|api.?key|unauthori|forbidden|invalid.*key|expired/i.test(msg);
+        setStatus(false, bad ? '❌ La key de Tik.Tools no la acepta (revisa que esté completa o vencida)' : `Esperando que @${user} inicie el live… (${msg.slice(0, 80) || 'sin detalle'})`);
+        retry(tryConnect, 20000, `⏳ No se pudo conectar (${err?.message || err}). Reintento en 20 s.`); });
   };
 
   conn.on('connected', ok);

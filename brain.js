@@ -140,11 +140,19 @@ function reply(items, cfg = {}) {
     }
     case 'engage': return fill(pick(K.interaccion), base);
     case 'donate': return fill(pick(K.donacion), base);
+    case 'recap': return fill(pick(K.recap), { ...base, sermon: (sermonState() || {}).titulo || 'el amor de Dios' });
+    case 'puente': return fill(pick(K.puente), base);
+    case 'milestone': return fill(pick(first.what === 'likes' ? K.metaLikes : K.metaVistas), { ...base, n: first.n });
   }
 
   const text = norm(first.text);
   const name = cleanName(first.nickname);
   const v = { ...base, nombre: name };
+  // como un streamer: a veces lee el comentario en voz alta antes de responder
+  const raw = String(first.text || '').replace(/[^\p{L}\p{N}\s¿?¡!.,]/gu, '').trim();
+  const read = ['peticion', 'pregunta', 'testimonio'].includes(first.cat) && raw.length > 8 && raw.length < 140 && Math.random() < 0.55
+    ? fill(pick(K.leerComentario), { nombre: name, texto: raw.replace(/[.!]+$/, '') }) + ' ' : '';
+  const out = (s) => read + s;
 
   switch (first.cat) {
     case 'crisis':
@@ -153,25 +161,25 @@ function reply(items, cfg = {}) {
       const t = (K.temas || []).find((x) => x.id === first.topic);
       const quien = t && t.orarPorUsuario ? name : whoFor(text, name);
       const intro = fill(pick(K.introPeticion), v);
-      if (!t) return `${intro} ${fill(pick(K.oracionGeneral), { ...v, quien })}`;
-      if (t.sinIntro) return [fill(pick(t.oraciones), { ...v, quien }), fill(pick(K.introVersiculo), { ...v, ...pick(t.versiculos) })].join(' ');
+      if (!t) return out(`${intro} ${fill(pick(K.oracionGeneral), { ...v, quien })}`);
+      if (t.sinIntro) return read + [fill(pick(t.oraciones), { ...v, quien }), fill(pick(K.introVersiculo), { ...v, ...pick(t.versiculos) })].join(' ');
       const verse = pick(t.versiculos);
       // a veces con versículo + oración, a veces solo oración, para no sonar repetitivo
       const withVerse = verse && Math.random() < 0.6;
-      return [intro, withVerse ? fill(pick(K.introVersiculo), { ...v, ...verse }) : '', fill(pick(t.oraciones), { ...v, quien })].filter(Boolean).join(' ');
+      return read + [intro, withVerse ? fill(pick(K.introVersiculo), { ...v, ...verse }) : '', fill(pick(t.oraciones), { ...v, quien })].filter(Boolean).join(' ');
     }
     case 'testimonio': {
       const t = (K.temas || []).find((x) => x.id === 'gratitud');
-      return `¡Gloria a Dios, ${name}! ${fill(pick(t.oraciones), { ...v, quien: name })}`;
+      return read + `¡Gloria a Dios, ${name}! ${fill(pick(t.oraciones), { ...v, quien: name })}`;
     }
     case 'pregunta': {
       if (first.faq !== undefined && K.preguntas[first.faq]) {
         const verse = anyVerse();
-        return fill(pick(K.preguntas[first.faq].respuestas), { ...v, ...verse });
+        return out(fill(pick(K.preguntas[first.faq].respuestas), { ...v, ...verse }));
       }
       const t = (K.temas || []).find((x) => x.id === first.topic);
-      if (t) return `${name}, ${fill(pick(K.introVersiculo), { ...v, ...pick(t.versiculos) })} Si quieres, escríbeme tu petición y oramos por eso.`;
-      return fill(pick(K.preguntaGeneral), v);
+      if (t) return read + `${name}, ${fill(pick(K.introVersiculo), { ...v, ...pick(t.versiculos) })} Si quieres, escríbeme tu petición y oramos por eso.`;
+      return out(fill(pick(K.preguntaGeneral), v));
     }
     case 'alabanza': return fill(pick(K.alabanza), { ...base, nombre });
     case 'saludo': {

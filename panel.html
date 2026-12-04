@@ -82,11 +82,12 @@
       <label>Usuario de TikTok (sin @)</label>
       <input type="text" data-k="tiktok.username" placeholder="tu_usuario">
       <label>API key de Tik.Tools</label>
-      <input type="password" data-k="tiktok.tiktoolKey" placeholder="pega aquí tu key de tik.tools">
+      <div class="row" style="margin:0"><input type="password" id="keyIn" data-k="tiktok.tiktoolKey" placeholder="pega aquí tu key de tik.tools" style="flex:1"><button type="button" onclick="const i=$('keyIn');i.type=i.type==='password'?'text':'password'">👁</button></div>
+      <p class="hint" id="keyInfo"></p>
       <label>Key de Euler Stream (opcional, solo si no usas Tik.Tools)</label>
       <input type="password" data-k="tiktok.eulerKey" placeholder="opcional">
       <div class="row" style="margin-top:12px">
-        <button class="ok" onclick="send('connect')">Conectar al live</button>
+        <button class="ok" onclick="connectNow()">Conectar al live</button>
         <button class="bad" onclick="send('disconnect')">Desconectar</button>
       </div>
       <div class="row" style="margin-top:8px"><button onclick="send('demo')">Probar con comentarios simulados</button></div>
@@ -269,9 +270,19 @@
       const v = get(config, el.dataset.k);
       if (el.type === 'checkbox') el.checked = !!v; else el.value = v ?? '';
     });
+    keyInfo();
     document.querySelectorAll('[data-show]').forEach((el) => el.textContent = get(config, el.dataset.show));
     for (const s of ['idle', 'talk', 'bg', 'p_normal', 'p_hablando', 'p_ojos', 'p_sonrisa', 'p_biblia', 'p_biblia_hablando', 'p_orando', 'p_orando_hablando']) $('f-' + s).textContent = config.media?.[s] ? 'Cargado: ' + config.media[s].split('/').pop() : 'Sin archivo';
   }
+  function connectNow() {
+    const u = document.querySelector('[data-k="tiktok.username"]').value.trim().replace(/^@/, '');
+    const k = $('keyIn').value.trim(), e = document.querySelector('[data-k="tiktok.eulerKey"]').value.trim();
+    if (!u) { toast('Escribe tu usuario de TikTok'); return; }
+    if (!k && !e && !config.tiktok?.tiktoolKey) { toast('Pega tu key de Tik.Tools'); return; }
+    send('connect', { tiktok: { username: u, tiktoolKey: k, eulerKey: e } });
+    toast('Conectando… mira el estado arriba');
+  }
+  function keyInfo() { const t = config.tiktok?.tiktoolTail; $('keyInfo').textContent = t ? `✔ Key guardada (termina en …${t}). Si pegas otra, reemplaza esta.` : 'Aún no hay key guardada.'; }
   let saveTimer;
   document.querySelectorAll('[data-k]').forEach((el) => {
     const evt = el.type === 'range' ? 'input' : 'change';

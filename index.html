@@ -505,6 +505,7 @@
     const cap = $('caption');
     cap.classList.toggle('cta', kind === 'interaccion' || kind === 'trivia');
     if (kind === 'trivia') showTrivia();
+    if (/^¡(Llegamos a|Ya somos|\d)/.test(text)) burst();
     if (/\b(Correcto|Muy bien|lo sabía)\b/.test(text)) { triviaEls.forEach((e) => e.remove()); burst(['#f4c97a', '#3ccf91', '#fff8ec'], 30); }
     stage.classList.toggle('praying', /\b(Señor|Padre)\b/.test(text) && /Amén\.?$/.test(text.trim()));
     $('replyTo').innerHTML = '';

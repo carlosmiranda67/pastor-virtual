@@ -1198,5 +1198,30 @@
     "Cada regalo nos ayuda a seguir llevando la Palabra a más personas. Si puedes y lo deseas, envía un regalo. Y si no, tu oración y tu compañía valen muchísimo.",
     "Gracias a todos los que apoyan este ministerio. Si quieres sumarte, usa el botón de regalos. Nadie está obligado; como dice segunda de Corintios nueve, que cada uno dé como lo decidió en su corazón, con alegría.",
     "Este live es posible gracias a ustedes. Si quieres apoyar, envía un regalo. Y también puedes ayudar gratis: dale like, comparte el live y sigue la cuenta."
+  ],
+  "leerComentario": [
+    "{nombre} nos escribe: {texto}.",
+    "Leo aquí a {nombre}, que dice: {texto}.",
+    "Miren lo que escribe {nombre}: {texto}."
+  ],
+  "recap": [
+    "Si acabas de llegar, bienvenido. Hoy estamos hablando de {sermon}. Escribe tu nombre y desde dónde nos ves, que quiero saludarte.",
+    "Para los que van llegando: estamos en un tiempo de oración y Palabra. El tema de hoy es {sermon}. Escribe tu petición y oramos por ti.",
+    "Bienvenidos todos los que se van uniendo. Aquí oramos por cada petición; escríbela en los comentarios. Y no olvides seguir la cuenta para no perderte el próximo live."
+  ],
+  "puente": [
+    "¿A ti te ha pasado algo así? Escríbelo en los comentarios.",
+    "Si esto te está hablando, escribe amén.",
+    "Sigamos, que esto se pone mejor. Pero antes, saluda a quien tienes al lado en el chat.",
+    "Escribe sí si quieres que sigamos con esta palabra.",
+    "Dale un corazón a la pantalla si estás recibiendo esta palabra."
+  ],
+  "metaLikes": [
+    "¡Llegamos a {n} corazones! Gracias, familia. Sigamos llenando de amor este live.",
+    "¡{n} likes! Dios les pague. Vamos por más: toquen la pantalla y compartan."
+  ],
+  "metaVistas": [
+    "¡Ya somos {n} personas orando juntas! Bienvenidos todos. Escriban su nombre y desde dónde nos ven.",
+    "¡{n} personas conectadas! Qué hermoso. Compartan el live para que lleguen más."
   ]
 }
