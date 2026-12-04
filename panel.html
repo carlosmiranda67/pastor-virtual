@@ -92,6 +92,9 @@
       </div>
       <div class="row" style="margin-top:8px"><button onclick="send('demo')">Probar con comentarios simulados</button></div>
       <p class="hint">Primero inicia tu LIVE en TikTok y luego pulsa Conectar. Si el live aún no empieza, reintenta solo cada 20 segundos.</p>
+      <label>Consola de conexión (qué está pasando y qué error da)</label>
+      <pre id="diag" style="background:#000;color:#7CFC9A;font:12px/1.45 ui-monospace,Menlo,monospace;padding:10px;border-radius:10px;height:200px;overflow:auto;white-space:pre-wrap;word-break:break-word;margin:6px 0">Esperando datos…</pre>
+      <div class="row" style="margin-top:4px"><button onclick="navigator.clipboard?.writeText($('diag').textContent).then(()=>toast('Copiado'))">Copiar consola</button></div>
     </div>
 
     <!-- CONTROL EN VIVO -->
@@ -350,13 +353,15 @@
   }
   function deleteSermon() { if (selSermon < 0) return; sermons.splice(selSermon, 1); selSermon = -1; send('saveSermons', { sermons }); newSermon(); }
 
+  function addDiag(l) { const d = $('diag'); if (!d) return; if (d.dataset.init !== '1') { d.textContent = ''; d.dataset.init = '1'; } d.textContent += l + '\n'; d.scrollTop = d.scrollHeight; }
   function handle(m) {
     switch (m.type) {
       case 'reload': location.reload(); break;
       case 'toast': toast(m.text); break;
+      case 'diag': addDiag(m.line); break;
       case 'hello':
         if (window.__build && m.build && window.__build !== m.build) { location.reload(); return; } window.__build = m.build;
-        config = m.config; fillFields(); renderQueue(m.queue || []); (m.log || []).forEach(addLog);
+        config = m.config; fillFields(); renderQueue(m.queue || []); (m.log || []).forEach(addLog); { const dd = $('diag'); if (dd) dd.dataset.init = ''; } (m.diag || []).forEach(addDiag);
         renderSermons(m.sermons || []); setStatus(m.state.live, m.state.status);
         $('viewers').textContent = m.state.viewers; $('likes').textContent = m.state.likes;
         paused = m.state.paused; $('pauseBtn').textContent = paused ? 'Reanudar respuestas' : 'Pausar respuestas';

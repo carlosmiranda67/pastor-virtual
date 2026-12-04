@@ -130,6 +130,14 @@ const server = http.createServer((req, res) => {
 
 // ---------- WebSocket: escenario y panel ----------
 const wss = new WebSocketServer({ server });
+const diagLog = [];
+function diag(line) {
+  const t = new Date().toLocaleTimeString('es-VE', { timeZone: 'America/Caracas', hour12: false });
+  const e = `${t}  ${line}`; diagLog.push(e); if (diagLog.length > 120) diagLog.shift();
+  const msg = JSON.stringify({ type: 'diag', line: e });
+  for (const c of wss.clients) if (c.readyState === 1 && c.role === 'panel') c.send(msg);
+}
+for (const k of ['log', 'warn', 'error']) { const o = console[k].bind(console); console[k] = (...a) => { o(...a); try { diag(a.map((x) => (x && x.stack) || (typeof x === 'object' ? JSON.stringify(x) : String(x))).join(' ').slice(0, 400)); } catch { /* */ } }; }
 const state = { likes: 0, viewers: 0, live: false, status: 'Desconectado', paused: false };
 const log = [];
 
@@ -145,7 +153,7 @@ function toPanels(type, payload = {}) {
 function setStatus(live, text) { state.live = live; state.status = text; broadcast('status', { live, text }); }
 
 wss.on('connection', (ws) => {
-  ws.send(JSON.stringify({ type: 'hello', build: BUILD, config: publicConfig(), state, demo, sermons: brain.listSermons(), sermon: brain.sermonState(), queue: queueView(), log: log.slice(-40) }));
+  ws.send(JSON.stringify({ type: 'hello', build: BUILD, config: publicConfig(), state, demo, sermons: brain.listSermons(), sermon: brain.sermonState(), queue: queueView(), log: log.slice(-40), diag: diagLog.slice(-80) }));
   ws.on('message', (raw) => {
     let m; try { m = JSON.parse(raw); } catch { return; }
     // las órdenes del panel solo se aceptan de un panel con la clave correcta
@@ -434,14 +442,15 @@ function startBridge() {
   try { [conn, kind] = make(false); }
   catch { return setStatus(false, 'Falta instalar el puente: ejecuta npm install'); }
   bridge = conn;
+  diag(`▶ Puente: usuario=@${user} · ruta=${kind} · key Tik.Tools=${tiktoolKey ? 'sí (…' + tiktoolKey.slice(-4) + ')' : 'NO'} · key Euler=${eulerKey ? 'sí' : 'no'}`);
   const ok = () => { if (bridge !== conn) return; if (!state.live && Date.now() - liveStartAt > 600000) startOpening(); setStatus(true, `Conectado a @${user} (${kind})`); console.log(`✅ Conectado al live de @${user} por ${kind}`); tick(); };
   const tryConnect = () => {
     if (bridge !== conn) return;
-    setStatus(false, `Conectando a @${user}…`);
+    setStatus(false, `Conectando a @${user}…`); diag(`… Intentando conectar a @${user} por ${kind}`);
     Promise.resolve(conn.connect()).then(() => ok())
       .catch((err) => {
         if (bridge !== conn) return;
-        const msg = String(err?.message || err || '');
+        const msg = String(err?.message || err || ''); diag(`✖ Error [${kind}]: ${msg} ${err?.code ? '(código ' + err.code + ')' : ''} ${err?.status ? '(HTTP ' + err.status + ')' : ''}`);
         const bad = /401|403|api.?key|unauthori|forbidden|invalid.*key|expired/i.test(msg);
         setStatus(false, bad ? '❌ La key de Tik.Tools no la acepta (revisa que esté completa o vencida)' : `Esperando que @${user} inicie el live… (${msg.slice(0, 80) || 'sin detalle'})`);
         if (tiktoolKey && !bad) { // si una ruta dice "no está en vivo", prueba la otra (directa) en el siguiente intento
