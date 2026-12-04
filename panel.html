@@ -250,7 +250,7 @@
   </section>
 </main>
 <div class="toastmsg" id="toast"></div>
-<div id="claveBox" hidden style="position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.8);display:grid;place-items:center">
+<div id="claveBox" style="position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.8);display:none;place-items:center">
   <form id="claveForm" class="card" style="width:min(360px,90vw)"><h2>Clave del panel</h2><input type="password" id="claveIn" placeholder="Escribe la clave" autofocus><div class="row" style="margin-top:10px"><button class="primary">Entrar</button></div></form>
 </div>
 
@@ -343,7 +343,7 @@
         paused = m.state.paused; $('pauseBtn').textContent = paused ? 'Reanudar respuestas' : 'Pausar respuestas';
         if (m.sermon) $('sermonNow').textContent = `Predicando: ${m.sermon.titulo} (${m.sermon.part}/${m.sermon.total})`;
         send('getSermons'); send('getVoices'); break;
-      case 'auth': if (!m.ok) { try { localStorage.removeItem('pv_clave'); } catch {} askClave(); } break;
+      case 'auth': if (!m.ok) { const had = getClave(); try { localStorage.removeItem('pv_clave'); } catch {} askClave(); if (had) toast('Clave incorrecta, intenta de nuevo'); } else toast('Panel conectado'); break;
       case 'config': config = m.config; fillFields(); break;
       case 'status': setStatus(m.live, m.text); break;
       case 'queue': renderQueue(m.queue); break;
@@ -365,12 +365,12 @@
     ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host);
     ws.onopen = () => send('role', { role: 'panel', clave: getClave() });
     ws.onmessage = (e) => { try { handle(JSON.parse(e.data)); } catch (err) { console.error(err); } };
-    ws.onclose = () => { setStatus(false, 'Sin conexión con el servidor…'); setTimeout(connect, 3000); };
+    ws.onclose = () => { setStatus(false, 'Conectando con el servidor…'); setTimeout(connect, 600); };
   }
   function getClave() { try { return localStorage.getItem('pv_clave') || ''; } catch { return ''; } }
   function askClave() {
-    $('claveBox').hidden = false;
-    $('claveForm').onsubmit = (e) => { e.preventDefault(); try { localStorage.setItem('pv_clave', $('claveIn').value); } catch {} $('claveBox').hidden = true; ws.close(); };
+    $('claveBox').style.display = 'grid'; $('claveIn').focus();
+    $('claveForm').onsubmit = (e) => { e.preventDefault(); try { localStorage.setItem('pv_clave', $('claveIn').value.trim()); } catch {} $('claveBox').style.display = 'none'; ws.close(); };
   }
   connect();
 </script>

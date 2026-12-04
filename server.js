@@ -42,8 +42,8 @@ const publicConfig = () => ({ ...config, ai: { ...config.ai, key: config.ai.key 
 
 const PORT = Number(process.env.PORT || 3000);
 // Clave del panel: obligatoria cuando está publicado en internet (variable PANEL_PASSWORD)
-const PANEL_PASSWORD = process.env.PANEL_PASSWORD || '';
-const authOk = (k) => !PANEL_PASSWORD || k === PANEL_PASSWORD;
+const PANEL_PASSWORD = (process.env.PANEL_PASSWORD || '').trim();
+const authOk = (k) => !PANEL_PASSWORD || String(k || '').trim() === PANEL_PASSWORD;
 let demo = process.argv.includes('--demo');
 
 // ---------- Servidor web ----------
