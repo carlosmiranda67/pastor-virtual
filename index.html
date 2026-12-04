@@ -77,6 +77,9 @@
   @keyframes breathe { 50% { transform: translateX(-50%) scale(1.008); } }
   @keyframes talkbob { 0%,100% { transform: translateX(-50%) rotate(0) scale(1.004); } 30% { transform: translateX(-50%) rotate(-.5deg) scale(1.012); } 70% { transform: translateX(-50%) rotate(.45deg) scale(1.008); } }
 
+  .builtin { position: absolute; bottom: 0; left: 50%; height: 100%; aspect-ratio: 3/4; transform: translateX(-50%); }
+  .has-builtin .mic { display: none; }
+  .builtin svg { height: 100%; width: 100%; overflow: visible; }
   .placeholder { position: absolute; bottom: 0; left: 50%; height: 100%; aspect-ratio: 3/4; transform: translateX(-50%); }
   .placeholder svg { height: 100%; width: 100%; }
   .placeholder .hint { position: absolute; left: 50%; top: 22%; transform: translateX(-50%); width: 70cqw; text-align: center; font-size: 3.2cqw; line-height: 1.35; background: var(--glass); border: 1px solid rgba(255,255,255,.12); padding: 3cqw; border-radius: 3cqw; backdrop-filter: blur(6px); }
@@ -217,6 +220,41 @@
     <div class="pastor" id="pastor">
       <div class="shadow"></div>
       <div id="layers"></div>
+
+      <div class="builtin hidden" id="builtin">
+        <svg viewBox="0 0 300 400" aria-label="Pastor virtual animado">
+          <defs>
+            <linearGradient id="bSuit" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#262a3d"/><stop offset="1" stop-color="#0d0e16"/></linearGradient>
+            <linearGradient id="bSkin" x1="0" x2="1"><stop offset="0" stop-color="#e2b08a"/><stop offset="1" stop-color="#c48b65"/></linearGradient>
+            <linearGradient id="bBook" x1="0" x2="1"><stop offset="0" stop-color="#5b2a18"/><stop offset="1" stop-color="#3a180d"/></linearGradient>
+          </defs>
+          <g id="bBody">
+            <path d="M14 400C14 330 44 294 108 280L192 280C256 294 286 330 286 400Z" fill="url(#bSuit)"/>
+            <path d="M116 280L150 338L184 280Z" fill="#101116"/>
+            <rect x="138" y="268" width="24" height="14" rx="3" fill="#f4f1ea"/>
+            <rect x="126" y="232" width="48" height="50" rx="20" fill="#b9805c"/>
+            <g id="bHead">
+              <ellipse cx="98" cy="172" rx="9" ry="16" fill="#c48b65"/><ellipse cx="202" cy="172" rx="9" ry="16" fill="#c48b65"/>
+              <ellipse cx="150" cy="170" rx="52" ry="64" fill="url(#bSkin)"/>
+              <path d="M97 154C93 100 128 84 150 84C174 84 207 100 203 154C197 128 176 114 150 114C124 114 103 128 97 154Z" fill="#cfd0d8"/>
+              <path d="M104 188C106 236 130 246 150 246C170 246 194 236 196 188C188 214 172 224 150 224C128 224 112 214 104 188Z" fill="#9c9ca6"/>
+              <path d="M124 150Q134 144 146 150" stroke="#6d6d78" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <path d="M154 150Q166 144 176 150" stroke="#6d6d78" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <g id="bEyeL"><ellipse cx="134" cy="166" rx="9" ry="6.2" fill="#fbf7f1"/><circle id="bIrisL" cx="134" cy="166" r="4.2" fill="#4a2f1d"/><circle cx="135.4" cy="164.6" r="1.2" fill="#fff"/></g>
+              <g id="bEyeR"><ellipse cx="166" cy="166" rx="9" ry="6.2" fill="#fbf7f1"/><circle id="bIrisR" cx="166" cy="166" r="4.2" fill="#4a2f1d"/><circle cx="167.4" cy="164.6" r="1.2" fill="#fff"/></g>
+              <path d="M150 170Q142 192 147 197Q150 199 156 197" stroke="#a96f4c" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M118 206Q134 196 150 203Q166 196 182 206Q170 214 150 211Q130 214 118 206Z" fill="#9c9ca6"/>
+              <g id="bMouth">
+                <ellipse id="bMouthIn" cx="150" cy="216" rx="14" ry="1.5" fill="#4d1616"/>
+                <rect id="bTeeth" x="140" y="213" width="20" height="3" rx="1.2" fill="#f7f2ea" opacity="0"/>
+                <path id="bLip" d="M136 216Q150 222 164 216" stroke="#a15a4a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+              </g>
+            </g>
+          </g>
+          <g id="bArmL"></g><g id="bArmR"></g>
+          <g id="bBible" opacity="0"><rect x="92" y="296" width="62" height="78" rx="5" fill="url(#bBook)" transform="rotate(-8 123 335)"/><rect x="96" y="300" width="3" height="70" fill="#d6b25e" transform="rotate(-8 123 335)"/><path d="M124 318v26M115 328h18" stroke="#e8c870" stroke-width="3" stroke-linecap="round" transform="rotate(-8 123 335)"/></g>
+        </svg>
+      </div>
       <div class="placeholder" id="placeholder">
         <svg viewBox="0 0 300 400" aria-hidden="true">
           <defs>
@@ -481,7 +519,9 @@
       if (idle) { idleLayer = makeLayer(idle); $('layers').appendChild(idleLayer.canvas); }
       if (talk) { talkLayer = makeLayer(talk); talkLayer.canvas.classList.add('off'); talkLayer.active = false; $('layers').appendChild(talkLayer.canvas); }
       pngBuild(m);
-      $('placeholder').classList.toggle('hidden', !!idle || !!m.p_normal);
+      $('placeholder').classList.toggle('hidden', true);
+      $('builtin').classList.toggle('hidden', !!idle || !!m.p_normal);
+      stage.classList.toggle('has-builtin', !idle && !m.p_normal);
       // sin video de "hablando", la foto/video se anima suavemente
       stage.classList.toggle('still', !!m.p_normal || (!!idle && !talk && !/\.(mp4|webm|mov|m4v)/i.test(idle)));
       if (bgEl) bgEl.remove(); bgEl = null;
@@ -571,6 +611,65 @@
       actx.createMediaElementSource(a).connect(analyser); lvlLive = true; lvlT = Date.now();
     } catch { /* sin análisis: la boca usa el modo aleatorio */ }
   }
+
+  // ================= Pastor integrado (dibujado y animado en vivo) =================
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const mk = (tag, attrs, parent) => { const e = document.createElementNS(SVGNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+  const bArms = {};
+  function buildArm(host, id, shoulderX, mirror) {
+    const g = mk('g', {}, host);
+    const upper = mk('g', {}, g);
+    mk('rect', { x: -15, y: -6, width: 30, height: 76, rx: 15, fill: 'url(#bSuit)' }, upper);
+    const fore = mk('g', { transform: 'translate(0 68)' }, upper);
+    mk('rect', { x: -13, y: -4, width: 26, height: 62, rx: 13, fill: '#171a28' }, fore);
+    mk('rect', { x: -12, y: 48, width: 24, height: 9, rx: 3, fill: '#f4f1ea' }, fore);
+    const hand = mk('g', { transform: 'translate(0 66)' }, fore);
+    mk('ellipse', { cx: 0, cy: 6, rx: 13, ry: 16, fill: '#d49b73' }, hand);
+    mk('rect', { x: -9, y: 12, width: 18, height: 14, rx: 7, fill: '#d49b73' }, hand);
+    mk('path', { d: 'M-4 14v10M0 14v11M4 14v10', stroke: '#b9805c', 'stroke-width': 1.3, 'stroke-linecap': 'round' }, hand);
+    mk('ellipse', { cx: mirror ? 11 : -11, cy: 4, rx: 5, ry: 10, fill: '#d49b73', transform: `rotate(${mirror ? -18 : 18} ${mirror ? 11 : -11} 4)` }, hand);
+    bArms[id] = { g, upper, fore, sx: shoulderX, mirror, a1: 8, a2: 76, t1: 8, t2: 76 };
+    g.setAttribute('transform', `translate(${shoulderX} 296) ${mirror ? 'scale(-1 1)' : ''}`);
+  }
+  buildArm($('bArmL'), 'L', 80, true);
+  buildArm($('bArmR'), 'R', 220, false);
+  let blinkAt = Date.now() + 2500, blinkUntil = 0, lookX = 0, lookT = 0, gestAt = 0, gestA = 0, gestB = 0, gestSide = 0;
+  function builtinFrame(talking, level) {
+    const b = $('builtin'); if (!b || b.classList.contains('hidden')) return;
+    const now = Date.now(), t = now / 1000;
+    const praying = stage.classList.contains('praying'), sermon = stage.dataset.kind === 'sermon';
+    // ojos: parpadeo y mirada
+    if (now > blinkAt) { blinkUntil = now + 140; blinkAt = now + 2200 + Math.random() * 3200; }
+    const closed = praying || now < blinkUntil;
+    if (now > lookT) { lookX = (Math.random() - .5) * 3.4; lookT = now + 1200 + Math.random() * 2200; }
+    for (const [e, cx] of [['bEyeL', 134], ['bEyeR', 166]]) $(e).setAttribute('transform', `translate(${cx} 166) scale(1 ${closed ? .08 : 1}) translate(${-cx} -166)`);
+    $('bIrisL').setAttribute('cx', 134 + lookX); $('bIrisR').setAttribute('cx', 166 + lookX);
+    // boca según la voz
+    const open = talking ? Math.min(1, level * 1.35) : 0;
+    $('bMouthIn').setAttribute('ry', (1.5 + open * 13).toFixed(2)); $('bMouthIn').setAttribute('rx', (14 - open * 3).toFixed(2));
+    $('bTeeth').setAttribute('opacity', open > .25 ? .95 : 0);
+    $('bLip').setAttribute('d', `M136 ${216 + (open * 6).toFixed(1)}Q150 ${(224 + open * 11).toFixed(1)} 164 ${(216 + open * 6).toFixed(1)}`);
+    // cabeza
+    const nod = Math.sin(t * 1.7) * 0.9 + (talking ? Math.sin(t * 5.2) * level * 1.6 : 0);
+    const down = praying ? 9 : 0;
+    $('bHead').setAttribute('transform', `translate(0 ${(praying ? 6 : -level * 1.4).toFixed(2)}) rotate(${(nod * .6 + (praying ? 3 : 0)).toFixed(2)} 150 235) translate(150 235) scale(1 ${praying ? .985 : 1}) translate(-150 -235)`);
+    $('bBody').setAttribute('transform', `translate(0 ${(Math.sin(t * 1.1) * 1.1).toFixed(2)})`);
+    // brazos: poses suaves + gesto al hablar
+    if (talking && now > gestAt) { gestAt = now + 1400 + Math.random() * 1800; gestA = Math.random(); gestB = Math.random(); gestSide = Math.random() < .55 ? 1 : 0; }
+    const L = bArms.L, R = bArms.R;
+    if (praying) { R.t1 = 26; R.t2 = 112; L.t1 = 26; L.t2 = 112; }
+    else if (sermon) { L.t1 = 4; L.t2 = 100 + Math.sin(t * 1.3) * 3; const w = talking ? Math.sin(t * 3.1) * 10 * level : 0; R.t1 = -16 + w; R.t2 = -112 + gestA * 20 + w; }
+    else if (talking) {
+      const w = Math.sin(t * 4.3 + gestA * 6) * (6 + level * 22);
+      const up = { t1: -14 - gestA * 14, t2: -118 + gestB * 30 + w }, mid = { t1: 6, t2: 64 + w * .5 };
+      Object.assign(R, gestSide ? up : mid); Object.assign(L, gestSide ? { t1: 8 + gestB * 8, t2: 70 + w * .3 } : { t1: -10 - gestB * 12, t2: -108 + gestA * 24 - w });
+    } else { R.t1 = 9 + Math.sin(t * .9) * 1.5; R.t2 = 78; L.t1 = 9 + Math.sin(t * .9 + 1) * 1.5; L.t2 = 78; }
+    for (const A of [L, R]) {
+      A.a1 += (A.t1 - A.a1) * .09; A.a2 += (A.t2 - A.a2) * .09;
+      A.upper.setAttribute('transform', `rotate(${A.a1.toFixed(2)})`); A.fore.setAttribute('transform', `translate(0 68) rotate(${A.a2.toFixed(2)})`);
+    }
+    $('bBible').setAttribute('opacity', sermon ? 1 : 0);
+  }
   let mouthOpen = false, nodUntil = 0, ph = 0;
   function motionLoop() {
     let raw = 0;
@@ -579,8 +678,10 @@
       let sum = 0; for (let i = 0; i < abuf.length; i++) { const v = (abuf[i] - 128) / 128; sum += v * v; }
       raw = Math.min(1, Math.sqrt(sum / abuf.length) * 5);
     }
-    lvl += (raw - lvl) * (raw > lvl ? 0.55 : 0.18);
     const talking = !!(png?.talking || stage.classList.contains('talking'));
+    if (talking && !lvlLive) raw = 0.25 + 0.35 * Math.abs(Math.sin(Date.now() / 140)) * (0.6 + 0.4 * Math.sin(Date.now() / 530));
+    lvl += (raw - lvl) * (raw > lvl ? 0.55 : 0.18);
+    builtinFrame(talking, lvl);
     if (png && png.talking && lvlLive) {
       const open = mouthOpen ? lvl > 0.09 : lvl > 0.16;
       if (open !== mouthOpen) { mouthOpen = open; png.open = open; pngShow(slotFor(open)); }
@@ -632,6 +733,7 @@
     const p = $('captionText'); p.innerHTML = '';
     const words = text.split(/\s+/).filter(Boolean).map((w) => { const s = document.createElement('span'); s.textContent = w + ' '; p.appendChild(s); return s; });
     cap.classList.add('show');
+    stage.dataset.kind = kind || '';
     pngPose(kind, text);
     setTalkingVideo(true); window.__camTalk && window.__camTalk(true);
     const sentences = (text.match(/[^.!?]+[.!?]*/g) || [text]).map((s) => s.trim()).filter(Boolean);
