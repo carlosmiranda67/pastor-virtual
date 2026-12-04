@@ -69,7 +69,7 @@ function serveFile(req, res, file) {
       res.writeHead(206, { 'Content-Type': type, 'Content-Range': `bytes ${start}-${end}/${st.size}`, 'Accept-Ranges': 'bytes', 'Content-Length': end - start + 1 });
       return fs.createReadStream(file, { start, end }).pipe(res);
     }
-    res.writeHead(200, { 'Content-Type': type, 'Content-Length': st.size, 'Accept-Ranges': 'bytes', 'Cache-Control': 'no-cache' });
+    res.writeHead(200, { 'Content-Type': type, 'Content-Length': st.size, 'Accept-Ranges': 'bytes', 'Cache-Control': 'no-store, must-revalidate' });
     fs.createReadStream(file).pipe(res);
   });
 }
@@ -111,6 +111,7 @@ const wss = new WebSocketServer({ server });
 const state = { likes: 0, viewers: 0, live: false, status: 'Desconectado', paused: false };
 const log = [];
 
+const BUILD = String(Date.now()); // cambia en cada reinicio/despliegue: las pantallas abiertas se recargan solas
 function broadcast(type, payload = {}) {
   const msg = JSON.stringify({ type, ...payload });
   for (const c of wss.clients) if (c.readyState === 1) c.send(msg);
@@ -122,11 +123,11 @@ function toPanels(type, payload = {}) {
 function setStatus(live, text) { state.live = live; state.status = text; broadcast('status', { live, text }); }
 
 wss.on('connection', (ws) => {
-  ws.send(JSON.stringify({ type: 'hello', config: publicConfig(), state, demo, sermons: brain.listSermons(), sermon: brain.sermonState(), queue: queueView(), log: log.slice(-40) }));
+  ws.send(JSON.stringify({ type: 'hello', build: BUILD, config: publicConfig(), state, demo, sermons: brain.listSermons(), sermon: brain.sermonState(), queue: queueView(), log: log.slice(-40) }));
   ws.on('message', (raw) => {
     let m; try { m = JSON.parse(raw); } catch { return; }
     // las órdenes del panel solo se aceptan de un panel con la clave correcta
-    const PANEL_ONLY = ['setConfig', 'clearMedia', 'connect', 'disconnect', 'demo', 'say', 'preach', 'engage', 'dinamica', 'donate', 'trivia', 'answer', 'drop', 'skip', 'pause', 'saveSermons'];
+    const PANEL_ONLY = ['setConfig', 'clearMedia', 'connect', 'disconnect', 'demo', 'say', 'preach', 'engage', 'dinamica', 'reloadAll', 'donate', 'trivia', 'answer', 'drop', 'skip', 'pause', 'saveSermons'];
     if (PANEL_ONLY.includes(m.type) && ws.role !== 'panel') return;
     switch (m.type) {
       case 'role':
@@ -166,6 +167,7 @@ wss.on('connection', (ws) => {
       case 'trivia': speakNow(brain.startTrivia(), [], 'trivia'); break;
       case 'answer': { const i = queue.findIndex((q) => q.id === m.id); if (i >= 0) { const [it] = queue.splice(i, 1); respond([it]); } break; }
       case 'drop': { const i = queue.findIndex((q) => q.id === m.id); if (i >= 0) queue.splice(i, 1); toPanels('queue', { queue: queueView() }); break; }
+      case 'reloadAll': broadcast('reload'); break;
       case 'skip': broadcast('stop'); pastorFinishedSpeaking(); break;
       case 'pause': state.paused = !!m.paused; broadcast('paused', { paused: state.paused }); if (!state.paused) tick(); break;
       case 'saveSermons': brain.saveSermons(m.sermons || []); broadcast('sermons', { sermons: brain.listSermons(), full: brain.getSermons() }); break;

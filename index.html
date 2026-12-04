@@ -587,7 +587,8 @@
 
   function handle(m) {
     switch (m.type) {
-      case 'hello': config = m.config; applyMedia(); setLikes(m.state.likes || 0); $('viewers').textContent = m.state.viewers || 0; $('status').textContent = m.state.status; sendVoices(); break;
+      case 'reload': location.reload(); break;
+      case 'hello': if (window.__build && m.build && window.__build !== m.build) return location.reload(); window.__build = m.build; config = m.config; applyMedia(); setLikes(m.state.likes || 0); $('viewers').textContent = m.state.viewers || 0; $('status').textContent = m.state.status; sendVoices(); break;
       case 'config': config = m.config; applyMedia(); break;
       case 'status': $('status').textContent = m.text; break;
       case 'chat': if (['alabanza', 'trivia'].includes(m.cat)) floatWord(m.text); addMessage({ nickname: m.nickname, avatar: m.avatar, text: m.text, cls: m.cat === 'peticion' || m.cat === 'crisis' ? 'prayer' : '' }); break;
