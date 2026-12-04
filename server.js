@@ -421,21 +421,18 @@ function startBridge() {
   const { username, tiktoolKey, eulerKey } = config.tiktok;
   if (!username) return setStatus(false, 'Falta el usuario de TikTok (panel → Puente)');
   const user = username.replace(/^@/, '').trim();
-  let conn, kind;
-  try {
-    if (tiktoolKey) {
+  let conn, kind, alt = false;
+  const make = (useAlt) => {
+    if (tiktoolKey && !useAlt) {
       const { TikTokLive } = require('@tiktool/live');
-      conn = new TikTokLive({ uniqueId: user, apiKey: tiktoolKey, autoReconnect: true });
-      kind = 'Tik.Tools';
-    } else {
-      const lib = require('tiktok-live-connector');
-      const Conn = lib.TikTokLiveConnection || lib.WebcastPushConnection;
-      conn = new Conn(user, eulerKey ? { signApiKey: eulerKey, enableExtendedGiftInfo: true } : { enableExtendedGiftInfo: true });
-      kind = 'tiktok-live-connector';
+      return [new TikTokLive({ uniqueId: user, apiKey: tiktoolKey, autoReconnect: true }), 'Tik.Tools'];
     }
-  } catch {
-    return setStatus(false, 'Falta instalar el puente: ejecuta npm install');
-  }
+    const lib = require('tiktok-live-connector');
+    const Conn = lib.TikTokLiveConnection || lib.WebcastPushConnection;
+    return [new Conn(user, eulerKey ? { signApiKey: eulerKey, enableExtendedGiftInfo: true } : { enableExtendedGiftInfo: true }), 'tiktok-live-connector'];
+  };
+  try { [conn, kind] = make(false); }
+  catch { return setStatus(false, 'Falta instalar el puente: ejecuta npm install'); }
   bridge = conn;
   const ok = () => { if (bridge !== conn) return; if (!state.live && Date.now() - liveStartAt > 600000) startOpening(); setStatus(true, `Conectado a @${user} (${kind})`); console.log(`✅ Conectado al live de @${user} por ${kind}`); tick(); };
   const tryConnect = () => {
@@ -447,31 +444,37 @@ function startBridge() {
         const msg = String(err?.message || err || '');
         const bad = /401|403|api.?key|unauthori|forbidden|invalid.*key|expired/i.test(msg);
         setStatus(false, bad ? '❌ La key de Tik.Tools no la acepta (revisa que esté completa o vencida)' : `Esperando que @${user} inicie el live… (${msg.slice(0, 80) || 'sin detalle'})`);
-        retry(tryConnect, 20000, `⏳ No se pudo conectar (${err?.message || err}). Reintento en 20 s.`); });
+        if (tiktoolKey && !bad) { // si una ruta dice "no está en vivo", prueba la otra (directa) en el siguiente intento
+          try { const [c2, k2] = make(!alt); const old = conn; try { old.removeAllListeners?.(); old.disconnect?.(); } catch { /* */ } alt = !alt; conn = c2; kind = k2; bridge = conn; attach(conn); console.log('Probando ruta alterna:', kind); } catch (e2) { console.log('Ruta alterna no disponible:', e2.message); }
+        }
+        retry(tryConnect, 12000, `⏳ No se pudo conectar (${err?.message || err}). Reintento en 12 s.`); });
   };
 
-  conn.on('connected', ok);
-  conn.on('chat', (d) => onChat({ ...who(d), text: d.comment || '' }));
-  conn.on('gift', (d) => {
+  const attach = (c) => {
+  c.on('connected', ok);
+  c.on('chat', (d) => onChat({ ...who(d), text: d.comment || '' }));
+  c.on('gift', (d) => {
     const type = d.giftType ?? d.giftDetails?.giftType;
     if (d.repeatEnd === false || (type === 1 && d.repeatEnd === undefined && d.combo)) return; // en racha: se agradece al terminar
     onGift({ ...who(d), gift: d.giftName || d.giftDetails?.giftName || 'un regalo', count: d.repeatCount || 1 });
   });
-  conn.on('like', (d) => { const t = d.totalLikes ?? d.totalLikeCount; if (t) onLikes(t); });
-  conn.on('member', (d) => onJoin(who(d)));
-  conn.on('follow', (d) => onFollow(who(d)));
-  conn.on('share', (d) => onShare(who(d)));
-  conn.on('social', (d) => {
+  c.on('like', (d) => { const t = d.totalLikes ?? d.totalLikeCount; if (t) onLikes(t); });
+  c.on('member', (d) => onJoin(who(d)));
+  c.on('follow', (d) => onFollow(who(d)));
+  c.on('share', (d) => onShare(who(d)));
+  c.on('social', (d) => {
     const a = `${d.action ?? ''} ${d.displayType ?? d.label ?? ''}`;
     if (/share/i.test(a)) onShare(who(d)); else if (/follow/i.test(a) || Number(d.action) === 1) onFollow(who(d));
   });
-  conn.on('roomUser', (d) => d.viewerCount && onViewers(d.viewerCount));
-  conn.on('roomUserSeq', (d) => d.viewerCount && onViewers(d.viewerCount));
-  const ended = () => { if (bridge !== conn) return; setStatus(false, 'El live terminó'); retry(tryConnect, 20000, '🔴 El live terminó. Esperando el próximo…'); };
-  conn.on('streamEnd', ended);
-  conn.on('control', (d) => Number(d.action) === 3 && ended());
-  conn.on('disconnected', () => { if (bridge === conn && state.live) { setStatus(false, 'Reconectando…'); retry(tryConnect, 5000, 'Se perdió la conexión. Reintentando…'); } });
-  conn.on('error', (e) => console.log('Aviso del puente:', e?.message || e));
+  c.on('roomUser', (d) => d.viewerCount && onViewers(d.viewerCount));
+  c.on('roomUserSeq', (d) => d.viewerCount && onViewers(d.viewerCount));
+  const ended = () => { if (bridge !== c) return; setStatus(false, 'El live terminó'); retry(tryConnect, 20000, '🔴 El live terminó. Esperando el próximo…'); };
+  c.on('streamEnd', ended);
+  c.on('control', (d) => Number(d.action) === 3 && ended());
+  c.on('disconnected', () => { if (bridge === c && state.live) { setStatus(false, 'Reconectando…'); retry(tryConnect, 5000, 'Se perdió la conexión. Reintentando…'); } });
+  c.on('error', (e) => console.log('Aviso del puente:', e?.message || e));
+  };
+  attach(conn);
   tryConnect();
 }
 
