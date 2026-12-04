@@ -486,14 +486,16 @@
   // ================= Voz =================
   const synth = window.speechSynthesis;
   let voice = null;
-  const MALE = /(jorge|diego|pablo|juan|carlos|raul|raúl|enrique|alvaro|álvaro|andrés|andres|gonzalo|tomas|tomás|jorge|male|hombre)/i;
+  const MALE = /(jorge|diego|pablo|juan|carlos|raul|raúl|enrique|alvaro|álvaro|andrés|andres|gonzalo|tomas|tomás|miguel|manuel|luis|antonio|alberto|ricardo|mateo|santiago|sergio|(^|[^a-z])male([^a-z]|$)|hombre|masculin)/i;
+  const FEMALE = /(female|mujer|femenin|paulina|helena|sabina|monica|mónica|elena|dalia|salome|salomé|camila|lupe|marisol|paloma|elvira|laura|lucia|lucía|maria|maría|sofia|sofía|valentina|isabella|google español|google spanish)/i;
+  const isMale = (v) => !!v && MALE.test(v.name) && !FEMALE.test(v.name);
   function chooseVoice() {
     if (!synth) return;
     const voices = synth.getVoices();
     const wanted = (config?.voice?.name || '').toLowerCase();
     const es = voices.filter((v) => /^es/i.test(v.lang));
-    voice = (wanted && voices.find((v) => v.name.toLowerCase() === wanted)) || es.find((v) => MALE.test(v.name) && /(419|mx|us|co|ve)/i.test(v.lang)) || es.find((v) => MALE.test(v.name)) || es[0] || null;
-    $('startHint').textContent = voice ? `Voz: ${voice.name}` : 'No hay voz en español en este dispositivo.';
+    voice = (wanted && voices.find((v) => v.name.toLowerCase() === wanted)) || es.find((v) => isMale(v) && /(419|mx|us|co|ve)/i.test(v.lang)) || es.find((v) => isMale(v)) || es.find((v) => !FEMALE.test(v.name) && /(419|mx|us|co|ve)/i.test(v.lang)) || es.find((v) => /(419|mx|us|co|ve)/i.test(v.lang)) || es[0] || null;
+    $('startHint').textContent = voice ? `Voz: ${voice.name}${isMale(voice) ? '' : ' (se agrava para sonar a hombre)'}` : 'No hay voz en español en este dispositivo.';
   }
   function sendVoices() {
     if (!synth || !ws || ws.readyState !== 1) return;
@@ -506,7 +508,10 @@
       if (PREVIEW || !synth || !text) return setTimeout(resolve, 500 + words * 330);
       const u = new SpeechSynthesisUtterance(text);
       if (voice) { u.voice = voice; u.lang = voice.lang; } else u.lang = 'es-ES';
-      u.rate = Number(config?.voice?.rate || .95); u.pitch = Number(config?.voice?.pitch || .9);
+      u.rate = Number(config?.voice?.rate || .92);
+      // si la voz del dispositivo no es claramente de hombre, se baja el tono para que suene grave y masculina
+      const grave = config?.voice?.hombre !== false && !isMale(voice);
+      u.pitch = grave ? Math.min(Number(config?.voice?.pitch || .9), .5) : Number(config?.voice?.pitch || .9);
       u.onboundary = (e) => onWord(e.charIndex || 0);
       let done = false; const finish = () => { if (!done) { done = true; resolve(); } };
       u.onend = finish; u.onerror = finish;

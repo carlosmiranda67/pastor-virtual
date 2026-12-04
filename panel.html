@@ -168,6 +168,8 @@
     <div class="card">
       <h2>Voz</h2>
       <label>Voz (de la computadora o teléfono del escenario)</label>
+      <label class="check"><input type="checkbox" data-k="voice.hombre"> Voz grave de hombre (baja el tono si la voz del teléfono suena a mujer)</label>
+      <button type="button" onclick="send('say',{text:'Bendecido día, familia. Que la paz de Dios esté con todos ustedes. Amén.'})">▶ Probar la voz</button>
       <select data-k="voice.name" id="voiceSel"><option value="">Automática</option></select>
       <label>Velocidad <span class="val" data-show="voice.rate"></span></label>
       <input type="range" min="0.6" max="1.4" step="0.05" data-k="voice.rate" data-num>

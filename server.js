@@ -22,7 +22,7 @@ fs.mkdirSync(MEDIA, { recursive: true });
 const DEFAULTS = {
   tiktok: { username: '', tiktoolKey: '', eulerKey: '' },
   pastor: { name: 'Pastor Daniel', church: 'Iglesia Luz Viva', info: 'escríbenos en privado y con gusto te damos la dirección y los horarios.', helpline: '' },
-  voice: { name: '', rate: 0.95, pitch: 0.9 },
+  voice: { name: '', rate: 0.92, pitch: 0.9, hombre: true },
   media: { idle: '', talk: '', bg: '' },
   avatar: { chroma: true, keyColor: '#00ff00', similarity: 0.36, smooth: 0.08, scale: 100, x: 50, y: 0, pulpit: true, mic: true },
   stage: { feed: true, captions: true },
