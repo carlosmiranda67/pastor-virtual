@@ -1,19 +1,19 @@
 {
   "name": "pastor-virtual",
   "version": "2.0.0",
-  "description": "Pastor virtual que lee e interactúa con los comentarios de un TikTok LIVE, con panel de control y cerebro bíblico propio",
+  "description": "Pastor virtual que lee e interact\u00faa con los comentarios de un TikTok LIVE, con panel de control y cerebro b\u00edblico propio",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "demo": "node server.js --demo"
   },
-  "engines": { "node": ">=18" },
+  "engines": {
+    "node": ">=18"
+  },
   "dependencies": {
     "@tiktool/live": "latest",
     "ws": "^8.18.0",
-    "msedge-tts": "^2.0.0"
-  },
-  "optionalDependencies": {
+    "msedge-tts": "^2.0.0",
     "tiktok-live-connector": "2.5.0"
   }
 }

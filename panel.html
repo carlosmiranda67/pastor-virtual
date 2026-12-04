@@ -91,7 +91,7 @@
         <button class="bad" onclick="send('disconnect')">Desconectar</button>
       </div>
       <label>Ruta de conexión</label>
-      <select data-k="tiktok.ruta"><option value="">Tik.Tools (navegador del panel)</option><option value="euler">tiktok-live-connector (necesita key Euler)</option></select>
+      <select data-k="tiktok.ruta"><option value="euler">Directa: tiktok-live-connector (sin key, como gallina-live)</option><option value="">Tik.Tools (navegador del panel, con key)</option></select>
       <div class="row" style="margin-top:8px"><button onclick="send('demo')">Probar con comentarios simulados</button></div>
       <div class="row" style="margin-top:8px"><button onclick="send('sim',{kind:'chat'})">Simular comentario</button><button onclick="send('sim',{kind:'gift',gift:'Rosa',coins:1})">Simular regalo</button><button onclick="send('sim',{kind:'like'})">Simular likes</button><button onclick="send('sim',{kind:'follow'})">Simular seguidor</button></div>
       <label>Comentarios</label><div id="feedC" style="max-height:160px;overflow:auto"></div>
@@ -291,7 +291,7 @@
     const u = document.querySelector('[data-k="tiktok.username"]').value.trim().replace(/^@/, '');
     const k = $('keyIn').value.trim(), e = document.querySelector('[data-k="tiktok.eulerKey"]').value.trim();
     if (!u) { toast('Escribe tu usuario de TikTok'); return; }
-    if (!k && !e && !config.tiktok?.tiktoolKey) { toast('Pega tu key de Tik.Tools'); return; }
+    if (document.querySelector('[data-k="tiktok.ruta"]').value !== 'euler' && !k && !e && !config.tiktok?.tiktoolKey) { toast('Pega tu key de Tik.Tools o elige la ruta directa'); return; }
     try { const o = JSON.parse(localStorage.getItem('pv_tk') || '{}'); localStorage.setItem('pv_tk', JSON.stringify({ u, k: k && !/^•+$/.test(k) ? k : o.k || '', e: e || o.e || '' })); } catch {}
     send('connect', { tiktok: { username: u, tiktoolKey: k, eulerKey: e, ruta: document.querySelector('[data-k="tiktok.ruta"]').value } });
     toast('Conectando… mira el estado arriba');

@@ -20,7 +20,7 @@ fs.mkdirSync(MEDIA, { recursive: true });
 
 // ---------- Configuración (se edita desde el panel) ----------
 const DEFAULTS = {
-  tiktok: { username: 'carlos.miranda0657', tiktoolKey: '', eulerKey: '', ruta: '' },
+  tiktok: { username: 'carlos.miranda0657', tiktoolKey: '', eulerKey: '', ruta: 'euler' },
   pastor: { name: 'Pastor Daniel', church: 'Iglesia Luz Viva', info: 'escríbenos en privado y con gusto te damos la dirección y los horarios.', helpline: '' },
   voice: { name: '', rate: 0.92, pitch: 0.9, hombre: true },
   media: { idle: '', talk: '', bg: '' },
