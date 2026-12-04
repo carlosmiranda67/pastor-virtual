@@ -157,7 +157,7 @@ wss.on('connection', (ws) => {
   ws.on('message', (raw) => {
     let m; try { m = JSON.parse(raw); } catch { return; }
     // las órdenes del panel solo se aceptan de un panel con la clave correcta
-    const PANEL_ONLY = ['setConfig', 'clearMedia', 'connect', 'disconnect', 'demo', 'say', 'preach', 'engage', 'dinamica', 'reloadAll', 'apertura', 'donate', 'trivia', 'answer', 'drop', 'skip', 'pause', 'saveSermons'];
+    const PANEL_ONLY = ['setConfig', 'clearMedia', 'connect', 'disconnect', 'demo', 'say', 'preach', 'engage', 'dinamica', 'reloadAll', 'apertura', 'donate', 'trivia', 'answer', 'drop', 'skip', 'pause', 'saveSermons', 'getKey', 'extStatus', 'extEvent', 'extDiag'];
     if (PANEL_ONLY.includes(m.type) && ws.role !== 'panel') return;
     switch (m.type) {
       case 'role':
@@ -187,7 +187,11 @@ wss.on('connection', (ws) => {
         config.tiktok = nt; saveConfig(); broadcast('config', { config: publicConfig() });
         demo = false; stopDemo(); startBridge(); break;
       }
-      case 'disconnect': stopBridge(); stopDemo(); break;
+      case 'disconnect': stopBridge(); stopDemo(); broadcast('bridgeStop'); break;
+      case 'getKey': if (config.tiktok.tiktoolKey && config.tiktok.username && !bridge && !demo) ws.send(JSON.stringify({ type: 'bridgeGo', user: config.tiktok.username.replace(/^@/, '').trim(), key: config.tiktok.tiktoolKey })); break;
+      case 'extStatus': { if (m.live && !state.live && Date.now() - liveStartAt > 600000) startOpening(); setStatus(!!m.live, String(m.text || '').slice(0, 160)); if (m.live) tick(); break; }
+      case 'extEvent': bridgeEvent(String(m.ev || ''), m.data && typeof m.data === 'object' ? m.data : {}); break;
+      case 'extDiag': diag(String(m.line || '').slice(0, 300)); break;
       case 'demo': stopBridge(); demo = true; startDemo(); break;
       case 'apertura': startOpening(); tick(); break;
       case 'say': if (m.text && m.text.trim()) { const n=[...wss.clients].filter(c=>c.role==='stage'&&c.readyState===1).length; if(!n) ws.send(JSON.stringify({type:'toast',text:'⚠ No hay escenario abierto. Ábrelo en este u otro aparato y toca Empezar.'})); else ws.send(JSON.stringify({type:'toast',text:'🔊 Enviado a '+n+' escenario(s). Suena donde esté abierto (sube volumen, quita audífonos).'})); speakNow(m.text.trim(), [], 'manual'); } break;
@@ -435,6 +439,27 @@ async function resolveRoomId(user, key) {
   return '';
 }
 
+// Eventos del live (vienen de la librería del servidor o del navegador del panel). Se evitan duplicados por msgId.
+const seenMsgs = new Set();
+function bridgeEvent(ev, d) {
+  d = d || {};
+  if (d.msgId) { if (seenMsgs.has(d.msgId)) return; seenMsgs.add(d.msgId); if (seenMsgs.size > 600) seenMsgs.delete(seenMsgs.values().next().value); }
+  switch (ev) {
+    case 'chat': onChat({ ...who(d), text: d.comment || '' }); break;
+    case 'gift': {
+      const type = d.giftType ?? d.giftDetails?.giftType;
+      if (d.repeatEnd === false || (type === 1 && d.repeatEnd === undefined && d.combo)) return; // en racha: se agradece al terminar
+      onGift({ ...who(d), gift: d.giftName || d.giftDetails?.giftName || 'un regalo', count: d.repeatCount || 1 }); break;
+    }
+    case 'like': { const t = d.totalLikes ?? d.totalLikeCount; if (t) onLikes(t); break; }
+    case 'member': onJoin(who(d)); break;
+    case 'follow': onFollow(who(d)); break;
+    case 'share': onShare(who(d)); break;
+    case 'social': { const a = `${d.action ?? ''} ${d.displayType ?? d.label ?? ''}`; if (/share/i.test(a)) onShare(who(d)); else if (/follow/i.test(a) || Number(d.action) === 1) onFollow(who(d)); break; }
+    case 'roomUser': case 'roomUserSeq': if (d.viewerCount) onViewers(d.viewerCount); break;
+  }
+}
+
 let bridge = null, reconnectTimer = null;
 function stopBridge() {
   clearTimeout(reconnectTimer);
@@ -449,6 +474,13 @@ function startBridge() {
   const { username, tiktoolKey, eulerKey } = config.tiktok;
   if (!username) return setStatus(false, 'Falta el usuario de TikTok (panel → Puente)');
   const user = username.replace(/^@/, '').trim();
+  if (tiktoolKey) { // Tik.Tools bloquea la IP de Render (Cloudflare 403): la conexión se hace desde el navegador del panel
+    setStatus(false, `Esperando al panel para conectar a @${user}…`);
+    diag('▶ Tik.Tools se conecta desde el navegador del panel (el servidor de Render recibe 403 de Cloudflare). Mantén el panel abierto.');
+    const msg = JSON.stringify({ type: 'bridgeGo', user, key: tiktoolKey });
+    for (const c of wss.clients) if (c.readyState === 1 && c.role === 'panel') c.send(msg);
+    return;
+  }
   let conn, kind, alt = false;
   const make = (useAlt) => {
     if (tiktoolKey && !useAlt) {
@@ -482,22 +514,7 @@ function startBridge() {
 
   const attach = (c) => {
   c.on('connected', ok);
-  c.on('chat', (d) => onChat({ ...who(d), text: d.comment || '' }));
-  c.on('gift', (d) => {
-    const type = d.giftType ?? d.giftDetails?.giftType;
-    if (d.repeatEnd === false || (type === 1 && d.repeatEnd === undefined && d.combo)) return; // en racha: se agradece al terminar
-    onGift({ ...who(d), gift: d.giftName || d.giftDetails?.giftName || 'un regalo', count: d.repeatCount || 1 });
-  });
-  c.on('like', (d) => { const t = d.totalLikes ?? d.totalLikeCount; if (t) onLikes(t); });
-  c.on('member', (d) => onJoin(who(d)));
-  c.on('follow', (d) => onFollow(who(d)));
-  c.on('share', (d) => onShare(who(d)));
-  c.on('social', (d) => {
-    const a = `${d.action ?? ''} ${d.displayType ?? d.label ?? ''}`;
-    if (/share/i.test(a)) onShare(who(d)); else if (/follow/i.test(a) || Number(d.action) === 1) onFollow(who(d));
-  });
-  c.on('roomUser', (d) => d.viewerCount && onViewers(d.viewerCount));
-  c.on('roomUserSeq', (d) => d.viewerCount && onViewers(d.viewerCount));
+  for (const n of ['chat', 'gift', 'like', 'member', 'follow', 'share', 'social', 'roomUser', 'roomUserSeq']) c.on(n, (d) => bridgeEvent(n, d));
   const ended = () => { if (bridge !== c) return; setStatus(false, 'El live terminó'); retry(tryConnect, 20000, '🔴 El live terminó. Esperando el próximo…'); };
   c.on('streamEnd', ended);
   c.on('control', (d) => Number(d.action) === 3 && ended());

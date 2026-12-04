@@ -353,15 +353,58 @@
   }
   function deleteSermon() { if (selSermon < 0) return; sermons.splice(selSermon, 1); selSermon = -1; send('saveSermons', { sermons }); newSermon(); }
 
+
+  // ===== Conexión con Tik.Tools desde ESTE navegador (el servidor de Render está bloqueado por Cloudflare) =====
+  const tk = { on: false, ws: null, timer: null, user: '', key: '', up: false };
+  const tkLog = (t) => send('extDiag', { line: t });
+  function tkStop() { tk.on = false; clearTimeout(tk.timer); try { tk.ws && tk.ws.close(); } catch {} tk.ws = null; tk.up = false; }
+  function tkStart(user, key) {
+    if (tk.on && tk.user === user && tk.key === key && tk.ws && tk.ws.readyState <= 1) return;
+    tkStop(); tk.on = true; tk.user = user; tk.key = key; tkRun();
+  }
+  function tkRetry(ms) { clearTimeout(tk.timer); if (tk.on) tk.timer = setTimeout(tkRun, ms); }
+  async function tkRun() {
+    if (!tk.on) return;
+    try {
+      tkLog(`🌐 (navegador) Pidiendo acceso a Tik.Tools para @${tk.user}…`);
+      const r = await fetch('https://api.tik.tools/authentication/jwt?apiKey=' + encodeURIComponent(tk.key), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ allowed_creators: [tk.user], expire_after: 3600, max_websockets: 1 }) });
+      const j = await r.json().catch(() => ({}));
+      const token = j.data && j.data.token;
+      if (!token) { tkLog(`✖ (navegador) Tik.Tools no dio acceso: HTTP ${r.status} ${JSON.stringify(j).replace(/tk_\w+/g, 'KEY').slice(0, 140)}`); send('extStatus', { live: false, text: '❌ Tik.Tools no aceptó la key (revisa que esté completa)' }); return tkRetry(30000); }
+      const ws = new WebSocket('wss://api.tik.tools?uniqueId=' + encodeURIComponent(tk.user) + '&jwtKey=' + encodeURIComponent(token));
+      tk.ws = ws; let gotLive = false, t0 = Date.now();
+      const markLive = () => { if (!gotLive) { gotLive = true; tk.up = true; tkLog(`✅ (navegador) Conectado al live de @${tk.user}`); send('extStatus', { live: true, text: `Conectado a @${tk.user} (Tik.Tools)` }); } };
+      ws.onopen = () => tkLog('… (navegador) Canal abierto, esperando datos del live');
+      ws.onmessage = (ev) => {
+        let e; try { e = JSON.parse(ev.data); } catch { return; }
+        if (e.event === 'roomInfo') { tkLog(`ℹ Sala ${e.roomId || ''}`); return; }
+        if (e.event === 'streamEnd' || (e.event === 'control' && Number(e.data && e.data.action) === 3)) { tkLog('🔴 El live terminó o está en pausa'); return; }
+        if (e.event === 'control' || e.event === 'gameServerFeature') return;
+        markLive();
+        if (e.data) send('extEvent', { ev: e.event, data: e.data });
+      };
+      ws.onerror = () => tkLog('⚠ (navegador) Error en el canal');
+      ws.onclose = (ev) => {
+        if (tk.ws !== ws) return; tk.up = false; tk.ws = null;
+        const why = ev.reason || ('código ' + ev.code);
+        tkLog(`⛔ (navegador) Canal cerrado: ${why}`);
+        if (gotLive || Date.now() - t0 > 4000) send('extStatus', { live: false, text: `Reconectando a @${tk.user}… (${why})` });
+        else send('extStatus', { live: false, text: `Esperando que @${tk.user} inicie el live… (${why})` });
+        tkRetry(ev.code === 4404 ? 15000 : 8000);
+      };
+    } catch (e) { tkLog(`✖ (navegador) ${e.message}`); send('extStatus', { live: false, text: `Sin conexión con Tik.Tools: ${e.message}` }); tkRetry(15000); }
+  }
   function addDiag(l) { const d = $('diag'); if (!d) return; if (d.dataset.init !== '1') { d.textContent = ''; d.dataset.init = '1'; } d.textContent += l + '\n'; d.scrollTop = d.scrollHeight; }
   function handle(m) {
     switch (m.type) {
       case 'reload': location.reload(); break;
       case 'toast': toast(m.text); break;
+      case 'bridgeGo': tkStart(m.user, m.key); break;
+      case 'bridgeStop': tkStop(); break;
       case 'diag': addDiag(m.line); break;
       case 'hello':
         if (window.__build && m.build && window.__build !== m.build) { location.reload(); return; } window.__build = m.build;
-        config = m.config; fillFields(); renderQueue(m.queue || []); (m.log || []).forEach(addLog); { const dd = $('diag'); if (dd) dd.dataset.init = ''; } (m.diag || []).forEach(addDiag);
+        config = m.config; fillFields(); renderQueue(m.queue || []); (m.log || []).forEach(addLog); { const dd = $('diag'); if (dd) dd.dataset.init = ''; } (m.diag || []).forEach(addDiag); setTimeout(() => send('getKey'), 300);
         renderSermons(m.sermons || []); setStatus(m.state.live, m.state.status);
         $('viewers').textContent = m.state.viewers; $('likes').textContent = m.state.likes;
         paused = m.state.paused; $('pauseBtn').textContent = paused ? 'Reanudar respuestas' : 'Pausar respuestas';
